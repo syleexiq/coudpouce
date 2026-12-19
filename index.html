@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff5a36">
+<title>Coud’pouce – Bornes et véhicules</title>
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<style>
+:root{--bg:#faf8f4;--card:#fff;--tx:#111;--mut:#6f6c66;--bd:#ebe7df;--ok:#1f7a4d;--ko:#ff5a36;--cream:#fff1e6;--sh:0 10px 30px rgba(17,17,17,.07)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.pad{padding:20px}.mut{color:var(--mut)}
+/* En-tête */
+.top{display:flex;align-items:center;gap:12px;padding:8px 16px;background:#fff;border-bottom:1px solid var(--bd)}
+.top .tl{display:block;line-height:0}.top img{height:42px}.top b{display:block;line-height:1.2}.top span{font-size:.8rem;color:var(--mut)}
+.top .lo{margin-left:auto;border:1.5px solid #111;background:#fff;border-radius:99px;padding:7px 14px;font:inherit;font-weight:600;font-size:.85rem;cursor:pointer}
+.hero{position:relative;overflow:hidden;background:var(--ko);color:#fff;padding:18px 20px 56px;border-radius:0 0 36px 36px}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:var(--cream);opacity:.16}
+.hero:before{width:240px;height:240px;right:-80px;top:-110px}.hero:after{width:160px;height:160px;left:-60px;bottom:-90px}
+.hero>*{position:relative}.hero .back{display:inline-block;color:#fff;font-size:.88rem;text-decoration:none;font-weight:600;opacity:.95}
+.hero .hlogo{height:50px;display:block;transform:rotate(-5deg)}
+.hero .hk{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-top:10px;opacity:.92}
+.hero h1{font-size:1.65rem;line-height:1.15;margin:.15em 0 .5em;font-weight:800;letter-spacing:-.01em}
+/* Plaque d’immatriculation */
+.plate{display:inline-flex;height:var(--s,40px);border-radius:calc(var(--s,40px)*.14);border:2px solid #111;background:#fff;overflow:hidden;font-size:calc(var(--s,40px)*.56);box-shadow:0 3px 0 rgba(0,0,0,.22);vertical-align:middle;color:#111;flex:none}
+.plate .eu,.plate .dp{background:#0b3fa8;color:#fff;width:calc(var(--s,40px)*.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.08em;line-height:1}
+.plate .eu svg{width:.95em;height:.95em}.plate .eu b,.plate .dp b{font:700 .42em Arial,sans-serif}
+.plate .dp i{width:.62em;height:.62em;border-radius:50%;background:#fff;opacity:.9}
+.plate .num{display:flex;align-items:center;padding:0 .42em;font:700 1em "Arial Narrow","Liberation Sans Narrow","Roboto Condensed",Arial,sans-serif;letter-spacing:.06em;white-space:nowrap}
+/* Carte publique */
+body.mapmode{height:100vh;height:100dvh;overflow:hidden}
+#mp{display:flex;flex-direction:column;height:100vh;height:100dvh}#mpmap{flex:1;min-height:0;background:#ebe9e4}
+.leaflet-tile-pane{filter:grayscale(.85) contrast(.92) brightness(1.06)}.leaflet-control-attribution{font-size:10px}
+.sheet{background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -8px 26px rgba(0,0,0,.1);margin-top:-22px;padding:16px 18px calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:14px;align-items:flex-start;position:relative;z-index:500}
+.sheet:before{content:"";position:absolute;top:7px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:#ddd}
+.sheet .tx{flex:1;min-width:0}.sheet .tx b{display:block;font-size:1.1rem;line-height:1.25}.sheet .tx span{display:block}.sheet small{display:block;color:var(--mut)}
+.kick{font-size:.7rem!important;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ko)}
+.go{display:inline-block;margin-top:12px;background:#111;color:#fff!important;border-radius:99px;padding:10px 20px;font-weight:700;font-size:.92rem;text-decoration:none}
+.bphoto{width:86px;height:114px;object-fit:cover;border-radius:16px;cursor:zoom-in;background:#eee;flex:none}
+#lb{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}#lb img{max-width:100%;max-height:100%;border-radius:16px}
+.pin{display:flex;align-items:center;justify-content:center;background:#111;border:2px solid #fff;border-radius:50%;width:100%;height:100%;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pin svg{width:60%;height:60%}.pin .b{fill:#fff}.pin .s{fill:#111}
+.pin.off{background:#9a9893}.pin.off .s{fill:#9a9893}.pin.on{background:var(--ko)}.pin.on .s{fill:var(--ko)}
+/* Choix du véhicule */
+.vcards,.wrapv{max-width:680px;margin:-30px auto 0;padding:0 14px 40px;position:relative}
+.vcards{display:grid;gap:16px}
+.vcard{display:block;background:#fff;border:1px solid var(--bd);border-radius:26px;box-shadow:var(--sh);padding:14px;text-decoration:none;color:inherit;transition:transform .15s}
+.vcard:active{transform:scale(.99)}
+.vsil{background:var(--cream);border-radius:18px;padding:12px 10px 8px;margin-bottom:12px}.vsil svg{width:100%;height:auto;display:block}
+.vsil.sm{margin:0;padding:8px;width:150px;flex:none}
+.vn{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.vn b{font-size:1.08rem;display:block}.vn small{color:var(--mut);font-size:.82rem}
+/* Formulaire */
+#vf .card,.card{background:#fff;border:1px solid var(--bd);border-radius:24px;padding:18px;margin:0 0 14px;box-shadow:var(--sh)}
+h2{font-size:1.05rem;margin:0 0 8px}
+label.f{display:block;font-size:.84rem;color:var(--mut);margin:12px 0 4px;font-weight:600}
+input[type=text],input[type=search],input[type=number],input[type=url],input[type=date],input[type=password],input:not([type]),textarea,select{width:100%;padding:12px 13px;border:1px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--tx);font:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid #111;outline-offset:0;border-color:transparent}
+.stick{position:sticky;top:8px;z-index:20;background:#fff;border:1px solid var(--bd);border-radius:18px;padding:10px 14px 12px;margin:0 0 12px;box-shadow:var(--sh)}
+.step{font-size:.84rem;color:var(--mut);font-weight:600}
+.bar{height:7px;background:var(--bd);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:0;background:var(--ko);border-radius:4px;transition:width .25s}
+.sh{display:flex;justify-content:space-between;align-items:center;margin:22px 0 4px}
+.sh h2{margin:0;display:flex;align-items:center;gap:8px}.sh h2:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ko)}
+.item{padding:12px 0;border-top:1px solid var(--bd)}.q{font-weight:600;font-size:.95rem}
+.opts{display:flex;gap:8px;margin-top:8px}
+.opts label{flex:1;text-align:center;border:1.5px solid var(--bd);border-radius:99px;padding:9px 4px;cursor:pointer;font-weight:600;background:#fff;position:relative}
+.opts input{position:absolute;opacity:0;width:0;height:0}
+.opts label.o:has(input:checked){background:#111;border-color:#111;color:#fff}
+.opts label.k:has(input:checked){background:var(--ko);border-color:var(--ko);color:#fff}
+.opts label:has(input:focus-visible){outline:2px solid #111;outline-offset:2px}
+.item textarea,.item .ph{display:none}.item.ko textarea{display:block;margin-top:8px}.item.ko .ph{display:flex;align-items:center;gap:10px;margin-top:8px}
+.photo{border:1.5px dashed var(--ko);border-radius:99px;padding:8px 14px;color:var(--ko);font-weight:600;cursor:pointer;font-size:.9rem;margin:0}.photo input{display:none}
+.thumb{display:none;height:56px;border-radius:10px}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;background:#111;color:#fff;border:0;border-radius:99px;padding:14px;font-family:inherit;font-size:1rem;font-weight:700;margin-top:10px;cursor:pointer}
+.btn.pri{background:var(--ko)}.btn.sec{background:#fff;color:#111;border:1.5px solid #111}.btn:disabled{opacity:.6}
+.btn.inl{display:inline-block;width:auto;padding:11px 20px;margin:0}
+.allok,.chip{display:inline-block;border:1.5px solid #111;background:#fff;color:#111;border-radius:99px;padding:6px 13px;font:inherit;font-weight:600;font-size:.82rem;cursor:pointer;text-decoration:none}
+.chip.dg{border-color:#c0391b;color:#c0391b}
+.err{color:#c0391b;font-weight:600;margin:8px 0 0;min-height:0}.msg{font-size:.9rem;color:var(--ok);margin:8px 0}
+.hint{font-size:.9rem;color:var(--mut);margin:0 0 10px}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:12px;font-size:.8rem;font-family:ui-monospace,Menlo,Consolas,monospace}
+.mrow{display:flex;gap:8px;align-items:center;margin-top:8px}
+.mrow b{background:var(--ko);color:#fff;border-radius:50%;min-width:26px;height:26px;display:grid;place-items:center;font-size:.8rem}
+.mrow span{font-size:.8rem;color:var(--mut);min-width:118px;line-height:1.25}.mrow em{font-style:normal;color:#111;font-weight:600}
+.mrow button{border:0;background:#f3efe8;border-radius:50%;width:34px;height:34px;flex:none;cursor:pointer}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:600}.chk input{width:auto}
+.status{border-radius:16px;padding:12px 14px;margin-bottom:14px;background:var(--bg)}.status.ok{background:#e8f3ec;color:var(--ok)}.status.ko{background:#ffece6;color:#c0391b}
+#schimg{width:100%;border-radius:14px;margin:6px 0 10px;border:1px solid var(--bd)}
+/* Administration */
+.tabs{display:flex;gap:6px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:900;overflow-x:auto}
+.tabs button{border:0;background:#f1eee8;padding:9px 16px;border-radius:99px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:#111;color:#fff}
+#ad{max-width:980px;margin:0 auto}
+#admap{height:42vh;min-height:260px;background:#ebe9e4}
+.wrap{padding:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.row2 select{width:auto}
+.big{font-size:1.1rem}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{background:var(--cream);border-radius:14px;padding:10px 14px;font-size:.9rem;margin:8px 0}
+.lc{display:flex;gap:12px;background:#fff;border:1px solid var(--bd);border-radius:20px;padding:12px 14px;margin:10px 0}
+.lc.sel{border-color:var(--ko);box-shadow:0 0 0 3px #ff5a3630}.lc.off{opacity:.6}
+.lci{width:36px;height:36px;border-radius:50%;background:#111;display:grid;place-items:center;flex:none}.lci svg{width:21px;height:21px}.lci .b{fill:#fff}.lci .s{fill:#111}
+.lct{flex:1;min-width:0}.lct small{display:block}
+.tag{font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:99px;background:#9a9893;color:#fff;margin-left:6px;vertical-align:middle}
+.vadm{display:flex;gap:14px;background:#fff;border:1px solid var(--bd);border-radius:24px;padding:14px;margin:0 0 14px;box-shadow:var(--sh);flex-wrap:wrap;align-items:flex-start}
+.vat{flex:1;min-width:240px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.kpis div{background:var(--bg);border-radius:14px;padding:8px 10px}.kpis small{display:block;font-size:.72rem;color:var(--mut)}.kpis b{font-size:.95rem}.kpis b.hot{color:var(--ko)}
+.vprev{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.ctl{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:12px 14px;margin:10px 0}
+.ctl summary{display:flex;gap:12px;align-items:center;cursor:pointer;list-style:none;flex-wrap:wrap}.ctl summary::-webkit-details-marker{display:none}
+.cdate{min-width:110px}.cdate small,.cmid small{display:block;color:var(--mut);font-size:.8rem}.cmid{flex:1}
+.badge{border-radius:99px;padding:4px 11px;font-size:.78rem;font-weight:700}.badge.ok{background:#e8f3ec;color:var(--ok)}.badge.hot{background:#ffece6;color:#c0391b}
+.ctl pre{margin-top:12px}
+.login{max-width:380px;margin:40px auto;background:#fff;border:1px solid var(--bd);border-radius:26px;box-shadow:var(--sh);padding:24px}
+.stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.sti{background:#fff;border:1px solid var(--bd);border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.sti img{width:100%;height:auto;border-radius:16px}.url{word-break:break-all;font-size:.75rem}
+@media (max-width:520px){.vsil.sm{width:100%}.kpis{grid-template-columns:1fr 1fr 1fr}}
+@media print{body{background:#fff}.noprint,.tabs,.top .lo,#p1,#p2,.stick,.btn{display:none!important}.hero{border-radius:0}}
+#mpmap .leaflet-bottom{bottom:22px}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+/* Coud’pouce : carte des bornes (#/), suivi des véhicules (#/vehicule) et administration (#/admin) */
+/* ===== Configuration : à remplir une fois le serveur Google Apps Script déployé ===== */
+const CONFIG={
+ api:"https://script.google.com/macros/s/AKfycbz72Vm1enhZaPk6MkDDegcho7bVd5tCBbUf1W9TBpPgZaPsJuJdWt7Bk9i6_80IPM6JGw/exec",      // URL de l'application web Apps Script (vide = mode démonstration, données sur cet appareil)
+ email:"",    // adresse qui peut recevoir les comptes rendus par e-mail (facultatif)
+ cartoKey:""  // clé CARTO (facultatif, sinon fond OpenStreetMap)
+};
+const APP=document.getElementById("app");
+const $=(s,r)=>(r||document).querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const slug=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||uid();
+const LOGO="data:image/png;base64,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";
+const DIMS={fourgon:{L:200,H:80,W:76,box:false},caisson:{L:264,H:124,W:88,box:true}};
+const TYPES={fourgon:"Fourgon",caisson:"Caisson 20 m³ avec hayon"};
+const DEMO_B=[["Place Jean Bart","Place Jean Bart, 59140 Dunkerque","Au pied de la statue, côté mairie",51.0355,2.3770],["Gare de Dunkerque","Place de la Gare, 59140 Dunkerque","Devant le parvis, près des taxis",51.0347,2.3711],["Malo-les-Bains, front de mer","Digue de Mer, 59240 Dunkerque","Près de la digue, niveau poste de secours",51.0500,2.4040],["Port de plaisance","Quai de la Citadelle, 59140 Dunkerque","Sur le quai, côté capitainerie",51.0420,2.3660],["Rosendaël","Rue Nationale, 59240 Dunkerque","Devant la mairie de quartier",51.0475,2.4190],["Leffrinckoucke","Rue Jean Jaurès, 59495 Leffrinckoucke","Parking de la salle des sports",51.0560,2.4560],["Petite-Synthe","Rue du Marché, 59640 Dunkerque","Près du marché, entrée nord",51.0270,2.3360],["Grande-Synthe","Place Albert Denvers, 59760 Grande-Synthe","Parvis de l’hôtel de ville",51.0150,2.3010],["Coudekerque-Branche","Rue de la Médiathèque, 59210 Coudekerque-Branche","Parking de la médiathèque",51.0222,2.3969],["Saint-Pol-sur-Mer","Rue Pasteur, 59430 Saint-Pol-sur-Mer","Devant l’église, côté rue principale",51.0310,2.3480]].map(a=>({id:slug(a[0]),nom:a[0],adr:a[1],com:a[2],lat:a[3],lng:a[4],photo:"",actif:true}));
+const DEMO_V=[{id:"trafic",nom:"Renault Trafic",plaque:"AA-123-AA",dept:"59",type:"fourgon"},{id:"ducato",nom:"Fiat Ducato 20 m³",plaque:"BB-456-BB",dept:"59",type:"caisson"}];
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const PIN=()=>{try{return sessionStorage.getItem("pin")||""}catch(e){return ""}};
+async function call(body){const r=await fetch(CONFIG.api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});return r.json();}
+const API={
+ async data(){
+  if(!CONFIG.api){const c=LS.get("demo_c")||[],V=(LS.get("demo_v")||DEMO_V).map(v=>{const l=c.find(x=>x.plaque===v.plaque);return Object.assign({},v,l?{dernierKm:l.km,dernierControle:l.dateControle}:{})});return {ok:true,demo:true,bornes:LS.get("demo_b")||DEMO_B,vehicules:V};}
+  try{const r=await fetch(CONFIG.api+"?action=data");const j=await r.json();if(j.ok){LS.set("cache",j);return j;}}catch(e){}
+  const c=LS.get("cache");if(c){c.offline=true;return c;}throw new Error("hors ligne");
+ },
+ async save(kind,list){if(!CONFIG.api){LS.set(kind==="bornes"?"demo_b":"demo_v",list);return {ok:true};}return call({action:"save",pin:PIN(),[kind]:list});},
+ async controle(p){
+  if(!CONFIG.api){const l=LS.get("demo_c")||[];l.unshift(Object.assign({},p,{schema:null,points:[],recu:new Date().toISOString()}));LS.set("demo_c",l.slice(0,40));return {ok:true};}
+  return call({action:"controle",payload:p});
+ },
+ async controles(){if(!CONFIG.api)return {ok:true,list:LS.get("demo_c")||[]};return call({action:"controles",pin:PIN()});},
+ async check(pin){if(!CONFIG.api)return {ok:true};return call({action:"check",pin});}
+};
+const STARS=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<circle cx="${(10+Math.sin(a)*6.2).toFixed(1)}" cy="${(10-Math.cos(a)*6.2).toFixed(1)}" r="1.1" fill="#fc0"/>`}).join("");
+function plate(p,dept,s){return `<span class="plate" style="--s:${s||40}px"><span class="eu"><svg viewBox="0 0 20 20" aria-hidden="true">${STARS}</svg><b>F</b></span><span class="num">${esc(p||"—")}</span><span class="dp"><i></i><b>${esc(dept||"")}</b></span></span>`;}
+const BIN='<svg viewBox="0 0 24 24" aria-hidden="true"><rect class="b" x="5" y="3" width="14" height="18" rx="2.5"/><rect class="s" x="8" y="7" width="8" height="2.4" rx="1.2"/><rect class="s" x="8" y="12" width="8" height="1.6" rx=".8"/></svg>';
+const icon=(c,s)=>L.divIcon({className:"",html:'<div class="pin '+c+'">'+BIN+'</div>',iconSize:[s,s],iconAnchor:[s/2,s/2]});
+function tiles(m){(CONFIG.cartoKey?L.tileLayer("https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key="+CONFIG.cartoKey,{maxZoom:19,attribution:"© OpenStreetMap contributors, © CARTO"})
+ :location.protocol==="file:"?L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Tiles © Esri (test local)"})
+ :L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"})).addTo(m);}
+const photoUrl=p=>/^(https?:|data:|\/)/.test(p)?p:"photos/"+p;
+const topbar=(t,s,right)=>`<div class="top"><a href="#/" class="tl"><img alt="Coud’pouce" src="${LOGO}"></a><div><b>${t}</b><span id="tsub">${s||""}</span></div>${right||""}</div>`;
+const fmtD=s=>{if(!s)return "—";const d=new Date(s);return isNaN(d)?String(s):d.toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"})};
+function cleanup(){if(window.__map){try{window.__map.remove()}catch(e){}window.__map=null;}}
+function route(){cleanup();document.body.className="";window.scrollTo(0,0);
+ const [a,b]=location.hash.replace(/^#\/?/,"").split("/").map(x=>decodeURIComponent(x||""));
+ if(a==="admin")return adminView();if(a==="vehicule")return vehicleView(b);return mapView(a==="borne"?b:null);}
+addEventListener("hashchange",route);
+
+/* ===== Carte publique ===== */
+async function mapView(sel){
+ document.body.className="mapmode";
+ APP.innerHTML=`<div id="mp">${topbar("Bornes de collecte","Trouvez la borne la plus proche")}<div id="mpmap"></div><div class="sheet" id="mpinfo"><div class="tx"><b>Chargement…</b></div></div></div><div id="lb" hidden><img alt="Photo de la borne"></div>`;
+ const info=$("#mpinfo");let D;
+ try{D=await API.data();}catch(e){info.innerHTML='<div class="tx"><b>Impossible de charger les bornes.</b><small>Vérifiez votre connexion et réessayez.</small></div>';return;}
+ if(D.demo)$("#tsub").textContent="Mode démonstration · données fictives";
+ const B=D.bornes.filter(b=>b.actif&&isFinite(b.lat)&&isFinite(b.lng));
+ if(!B.length){info.innerHTML='<div class="tx"><b>Aucune borne pour le moment.</b></div>';return;}
+ if(typeof L==="undefined"){info.innerHTML='<div class="tx"><b>La carte ne peut pas se charger.</b><small>Vérifiez votre connexion internet.</small></div>';return;}
+ const map=window.__map=L.map("mpmap",{zoomControl:false});L.control.zoom({position:"topright"}).addTo(map);tiles(map);
+ let cur=-1;const mk=B.map((b,i)=>L.marker([b.lat,b.lng],{icon:icon("",30)}).addTo(map).on("click",()=>pick(i)));
+ function pick(i){
+  if(cur>-1){mk[cur].setIcon(icon("",30));mk[cur].setZIndexOffset(0);}cur=i;mk[i].setIcon(icon("on",44));mk[i].setZIndexOffset(1000);const b=B[i];
+  info.innerHTML=`<div class="tx"><span class="kick">Borne de collecte</span><b>${esc(b.nom)}</b><span>${esc(b.adr)}</span><small>${esc(b.com)}</small><a class="go" href="https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}">Y aller</a></div>${b.photo?`<img class="bphoto" src="${esc(photoUrl(b.photo))}" alt="Photo de la borne">`:""}`;
+  map.invalidateSize();map.flyTo([b.lat,b.lng],17,{duration:.8});
+  try{history.replaceState(null,"","#/borne/"+encodeURIComponent(b.id))}catch(e){}
+ }
+ map.fitBounds(B.map(b=>[b.lat,b.lng]),{padding:[30,30],maxZoom:15});
+ const k=sel?B.findIndex(b=>b.id===sel):-1;
+ if(k>-1)setTimeout(()=>pick(k),300);else info.innerHTML=`<div class="tx"><span class="kick">${B.length} bornes</span><b>Touchez une borne</b><small>pour voir son adresse et son emplacement exact.</small></div>`;
+ info.addEventListener("click",e=>{if(e.target.classList.contains("bphoto")){const l=$("#lb");l.firstElementChild.src=e.target.src;l.hidden=false;}});
+ $("#lb").addEventListener("click",()=>{$("#lb").hidden=true;});
+}
+
+/* ===== Véhicules : choix puis formulaire ===== */
+async function vehicleView(id){
+ let D;try{D=await API.data();}catch(e){APP.innerHTML=topbar("Suivi des véhicules")+'<p class="pad">Impossible de charger les véhicules. Vérifiez votre connexion.</p>';return;}
+ const V=D.vehicules||[],v=V.find(x=>x.id===id);
+ if(v)return formView(v);
+ APP.innerHTML=`<div class="hero"><img class="hlogo" alt="Coud’pouce" src="${LOGO}"><div class="hk">Suivi des véhicules${D.demo?" · démonstration":""}</div><h1>Quel véhicule contrôlez-vous&nbsp;?</h1></div>
+ <div class="vcards">${V.length?V.map(x=>{const d=DIMS[x.type]||DIMS.fourgon;return `<a class="vcard" href="#/vehicule/${encodeURIComponent(x.id)}"><div class="vsil"><svg viewBox="-2 -2 ${d.L+4} ${d.H+4}">${side(d,false,false)}</svg></div><div class="vn"><div><b>${esc(x.nom)}</b><small>${esc(TYPES[x.type]||"")}${x.dernierControle?" · dernier contrôle "+fmtD(x.dernierControle):""}</small></div>${plate(x.plaque,x.dept,34)}</div><span class="go">Commencer le contrôle →</span></a>`}).join(""):'<div class="vcard">Aucun véhicule enregistré.</div>'}</div>`;
+}
+function formView(v){
+ APP.innerHTML=`<div class="hero"><a class="back" href="#/vehicule">← Autre véhicule</a><div class="hk">Contrôle hebdomadaire</div><h1>${esc(v.nom)}</h1>${plate(v.plaque,v.dept,42)}</div><div id="vf" class="wrapv">${VF_HTML}</div>`;
+ initVehicle(v,DIMS[v.type]||DIMS.fourgon);
+}
+
+/* ===== Schémas des véhicules (traits fins) ===== */
+const f=x=>Math.round(x*10)/10;
+const IN="#1b1b1b",ST=`stroke="${IN}" stroke-width=".85" stroke-linejoin="round" stroke-linecap="round"`,B='fill="#fff"',GL='fill="#fff"',LT='fill="#fff"',OL=`fill="#fff" ${ST}`;
+const LN=(x1,y1,x2,y2,w)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${IN}" stroke-width="${w||.55}"/>`;
+function wheel(cx,cy,r){
+ const c=f(cx),y=f(cy);let s=`<path d="M${f(cx-r*1.2)} ${f(cy+r*.1)}A${f(r*1.2)} ${f(r*1.2)} 0 0 1 ${f(cx+r*1.2)} ${f(cy+r*.1)}Z" fill="#fff"/><path d="M${f(cx-r*1.2)} ${f(cy+r*.1)}A${f(r*1.2)} ${f(r*1.2)} 0 0 1 ${f(cx+r*1.2)} ${f(cy+r*.1)}" fill="none" ${ST}/><circle cx="${c}" cy="${y}" r="${f(r)}" ${OL}/><circle cx="${c}" cy="${y}" r="${f(r*.86)}" fill="none" stroke="${IN}" stroke-width=".5"/><circle cx="${c}" cy="${y}" r="${f(r*.58)}" ${OL}/><circle cx="${c}" cy="${y}" r="${f(r*.36)}" fill="none" stroke="${IN}" stroke-width=".6"/>`;
+ for(let i=0;i<5;i++){const a=i*Math.PI*2/5-Math.PI/2;s+=`<circle cx="${f(cx+Math.cos(a)*r*.22)}" cy="${f(cy+Math.sin(a)*r*.22)}" r="${f(r*.045)}" fill="none" stroke="${IN}" stroke-width=".5"/>`}
+ return s+`<circle cx="${c}" cy="${y}" r="${f(r*.08)}" fill="none" stroke="${IN}" stroke-width=".6"/>`;}
+
+/* ---- Caisson 20 m³ (Ducato) ---- */
+function sideBox(d,right,m){
+ const {L,H}=d,X=k=>f(L*k),Y=k=>f(H*k),wy=H*.82,wr=H*.15,xr=L*.8;
+ const flare=cx=>`<path d="M${f(cx-wr*1.32)} ${f(wy+wr*.1)}A${f(wr*1.32)} ${f(wr*1.32)} 0 0 1 ${f(cx+wr*1.32)} ${f(wy+wr*.1)}" fill="none" ${ST}/>`;
+ const boxb=`<path d="M${X(.236)} ${Y(.25)}L${X(.272)} ${Y(.06)}Q${X(.276)} ${Y(.03)} ${X(.3)} ${Y(.03)}L${L-9} ${Y(.03)}Q${L-2} ${Y(.03)} ${L-2} ${Y(.1)}L${L-2} ${Y(.76)}L${X(.3)} ${Y(.76)}L${X(.3)} ${Y(.25)}Z" ${B} ${ST}/>
+ ${LN(X(.3),Y(.075),L-4,Y(.075))}${LN(X(.3),Y(.72),L-4,Y(.72))}${LN(X(.276),Y(.075),X(.3),Y(.075))}
+ ${right?`<rect x="${X(.315)}" y="${Y(.12)}" width="${X(.075)}" height="${Y(.6)}" rx="1.5" fill="none" ${ST}/><rect x="${X(.373)}" y="${Y(.4)}" width="${X(.008)}" height="${Y(.07)}" rx="1" ${OL}/>`:""}
+ <rect x="${X(.962)}" y="${Y(.07)}" width="${f(L*.03-1)}" height="${Y(.65)}" rx="1.5" fill="none" ${ST}/><rect x="${X(.962)}" y="${Y(.12)}" width="3" height="${Y(.07)}" rx="1" ${OL}/><rect x="${X(.962)}" y="${Y(.55)}" width="3" height="${Y(.07)}" rx="1" ${OL}/><rect x="${L-5}" y="${Y(.63)}" width="3" height="${Y(.07)}" rx="1" ${OL}/>`;
+ const chassis=`<rect x="${X(.06)}" y="${Y(.76)}" width="${f(L*.9)}" height="${Y(.035)}" rx="1.5" ${OL}/><rect x="${X(.42)}" y="${Y(.795)}" width="${X(.16)}" height="${Y(.075)}" rx="2" ${OL}/>${LN(X(.9),Y(.795),X(.965),Y(.725),.8)}${LN(X(.88),Y(.795),X(.95),Y(.74),.8)}<rect x="${X(.9)}" y="${Y(.83)}" width="${X(.095)}" height="${Y(.04)}" rx="2" ${OL}/>`;
+ const cab=`<path d="M4 ${Y(.8)}L3 ${Y(.66)}Q3 ${Y(.58)} ${X(.04)} ${Y(.565)}C${X(.09)} ${Y(.56)} ${X(.13)} ${Y(.545)} ${X(.158)} ${Y(.51)}C${X(.18)} ${Y(.45)} ${X(.21)} ${Y(.33)} ${X(.228)} ${Y(.268)}Q${X(.232)} ${Y(.248)} ${X(.25)} ${Y(.248)}L${X(.3)} ${Y(.248)}L${X(.3)} ${Y(.8)}Z" ${B} ${ST}/>
+ <path d="M${X(.172)} ${Y(.5)}C${X(.195)} ${Y(.43)} ${X(.218)} ${Y(.34)} ${X(.232)} ${Y(.285)}Q${X(.236)} ${Y(.265)} ${X(.252)} ${Y(.265)}L${X(.288)} ${Y(.265)}Q${X(.298)} ${Y(.265)} ${X(.298)} ${Y(.28)}L${X(.298)} ${Y(.76)}L${X(.155)} ${Y(.76)}Z" fill="none" ${ST}/>
+ <path d="M${X(.185)} ${Y(.48)}C${X(.2)} ${Y(.42)} ${X(.218)} ${Y(.35)} ${X(.23)} ${Y(.31)}Q${X(.234)} ${Y(.295)} ${X(.248)} ${Y(.295)}L${X(.285)} ${Y(.295)}Q${X(.292)} ${Y(.295)} ${X(.292)} ${Y(.31)}L${X(.292)} ${Y(.48)}Z" ${GL} ${ST}/>
+ ${LN(X(.155),Y(.7),X(.3),Y(.7))}<rect x="${X(.268)}" y="${Y(.52)}" width="${X(.022)}" height="${Y(.02)}" rx="1" ${OL}/>
+ ${LN(X(.18),Y(.44),X(.165),Y(.4),.85)}<rect x="${X(.142)}" y="${Y(.3)}" width="${X(.026)}" height="${Y(.13)}" rx="3" ${OL}/>
+ <path d="M${X(.012)} ${Y(.525)}L${X(.06)} ${Y(.5)}Q${X(.075)} ${Y(.5)} ${X(.075)} ${Y(.52)}L${X(.07)} ${Y(.585)}L${X(.014)} ${Y(.59)}Z" fill="#fff" ${ST}/><ellipse cx="${X(.125)}" cy="${Y(.575)}" rx="${X(.01)}" ry="${Y(.012)}" fill="none" ${ST}/>
+ <rect x="${X(.004)}" y="${Y(.66)}" width="${X(.115)}" height="${Y(.13)}" rx="4" ${OL}/>${LN(X(.012),Y(.72),X(.108),Y(.72))}<circle cx="${X(.09)}" cy="${Y(.755)}" r="2" fill="none" ${ST}/>`;
+ return `<g ${m?`transform="translate(${L},0) scale(-1,1)"`:""}>${boxb}${chassis}${cab}${flare(L*.19)}${flare(xr)}${wheel(L*.19,wy,wr)}${wheel(xr,wy,wr)}</g>`;}
+function frontBox(d){
+ const {W,H}=d,X=k=>f(W*k),Y=k=>f(H*k);
+ return `<rect x="2" y="${Y(.02)}" width="${W-4}" height="${Y(.72)}" rx="7" ${B} ${ST}/>
+ <polygon points="${X(.15)},${Y(.27)} ${X(.2)},${Y(.08)} ${X(.8)},${Y(.08)} ${X(.85)},${Y(.27)}" ${B} ${ST}/>${LN(X(.2),Y(.15),X(.8),Y(.15))}
+ <rect x="${X(.1)}" y="${Y(.27)}" width="${X(.8)}" height="${Y(.53)}" rx="12" ${B} ${ST}/>
+ <rect x="${X(.16)}" y="${Y(.31)}" width="${X(.68)}" height="${Y(.22)}" rx="8" ${GL} ${ST}/>
+ <path d="M${X(.2)} ${Y(.5)}L${X(.5)} ${Y(.43)}M${X(.5)} ${Y(.5)}L${X(.8)} ${Y(.43)}" fill="none" ${ST}/>
+ <path d="M${X(.14)} ${Y(.55)}Q${X(.5)} ${Y(.53)} ${X(.86)} ${Y(.55)}" fill="none" stroke="${IN}" stroke-width=".5"/>
+ <path d="M${X(.12)} ${Y(.585)}L${X(.17)} ${Y(.565)}L${X(.31)} ${Y(.565)}L${X(.33)} ${Y(.64)}L${X(.13)} ${Y(.645)}Z" fill="#fff" ${ST}/><path d="M${X(.88)} ${Y(.585)}L${X(.83)} ${Y(.565)}L${X(.69)} ${Y(.565)}L${X(.67)} ${Y(.64)}L${X(.87)} ${Y(.645)}Z" fill="#fff" ${ST}/>
+ <rect x="${X(.36)}" y="${Y(.565)}" width="${X(.28)}" height="${Y(.08)}" rx="3" ${OL}/>${LN(X(.38),Y(.585),X(.46),Y(.585))}${LN(X(.54),Y(.585),X(.62),Y(.585))}${LN(X(.38),Y(.625),X(.62),Y(.625))}<circle cx="${X(.5)}" cy="${Y(.605)}" r="2.4" fill="#fff" ${ST}/>
+ <rect x="${X(.05)}" y="${Y(.68)}" width="${X(.9)}" height="${Y(.12)}" rx="5" ${OL}/><rect x="${X(.34)}" y="${Y(.715)}" width="${X(.32)}" height="${Y(.055)}" fill="#fff" ${ST}/>
+ <circle cx="${X(.16)}" cy="${Y(.74)}" r="2.6" fill="#fff" ${ST}/><circle cx="${X(.84)}" cy="${Y(.74)}" r="2.6" fill="#fff" ${ST}/>
+ ${LN(X(.1),Y(.4),X(.05),Y(.4),.85)}${LN(X(.9),Y(.4),X(.95),Y(.4),.85)}
+ <rect x="0" y="${Y(.33)}" width="${X(.06)}" height="${Y(.16)}" rx="3" ${OL}/><rect x="${X(.94)}" y="${Y(.33)}" width="${X(.06)}" height="${Y(.16)}" rx="3" ${OL}/>
+ <rect x="${X(.08)}" y="${Y(.8)}" width="${X(.15)}" height="${Y(.18)}" rx="3" ${OL}/><rect x="${X(.77)}" y="${Y(.8)}" width="${X(.15)}" height="${Y(.18)}" rx="3" ${OL}/>`;}
+function rearBox(d){
+ const {W,H}=d,X=k=>f(W*k),Y=k=>f(H*k);
+ return `<rect x="2" y="${Y(.02)}" width="${W-4}" height="${Y(.74)}" rx="6" ${B} ${ST}/>
+ <rect x="${X(.07)}" y="${Y(.07)}" width="${X(.86)}" height="${Y(.64)}" rx="3" fill="none" ${ST}/>${LN(X(.07),Y(.4),X(.93),Y(.4))}${LN(X(.07),Y(.56),X(.93),Y(.56))}
+ <rect x="${X(.03)}" y="${Y(.12)}" width="4" height="${Y(.08)}" rx="1" ${OL}/><rect x="${X(.03)}" y="${Y(.5)}" width="4" height="${Y(.08)}" rx="1" ${OL}/><rect x="${f(W*.97-4)}" y="${Y(.12)}" width="4" height="${Y(.08)}" rx="1" ${OL}/><rect x="${f(W*.97-4)}" y="${Y(.5)}" width="4" height="${Y(.08)}" rx="1" ${OL}/>
+ <rect x="${X(.4)}" y="${Y(.11)}" width="${X(.2)}" height="${Y(.04)}" rx="2" ${OL}/>
+ <rect x="${X(.04)}" y="${Y(.6)}" width="${X(.11)}" height="${Y(.1)}" rx="2" ${OL}/><rect x="${X(.85)}" y="${Y(.6)}" width="${X(.11)}" height="${Y(.1)}" rx="2" ${OL}/>
+ <rect x="${X(.1)}" y="${Y(.76)}" width="${X(.8)}" height="${Y(.055)}" rx="2" ${OL}/><rect x="${X(.36)}" y="${Y(.765)}" width="${X(.28)}" height="${Y(.045)}" fill="#fff" ${ST}/>
+ ${LN(X(.22),Y(.815),X(.22),Y(.9),.8)}${LN(X(.78),Y(.815),X(.78),Y(.9),.8)}
+ <rect x="${X(.07)}" y="${Y(.84)}" width="${X(.15)}" height="${Y(.14)}" rx="3" ${OL}/><rect x="${X(.78)}" y="${Y(.84)}" width="${X(.15)}" height="${Y(.14)}" rx="3" ${OL}/>`;}
+
+/* ---- Fourgon (Trafic) ---- */
+function side(d,right,m){
+ if(d.box)return sideBox(d,right,m);
+ const {L,H}=d,X=k=>f(L*k),Y=k=>f(H*k),wy=H*.8,wr=H*.15,xr=L*.78;
+ const b=`<path d="M3 ${Y(.76)}L3 ${Y(.63)}Q3 ${Y(.57)} ${X(.04)} ${Y(.555)}C${X(.09)} ${Y(.54)} ${X(.14)} ${Y(.525)} ${X(.175)} ${Y(.47)}C${X(.205)} ${Y(.37)} ${X(.24)} ${Y(.2)} ${X(.28)} ${Y(.115)}Q${X(.29)} ${Y(.095)} ${X(.315)} ${Y(.095)}L${L-9} ${Y(.095)}Q${L-2} ${Y(.095)} ${L-2} ${Y(.17)}L${L-2} ${Y(.76)}Z" ${B} ${ST}/>
+ ${LN(X(.37),Y(.45),L-4,Y(.45),.5)}
+ <rect x="${X(.06)}" y="${Y(.735)}" width="${f(L*.88)}" height="${Y(.03)}" rx="1.5" ${OL}/><rect x="${X(.93)}" y="${Y(.66)}" width="${f(L*.07-1)}" height="${Y(.11)}" rx="2.5" ${OL}/><rect x="${L-5}" y="${Y(.24)}" width="3" height="${Y(.14)}" rx="1" ${OL}/>
+ ${right?`<rect x="${X(.43)}" y="${Y(.2)}" width="${X(.25)}" height="${Y(.54)}" rx="4" fill="none" ${ST}/>${LN(X(.4),Y(.17),X(.78),Y(.17),.8)}<rect x="${X(.44)}" y="${Y(.46)}" width="${X(.03)}" height="${Y(.02)}" rx="1" ${OL}/>`:""}`;
+ const door=`<path d="M${X(.19)} ${Y(.49)}C${X(.215)} ${Y(.4)} ${X(.245)} ${Y(.26)} ${X(.262)} ${Y(.2)}L${X(.37)} ${Y(.2)}L${X(.37)} ${Y(.74)}L${X(.175)} ${Y(.74)}Z" fill="none" ${ST}/>
+ <path d="M${X(.205)} ${Y(.45)}C${X(.225)} ${Y(.37)} ${X(.25)} ${Y(.27)} ${X(.265)} ${Y(.225)}L${X(.355)} ${Y(.225)}L${X(.355)} ${Y(.45)}Z" ${GL} ${ST}/>
+ <rect x="${X(.335)}" y="${Y(.52)}" width="${X(.02)}" height="${Y(.02)}" rx="1" ${OL}/>${LN(X(.2),Y(.44),X(.186),Y(.4),.85)}<rect x="${X(.164)}" y="${Y(.3)}" width="${X(.025)}" height="${Y(.12)}" rx="3" ${OL}/>`;
+ return `<g ${m?`transform="translate(${L},0) scale(-1,1)"`:""}>${b}${door}
+ <rect x="${X(.008)}" y="${Y(.52)}" width="${X(.05)}" height="${Y(.065)}" rx="3" fill="#fff" ${ST}/><rect x="${X(.004)}" y="${Y(.66)}" width="${X(.1)}" height="${Y(.12)}" rx="4" ${OL}/>
+ ${wheel(L*.19,wy,wr)}${wheel(xr,wy,wr)}</g>`;}
+function topView(d){
+ const {L,W,box}=d,X=k=>f(L*k),y0=6,xr=L*(box?.8:.78);
+ const ws=`<path d="M${X(box?.17:.19)} ${f(y0+W*.2)}Q${X(box?.2:.22)} ${f(y0+W*.5)} ${X(box?.17:.19)} ${f(y0+W*.8)}L${X(box?.255:.27)} ${f(y0+W*.86)}L${X(box?.255:.27)} ${f(y0+W*.14)}Z" ${GL} ${ST}/>`;
+ const thin=(x1,y1,x2,y2)=>LN(x1,y1,x2,y2,.5);
+ const body=box?`<rect x="${X(.285)}" y="${y0}" width="${f(L*.715-3)}" height="${W}" rx="7" ${B} ${ST}/><rect x="${X(.31)}" y="${y0+5}" width="${f(L*.66-3)}" height="${W-10}" rx="4" fill="none" stroke="${IN}" stroke-width=".5"/>${[.45,.6,.75].map(k=>thin(X(k),y0+6,X(k),y0+W-6)).join("")}<rect x="3" y="${f(y0+W*.06)}" width="${X(.3)}" height="${f(W*.88)}" rx="14" ${B} ${ST}/>${thin(X(.09),f(y0+W*.12),X(.09),f(y0+W*.88))}${ws}${thin(X(.262),y0+3,X(.262),y0+W-3)}<rect x="${f(L-L*.035-3)}" y="${y0+4}" width="${X(.03)}" height="${W-8}" rx="2" fill="none" ${ST}/>`
+ :`<rect x="3" y="${y0}" width="${L-6}" height="${W}" rx="13" ${B} ${ST}/>${thin(X(.09),f(y0+W*.1),X(.09),f(y0+W*.9))}${ws}<rect x="${X(.38)}" y="${y0+5}" width="${X(.56)}" height="${W-10}" rx="6" fill="none" stroke="${IN}" stroke-width=".5"/>`;
+ return `${body}<rect x="${X(.165)}" y="1" width="${X(.055)}" height="6" rx="3" ${OL}/><rect x="${X(.165)}" y="${y0+W-1}" width="${X(.055)}" height="6" rx="3" ${OL}/>${[L*.19,xr].map(c=>`<rect x="${f(c-9)}" y="2" width="18" height="5" rx="2.5" ${OL}/><rect x="${f(c-9)}" y="${y0+W-1}" width="18" height="5" rx="2.5" ${OL}/>`).join("")}`;}
+function front(d){
+ if(d.box)return frontBox(d);
+ const {W,H}=d,X=k=>f(W*k),Y=k=>f(H*k),ct=.07,wt=.11,wh=.3,lt=.5,x0=.04;
+ return `<rect x="${X(x0)}" y="${Y(ct)}" width="${X(1-2*x0)}" height="${Y(.8-ct)}" rx="12" ${B} ${ST}/>
+ <rect x="${X(x0+.07)}" y="${Y(wt)}" width="${X(1-2*x0-.14)}" height="${Y(wh)}" rx="8" ${GL} ${ST}/>
+ <path d="M${X(x0+.1)} ${Y(wt+wh-.03)}L${X(.5)} ${Y(wt+wh-.09)}M${X(.5)} ${Y(wt+wh-.03)}L${X(.9-x0)} ${Y(wt+wh-.09)}" fill="none" ${ST}/>
+ <rect x="${X(x0+.03)}" y="${Y(lt)}" width="${X(.19)}" height="${Y(.075)}" rx="4" fill="#fff" ${ST}/><rect x="${X(.97-x0-.19)}" y="${Y(lt)}" width="${X(.19)}" height="${Y(.075)}" rx="4" fill="#fff" ${ST}/>
+ <rect x="${X(.36)}" y="${Y(lt)}" width="${X(.28)}" height="${Y(.075)}" rx="3" ${OL}/><circle cx="${X(.5)}" cy="${Y(lt+.037)}" r="2.4" fill="#fff" ${ST}/>${LN(X(.38),Y(lt+.02),X(.45),Y(lt+.02),.5)}${LN(X(.55),Y(lt+.02),X(.62),Y(lt+.02),.5)}${LN(X(.38),Y(lt+.055),X(.62),Y(lt+.055),.5)}
+ <rect x="${X(.05)}" y="${Y(.69)}" width="${X(.9)}" height="${Y(.11)}" rx="5" ${OL}/><rect x="${X(.34)}" y="${Y(.715)}" width="${X(.32)}" height="${Y(.055)}" rx="1" fill="#fff" ${ST}/>
+ <circle cx="${X(.17)}" cy="${Y(.745)}" r="2.4" fill="#fff" ${ST}/><circle cx="${X(.83)}" cy="${Y(.745)}" r="2.4" fill="#fff" ${ST}/>
+ ${LN(X(x0),Y(ct+.14),X(x0-.04),Y(ct+.14),.85)}${LN(X(1-x0),Y(ct+.14),X(1-x0+.04),Y(ct+.14),.85)}
+ <rect x="0" y="${Y(ct+.07)}" width="${X(.07)}" height="${Y(.15)}" rx="3" ${OL}/><rect x="${X(.93)}" y="${Y(ct+.07)}" width="${X(.07)}" height="${Y(.15)}" rx="3" ${OL}/>
+ <rect x="${X(.08)}" y="${Y(.8)}" width="${X(.15)}" height="${Y(.18)}" rx="3" ${OL}/><rect x="${X(.77)}" y="${Y(.8)}" width="${X(.15)}" height="${Y(.18)}" rx="3" ${OL}/>`;}
+function rear(d){
+ if(d.box)return rearBox(d);
+ const {W,H}=d,X=k=>f(W*k),Y=k=>f(H*k),t=.07,h=.74,tw=X(.14);
+ return `<rect x="5" y="${Y(t)}" width="${W-10}" height="${Y(h)}" rx="7" ${B} ${ST}/>
+ ${LN(W/2,Y(t),W/2,Y(t+h),.85)}
+ <rect x="${X(.07)}" y="${Y(t+.05)}" width="${X(.39)}" height="${Y(h-.12)}" rx="4" fill="none" stroke="${IN}" stroke-width=".5"/><rect x="${X(.54)}" y="${Y(t+.05)}" width="${X(.39)}" height="${Y(h-.12)}" rx="4" fill="none" stroke="${IN}" stroke-width=".5"/>
+ <rect x="${f(W/2-6)}" y="${Y(.42)}" width="3.2" height="${Y(.1)}" rx="1" ${OL}/><rect x="${f(W/2+2.8)}" y="${Y(.42)}" width="3.2" height="${Y(.1)}" rx="1" ${OL}/>
+ <rect x="3" y="${Y(.14)}" width="3" height="${Y(.08)}" rx="1" ${OL}/><rect x="3" y="${Y(.5)}" width="3" height="${Y(.08)}" rx="1" ${OL}/><rect x="${W-6}" y="${Y(.14)}" width="3" height="${Y(.08)}" rx="1" ${OL}/><rect x="${W-6}" y="${Y(.5)}" width="3" height="${Y(.08)}" rx="1" ${OL}/>
+ <rect x="${X(.06)}" y="${Y(.58)}" width="${X(.08)}" height="${Y(.12)}" rx="2" ${OL}/><rect x="${X(.86)}" y="${Y(.58)}" width="${X(.08)}" height="${Y(.12)}" rx="2" ${OL}/>
+ <rect x="${X(.35)}" y="${Y(.62)}" width="${X(.3)}" height="${Y(.07)}" rx="1" fill="#fff" ${ST}/>
+ <rect x="${X(.04)}" y="${Y(.76)}" width="${X(.92)}" height="${Y(.08)}" rx="4" ${OL}/>
+ <rect x="1" y="${Y(.84)}" width="${tw}" height="${Y(.14)}" rx="3" ${OL}/><rect x="${f(W-1-tw)}" y="${Y(.84)}" width="${tw}" height="${Y(.14)}" rx="3" ${OL}/>`;}
+
+/* ---- Zones touchées ---- */
+function sideZone(fx,y,d,right){const t=fx/d.L,u=y/d.H,b=d.box,wy=b?.82:.8;
+ if(Math.hypot(fx-d.L*.19,y-d.H*wy)<d.H*.18)return "Roue avant";
+ if(Math.hypot(fx-d.L*(b?.8:.78),y-d.H*wy)<d.H*.18)return "Roue arrière";
+ if(b){
+  if(t>.955&&u>.05&&u<.74)return "Hayon élévateur";
+  if(right&&t>=.31&&t<.4&&u>.1&&u<.74)return "Porte latérale du caisson";
+  if(t>=.29&&u<.12)return "Toit du caisson";
+  if(t<.29&&u<.3)return "Carénage / toit de cabine";
+  if(t<.1)return u>.6?"Pare-chocs avant":"Avant / phare";
+  if(u>.76&&t<.93)return "Châssis / bas de caisse";
+  if(t<.15)return "Aile avant";
+  if(t<.3)return "Porte "+(right?"passager":"conducteur");
+  if(t<.55)return "Caisson (avant)";
+  if(t<.8)return "Caisson (milieu)";
+  return t>.9&&u>.76?"Pare-chocs arrière":"Caisson (arrière)";
+ }
+ if(u<.14)return "Toit";
+ if(t<.1)return u>.6?"Pare-chocs avant":"Avant / phare";
+ if(u>.7&&t<.9)return "Bas de caisse";
+ if(t<.18)return "Aile avant";
+ if(t<.37)return "Porte "+(right?"passager":"conducteur");
+ if(t<.7)return right?"Porte latérale coulissante":"Flanc de caisse";
+ if(t<.9)return right?"Panneau arrière":"Flanc de caisse (arrière)";
+ return u>.6?"Pare-chocs arrière":"Angle / feu arrière";}
+const zn={
+ "Dessus":(x,y,d)=>{const t=x/d.L,s=y>d.W/2+6?"gauche":"droit";
+  if(t>.16&&t<.23&&(y<7||y>d.W+5))return "Rétroviseur "+s;
+  if(d.box)return t<.17?"Capot":t<.26?"Pare-brise":t<.29?"Toit de la cabine":t<.6?"Toit du caisson (avant)":"Toit du caisson (arrière)";
+  return t<.19?"Capot":t<.28?"Pare-brise":t<.37?"Toit de la cabine":t<.68?"Toit de la caisse (avant)":t<.93?"Toit de la caisse (arrière)":"Haut des portes arrière";},
+ "Côté gauche":(x,y,d)=>sideZone(x,y,d,false),
+ "Côté droit":(x,y,d)=>sideZone(d.L-x,y,d,true),
+ "Avant":(x,y,d)=>{const s=x<d.W/2?"droit":"gauche",u=y/d.H,b=d.box;
+  if(u>.78&&(x<13||x>d.W-13))return "Roue avant "+s;
+  if(u>(b?.33:.14)&&u<(b?.5:.3)&&(x<7||x>d.W-7))return "Rétroviseur "+s;
+  if(b&&u<.27)return "Carénage / caisson";
+  return u<.12?"Toit":u<(b?.54:.42)?"Pare-brise":u<.67?((x<d.W*.35||x>d.W*.65)?"Phare "+s:"Calandre"):"Pare-chocs avant";},
+ "Arrière":(x,y,d)=>{const s=x<d.W/2?"gauche":"droite",u=y/d.H;
+  if(u>.82&&(x<14||x>d.W-14))return "Roue arrière "+s;
+  if(u<.1)return d.box?"Toit du caisson":"Toit (arrière)";
+  if((x<d.W*.17||x>d.W*.83)&&u>.56&&u<.72)return "Feu arrière "+s;
+  return u<.74?(d.box?"Hayon élévateur":"Porte arrière "+s):"Pare-chocs arrière";}
+};
+function svgMarkup(d){
+ const {L,H,W}=d,VBW=300,GAP=20;let y=0,out="";
+ const add=(label,w,h,x,draw)=>{out+=`<text x="${x}" y="${y+10}" font-size="11" font-weight="600" fill="#6f6c66" font-family="sans-serif">${label}</text><g class="v" data-v="${label}" transform="translate(${x},${y+14})"><rect width="${w}" height="${h}" fill="#fff" fill-opacity="0"/>${draw}<g class="mk"></g></g>`;};
+ const xc=(VBW-L)/2;
+ add("Dessus",L,W+12,xc,topView(d));y+=14+W+12+GAP;
+ add("Côté gauche",L,H,xc,side(d,false,false));y+=14+H+GAP;
+ add("Côté droit",L,H,xc,side(d,true,true));y+=14+H+GAP;
+ add("Avant",W,H,VBW/2-W-14,front(d));add("Arrière",W,H,VBW/2+14,rear(d));y+=14+H+GAP;
+ return `<svg id="svg" viewBox="0 0 ${VBW} ${y}" xmlns="http://www.w3.org/2000/svg" style="width:100%;background:#fff;border-radius:14px;touch-action:manipulation"><rect width="${VBW}" height="${y}" fill="#fff"/>${out}</svg>`;
+}
+
+/* ===== Formulaire de contrôle hebdomadaire ===== */
+const SECTIONS=[
+["Extérieur",["Pneus : usure, hernies, objets plantés","Pression des pneus","Carrosserie : chocs, rayures, nouveaux dégâts","Pare-brise et vitres (fissures, impacts)","Rétroviseurs","Feux : phares, clignotants, stop, recul","Balais d’essuie-glace","Plaques d’immatriculation lisibles","Portes et hayon : ouverture et fermeture"]],
+["Niveaux",["Carburant suffisant","Huile moteur","Liquide de refroidissement","Liquide lave-glace","Liquide de frein","AdBlue suffisant"]],
+["Habitacle et sécurité",["Voyants tableau de bord éteints","Freins (pédale ferme, frein à main)","Direction (pas de jeu ni bruit anormal)","Ceintures de sécurité","Klaxon","Propreté intérieure / extérieure"]]
+];
+const VF_HTML=`<div class="stick"><div class="step" id="step">Étape 1/2 · Points de contrôle</div><div class="bar"><i id="barfill"></i></div></div>
+<form id="p1" class="card" onsubmit="return false">
+<h2>Identification</h2>
+<label class="f" for="date">Date</label><input type="date" id="date">
+<label class="f" for="driver">Nom du conducteur</label><input id="driver" autocomplete="name">
+<label class="f" for="km">Kilométrage actuel (km)</label><input id="km" type="number" inputmode="numeric" min="0">
+<div id="kmhint" class="hint" style="margin:6px 0 0"></div>
+<div id="sections"></div>
+<label class="f" for="notes">Remarques générales</label><textarea id="notes" rows="3"></textarea>
+<div id="err" class="err"></div>
+<button class="btn" id="next" type="button">Suivant : schéma du véhicule</button>
+</form>
+<section id="p2" class="card" hidden>
+<h2>Schéma du véhicule</h2>
+<p class="hint">Touchez l’endroit exact d’un nouveau dommage (choc, rayure, bris…). La zone est reconnue automatiquement.</p>
+<div id="map"></div><div id="marks"></div>
+<label class="chk" id="nodmgrow"><input type="checkbox" id="nodmg"> Je confirme : aucun nouveau dommage constaté</label>
+<div id="err2" class="err"></div>
+<button class="btn pri" id="send" type="button">Envoyer le contrôle</button>
+<button class="btn sec" id="back" type="button">Retour</button>
+</section>
+<section id="result" class="card" hidden>
+<div id="status" class="status"></div>
+<h2>Récapitulatif</h2>
+<img id="schimg" alt="Schéma des dommages" hidden>
+<pre id="summary"></pre>
+<button class="btn" id="retry" type="button" hidden>Réessayer l’envoi</button>
+<a class="btn sec" id="mail" href="#" hidden>Envoyer aussi par e-mail (sans photos)</a>
+<button class="btn sec" id="copy" type="button">Copier le compte rendu</button>
+<button class="btn sec" type="button" onclick="window.print()">Imprimer / PDF</button>
+<a class="btn sec" href="#/vehicule">Nouveau contrôle</a>
+</section>`;
+function shrink(file,max=1000,q=.65){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
+ im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;
+ c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",q));};im.onerror=rej;im.src=u;});}
+function initVehicle(v,DIM){
+ const g=id=>document.getElementById(id),KEY="km_"+v.plaque;let n=0,marks=[],PAYLOAD=null,warned=false;
+ g("sections").innerHTML=SECTIONS.map(([t,items])=>`<div class="sh"><h2>${t}</h2><button type="button" class="allok">Tout OK</button></div>`+items.map(q=>{const i=n++;
+  return `<div class="item" data-q="${esc(q)}"><div class="q">${esc(q)}</div><div class="opts"><label class="o"><input type="radio" name="r${i}" value="OK">OK</label><label class="k"><input type="radio" name="r${i}" value="Anomalie">Anomalie</label></div><textarea rows="2" placeholder="Décrivez le problème…"></textarea><div class="ph"><label class="photo">Ajouter une photo<input type="file" accept="image/*" capture="environment"></label><img class="thumb" alt="Photo de l’anomalie"></div></div>`}).join("")).join("");
+ const rows=()=>[...document.querySelectorAll("#vf .item")];
+ const upd=()=>{const r=rows(),d=r.filter(x=>x.querySelector("input:checked")).length;g("barfill").style.width=(100*d/r.length)+"%";g("step").textContent="Étape 1/2 · Points de contrôle · "+d+"/"+r.length;};
+ rows().forEach(el=>el.addEventListener("change",async e=>{
+  const th=el.querySelector(".thumb");
+  if(e.target.type==="file"){const fl=e.target.files[0];if(fl){try{el._photo=await shrink(fl);th.src=el._photo;th.style.display="block";}catch(x){}}return;}
+  const ko=el.querySelector("input[type=radio]:checked")?.value==="Anomalie";el.classList.toggle("ko",ko);
+  if(!ko){el._photo=null;th.removeAttribute("src");th.style.display="none";el.querySelector("input[type=file]").value="";}
+  upd();
+ }));
+ g("sections").addEventListener("click",e=>{const b=e.target.closest(".allok");if(!b)return;let el=b.closest(".sh").nextElementSibling;
+  while(el&&el.classList.contains("item")){if(!el.querySelector("input:checked")){const o=el.querySelector('input[value="OK"]');o.checked=true;o.dispatchEvent(new Event("change",{bubbles:true}));}el=el.nextElementSibling;}});
+ g("date").value=new Date().toISOString().slice(0,10);
+ const drv=LS.get("drv");if(drv)g("driver").value=drv;
+ let last=Math.max(Number(LS.get(KEY))||0,Number(v.dernierKm)||0)||null;
+ if(last)g("kmhint").textContent="Dernier relevé : "+last.toLocaleString("fr-FR")+" km"+(v.dernierControle?" ("+fmtD(v.dernierControle)+")":"");
+ g("km").addEventListener("input",()=>{warned=false});
+ upd();
+ g("next").onclick=()=>{
+  const err=g("err");err.textContent="";
+  const driver=g("driver").value.trim(),km=parseInt(g("km").value);
+  if(!driver||isNaN(km)){err.textContent="Renseignez votre nom et le kilométrage.";return;}
+  if(last&&km<last){err.textContent="Le kilométrage est inférieur au dernier relevé ("+last+" km).";return;}
+  if(last&&km-last>3000&&!warned){err.textContent="Écart de "+(km-last)+" km depuis le dernier relevé : vérifiez la saisie, puis appuyez de nouveau sur Suivant.";warned=true;return;}
+  const miss=rows().find(r=>!r.querySelector("input:checked"));
+  if(miss){err.textContent="Point non renseigné : "+miss.dataset.q;miss.scrollIntoView({block:"center"});return;}
+  if(rows().some(r=>r.querySelector("input:checked").value==="Anomalie"&&!r.querySelector("textarea").value.trim())){err.textContent="Précisez chaque anomalie signalée.";return;}
+  g("p1").hidden=true;g("p2").hidden=false;g("step").textContent="Étape 2/2 · Schéma du véhicule";g("barfill").style.width="100%";
+  if(!g("svg"))buildMap();window.scrollTo(0,0);
+ };
+ g("back").onclick=()=>{g("p2").hidden=true;g("p1").hidden=false;upd();window.scrollTo(0,0);};
+ function buildMap(){
+  g("map").innerHTML=svgMarkup(DIM);const svg=g("svg");
+  svg.addEventListener("click",ev=>{const gr=ev.target.closest("g.v");if(!gr)return;
+   const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const q=p.matrixTransform(gr.getScreenCTM().inverse());
+   marks.push({v:gr.dataset.v,z:zn[gr.dataset.v](q.x,q.y,DIM),x:Math.round(q.x),y:Math.round(q.y),note:""});renderMarks();});
+ }
+ function renderMarks(){
+  document.querySelectorAll("#svg g.v").forEach(gr=>{gr.querySelector(".mk").innerHTML=marks.map((m,i)=>m.v!==gr.dataset.v?"":
+   `<circle cx="${m.x}" cy="${m.y}" r="7" fill="#ff5a36" stroke="#fff" stroke-width="1.5"/><text x="${m.x}" y="${m.y+3.2}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="sans-serif">${i+1}</text>`).join("");});
+  g("nodmgrow").hidden=marks.length>0;
+  g("marks").innerHTML=marks.map((m,i)=>`<div class="mrow"><b>${i+1}</b><span>${esc(m.v)}<br><em>${esc(m.z)}</em></span><input data-i="${i}" value="${esc(m.note)}" placeholder="Nature du dommage"><button type="button" data-del="${i}" aria-label="Supprimer">✕</button></div>`).join("");
+ }
+ g("marks").addEventListener("input",e=>{if(e.target.dataset.i!==undefined)marks[e.target.dataset.i].note=e.target.value;});
+ g("marks").addEventListener("click",e=>{if(e.target.dataset.del!==undefined){marks.splice(e.target.dataset.del,1);renderMarks();}});
+ function schemaImg(){return new Promise(res=>{try{
+  const s=g("svg").cloneNode(true),vb=s.viewBox.baseVal;s.setAttribute("width",vb.width*2);s.setAttribute("height",vb.height*2);s.removeAttribute("style");
+  const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)],{type:"image/svg+xml;charset=utf-8"})),im=new Image();
+  im.onload=()=>{const c=document.createElement("canvas");c.width=vb.width*2;c.height=vb.height*2;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.8));};
+  im.onerror=()=>res(null);im.src=u;}catch(e){res(null);}});}
+ g("send").onclick=async()=>{
+  if(!marks.length&&!g("nodmg").checked){g("err2").textContent="Touchez le schéma pour signaler un dommage, ou cochez « aucun nouveau dommage ».";return;}
+  g("err2").textContent="";g("send").disabled=true;g("send").textContent="Préparation…";
+  const R=rows(),bad=R.filter(r=>r.querySelector("input:checked").value==="Anomalie");
+  const driver=g("driver").value.trim(),km=parseInt(g("km").value),photos=R.filter(r=>r._photo).length;
+  let t=`CONTRÔLE HEBDOMADAIRE – ${v.nom} (${v.plaque})\nDate : ${g("date").value}\nConducteur : ${driver}\nKilométrage : ${km} km\n`;
+  t+=bad.length?`\nANOMALIES (${bad.length}) :\n`+bad.map(r=>`- ${r.dataset.q} : ${r.querySelector("textarea").value.trim()}${r._photo?" [photo]":""}`).join("\n"):"\nAucune anomalie signalée.";
+  t+=marks.length?`\n\nDOMMAGES SUR LE SCHÉMA (${marks.length}) :\n`+marks.map((m,i)=>`${i+1}. ${m.v} – ${m.z}${m.note?" – "+m.note:""}`).join("\n"):"\n\nAucun nouveau dommage constaté.";
+  t+=`\n\nPoints contrôlés : ${R.length} – OK : ${R.length-bad.length}`;
+  if(photos)t+=`\nPhotos jointes : ${photos}`;
+  if(g("notes").value.trim())t+=`\nRemarques : ${g("notes").value.trim()}`;
+  PAYLOAD={vehiculeId:v.id,dateControle:g("date").value,vehicule:v.nom,plaque:v.plaque,conducteur:driver,km,nbAnomalies:bad.length,
+   anomalies:bad.map(r=>r.dataset.q+" : "+r.querySelector("textarea").value.trim()).join(" | "),remarques:g("notes").value.trim(),
+   points:R.map(r=>({point:r.dataset.q,etat:r.querySelector("input:checked").value,commentaire:r.querySelector("textarea").value.trim(),photo:r._photo||null})),
+   nbDommages:marks.length,dommages:marks.map((m,i)=>({n:i+1,vue:m.v,zone:m.z,note:m.note})),schema:marks.length?await schemaImg():null,resume:t};
+  g("summary").textContent=t;LS.set("drv",driver);
+  if(PAYLOAD.schema){g("schimg").src=PAYLOAD.schema;g("schimg").hidden=false;}
+  if(CONFIG.email){g("mail").hidden=false;g("mail").href=`mailto:${CONFIG.email}?subject=${encodeURIComponent("Contrôle "+v.plaque+" – "+g("date").value+(bad.length||marks.length?" – ANOMALIES":""))}&body=${encodeURIComponent(t)}`;}
+  g("p2").hidden=true;g("result").hidden=false;g("step").textContent="Contrôle terminé";window.scrollTo(0,0);
+  deliver();
+ };
+ async function deliver(){
+  const st=g("status");g("retry").hidden=true;st.className="status";st.textContent="Envoi en cours…";
+  try{const j=await API.controle(PAYLOAD);if(!j.ok)throw new Error("refus");
+   LS.set(KEY,PAYLOAD.km);st.className="status ok";
+   st.innerHTML=CONFIG.api?"<b>Contrôle envoyé.</b> Merci !":"<b>Contrôle enregistré (démonstration).</b> Visible dans l’administration sur cet appareil.";
+  }catch(e){st.className="status ko";st.innerHTML="<b>Échec de l’envoi.</b> Vérifiez le réseau puis réessayez.";g("retry").hidden=false;}
+ }
+ g("retry").onclick=deliver;
+ g("copy").onclick=async()=>{try{await navigator.clipboard.writeText(g("summary").textContent);g("copy").textContent="Copié ✓";}catch(e){}};
+}
+
+/* ===== Administration ===== */
+let AD={tab:"bornes",B:[],V:[],C:null,demo:false,sel:null,edit:null,tmp:null,vedit:null,cf:""};
+async function adminView(){
+ if(CONFIG.api&&!PIN())return loginView();
+ APP.innerHTML=topbar("Administration","Chargement…",`<button class="lo noprint" id="logout" type="button">${CONFIG.api?"Se déconnecter":"Démo"}</button>`)+'<div class="pad">Chargement…</div>';
+ let D;try{D=await API.data();}catch(e){APP.innerHTML=topbar("Administration")+'<p class="pad">Impossible de charger les données. Vérifiez la connexion.</p>';return;}
+ AD.B=D.bornes||[];AD.V=D.vehicules||[];AD.demo=!!D.demo;AD.C=null;
+ APP.innerHTML=topbar("Administration",AD.demo?"Mode démonstration · enregistré sur cet appareil":(D.offline?"Hors ligne · données en cache":"Coud’pouce · bornes et véhicules"),CONFIG.api?`<button class="lo noprint" id="logout" type="button">Se déconnecter</button>`:"")
+  +`<nav class="tabs noprint">${[["bornes","Bornes"],["veh","Véhicules"],["ctl","Contrôles"],["qr","QR codes"]].map(([k,t])=>`<button data-tab="${k}" class="${AD.tab===k?"on":""}">${t}</button>`).join("")}</nav><main id="ad"></main>`;
+ const lo=$("#logout");if(lo)lo.onclick=()=>{try{sessionStorage.removeItem("pin")}catch(e){}route();};
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{AD.tab=b.dataset.tab;document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));tab();});
+ tab();
+}
+function loginView(){
+ APP.innerHTML=topbar("Administration")+`<form class="login" id="lg"><h2>Accès réservé</h2><p class="hint">Saisissez le code d’accès de l’association.</p><input type="password" id="pin" inputmode="numeric" autocomplete="current-password" placeholder="Code"><div class="err" id="lerr"></div><button class="btn" type="submit">Entrer</button></form>`;
+ $("#lg").onsubmit=async e=>{e.preventDefault();const p=$("#pin").value.trim();if(!p){$("#lerr").textContent="Saisissez le code.";return;}
+  try{const j=await API.check(p);if(!j.ok){$("#lerr").textContent="Code incorrect.";return;}try{sessionStorage.setItem("pin",p)}catch(x){}adminView();}catch(x){$("#lerr").textContent="Serveur injoignable.";}};
+}
+function tab(){cleanup();const m=$("#ad");
+ if(AD.tab==="bornes")return tabBornes(m);if(AD.tab==="veh")return tabVeh(m);if(AD.tab==="ctl")return tabCtl(m);return tabQR(m);}
+async function persist(kind,msgEl){
+ try{const j=await API.save(kind,kind==="bornes"?AD.B:AD.V);if(!j.ok)throw new Error(j.error||"refus");if(msgEl)msgEl.textContent="Enregistré.";}
+ catch(e){if(msgEl)msgEl.textContent="Échec de l’enregistrement : "+(e.message==="pin"?"code d’accès expiré, reconnectez-vous.":"vérifiez la connexion.");}
+}
+
+/* ---- Bornes ---- */
+function tabBornes(m){
+ m.innerHTML=`<div id="admap"></div><div class="wrap">
+ <div id="bl"><div class="row2"><div><b class="big" id="cnt"></b></div><button class="btn pri inl" data-a="new" type="button">+ Ajouter une borne</button></div>
+ <input type="search" id="q" placeholder="Rechercher un lieu ou une adresse"><div id="list"></div>
+ <div class="row"><button class="chip" data-a="exp" type="button">Exporter (CSV)</button><label class="chip">Importer (CSV)<input type="file" id="imp" accept=".csv,text/csv" hidden></label><a class="chip" href="#/" target="_blank" rel="noopener">Voir la carte publique</a></div><p class="msg" id="msg"></p></div>
+ <div id="bf" hidden><h2 id="ft">Ajouter une borne</h2><div class="note">Touchez la carte pour placer la borne, ou utilisez votre position devant la borne.</div>
+ <label class="f">Nom du lieu</label><input type="text" id="f-nom"><label class="f">Adresse</label><input type="text" id="f-adr"><label class="f">Commentaire d’emplacement</label><input type="text" id="f-com">
+ <div class="g2"><div><label class="f">Latitude</label><input type="text" id="f-lat" inputmode="decimal"></div><div><label class="f">Longitude</label><input type="text" id="f-lng" inputmode="decimal"></div></div>
+ <div class="row"><button class="chip" data-a="geo" type="button">Utiliser ma position</button></div>
+ <label class="f">Photo (nom du fichier ou adresse, facultatif)</label><input type="text" id="f-photo" placeholder="place-jean-bart.jpg">
+ <label class="chk"><input type="checkbox" id="f-actif" checked> Borne active (visible sur la carte)</label><p class="err" id="fmsg"></p>
+ <div class="row"><button class="btn pri inl" data-a="save" type="button">Enregistrer</button><button class="btn sec inl" data-a="cancel" type="button">Annuler</button></div></div></div>`;
+ if(typeof L==="undefined"){$("#admap").innerHTML='<p class="pad">La carte ne peut pas se charger (connexion).</p>';}
+ else{const map=window.__map=L.map("admap");tiles(map);AD.layer=L.layerGroup().addTo(map);map.on("click",e=>{if(!$("#bf").hidden)setC(e.latlng.lat,e.latlng.lng);});}
+ const msg=$("#msg");
+ const draw=fit=>{const map=window.__map;
+  if(map){AD.layer.clearLayers();AD.B.forEach(b=>{if(!isFinite(b.lat))return;const on=b.id===AD.sel;L.marker([b.lat,b.lng],{icon:icon(on?"on":(b.actif?"":"off"),on?40:28),zIndexOffset:on?1000:0}).addTo(AD.layer).on("click",()=>{if(!$("#bf").hidden)return;AD.sel=b.id;draw();const c=document.getElementById("c-"+b.id);c&&c.scrollIntoView({behavior:"smooth",block:"center"});});});
+   if(fit&&AD.B.length)map.fitBounds(AD.B.map(b=>[b.lat,b.lng]),{padding:[30,30],maxZoom:15});else if(!AD.B.length)map.setView([51.0343,2.3768],12);}
+  const a=AD.B.filter(b=>b.actif).length,h=AD.B.length-a;$("#cnt").textContent=a+" borne"+(a>1?"s":"")+" active"+(a>1?"s":"")+(h?" · "+h+" masquée"+(h>1?"s":""):"");
+  const q=$("#q").value.trim().toLowerCase(),it=AD.B.filter(b=>!q||(b.nom+" "+b.adr).toLowerCase().includes(q));
+  $("#list").innerHTML=it.length?it.map(b=>`<div class="lc ${b.id===AD.sel?"sel":""} ${b.actif?"":"off"}" id="c-${esc(b.id)}"><div class="lci">${BIN}</div><div class="lct"><b>${esc(b.nom)}</b>${b.actif?"":'<span class="tag">Masquée</span>'}<small>${esc(b.adr)}</small><small class="mut">${esc(b.com)}</small><div class="row"><button class="chip" data-a="see" data-id="${esc(b.id)}" type="button">Voir</button><button class="chip" data-a="edit" data-id="${esc(b.id)}" type="button">Modifier</button><button class="chip" data-a="tog" data-id="${esc(b.id)}" type="button">${b.actif?"Masquer":"Réactiver"}</button><button class="chip dg" data-a="del" data-id="${esc(b.id)}" type="button">Supprimer</button></div></div></div>`).join(""):'<p class="mut">Aucune borne.</p>';
+ };
+ const setT=(la,ln)=>{const map=window.__map;if(!map||isNaN(la)||isNaN(ln))return;if(AD.tmp)AD.tmp.setLatLng([la,ln]);else AD.tmp=L.marker([la,ln],{icon:icon("on",40)}).addTo(map);};
+ const setC=(la,ln)=>{$("#f-lat").value=(+la).toFixed(6);$("#f-lng").value=(+ln).toFixed(6);setT(+la,+ln);};
+ const open=b=>{AD.edit=b?b.id:"new";$("#ft").textContent=b?"Modifier la borne":"Ajouter une borne";
+  [["nom","nom"],["adr","adr"],["com","com"],["lat","lat"],["lng","lng"],["photo","photo"]].forEach(([i,k])=>$("#f-"+i).value=b?(b[k]??""):"");
+  $("#f-actif").checked=b?b.actif:true;$("#fmsg").textContent="";$("#bl").hidden=true;$("#bf").hidden=false;
+  if(b&&window.__map){setT(b.lat,b.lng);window.__map.flyTo([b.lat,b.lng],17);}window.scrollTo(0,0);};
+ const close=()=>{AD.edit=null;if(AD.tmp&&window.__map){window.__map.removeLayer(AD.tmp);}AD.tmp=null;$("#bf").hidden=true;$("#bl").hidden=false;draw();};
+ ["#f-lat","#f-lng"].forEach(s=>$(s).addEventListener("input",()=>setT(parseFloat($("#f-lat").value.replace(",",".")),parseFloat($("#f-lng").value.replace(",",".")))));
+ $("#q").addEventListener("input",()=>draw());
+ let delId=null,delT=0;
+ m.onclick=async e=>{const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a,id=t.dataset.id,b=AD.B.find(x=>x.id===id);
+  if(a==="new")open();else if(a==="edit")open(b);
+  else if(a==="see"){AD.sel=id;draw();window.__map&&window.__map.flyTo([b.lat,b.lng],17);window.scrollTo({top:0,behavior:"smooth"});}
+  else if(a==="tog"){b.actif=!b.actif;draw();persist("bornes",msg);}
+  else if(a==="del"){if(delId===id&&Date.now()-delT<4000){AD.B=AD.B.filter(x=>x.id!==id);delId=null;draw();persist("bornes",msg);}else{delId=id;delT=Date.now();t.textContent="Confirmer ?";setTimeout(()=>{if(t.isConnected&&delId===id)t.textContent="Supprimer"},4000);}}
+  else if(a==="cancel")close();
+  else if(a==="geo"){if(!navigator.geolocation){$("#fmsg").textContent="Position indisponible sur cet appareil.";return;}navigator.geolocation.getCurrentPosition(p=>{setC(p.coords.latitude,p.coords.longitude);window.__map&&window.__map.flyTo([p.coords.latitude,p.coords.longitude],18);$("#fmsg").textContent="";},()=>{$("#fmsg").textContent="Position refusée ou indisponible (la page doit être en https).";},{enableHighAccuracy:true});}
+  else if(a==="save"){const la=parseFloat($("#f-lat").value.replace(",",".")),ln=parseFloat($("#f-lng").value.replace(",",".")),nom=$("#f-nom").value.trim();
+   if(!nom){$("#fmsg").textContent="Le nom du lieu est obligatoire.";return;}
+   if(isNaN(la)||isNaN(ln)||Math.abs(la)>90||Math.abs(ln)>180){$("#fmsg").textContent="Placez la borne sur la carte ou saisissez des coordonnées valides.";return;}
+   const o={nom,adr:$("#f-adr").value.trim(),com:$("#f-com").value.trim(),lat:la,lng:ln,photo:$("#f-photo").value.trim(),actif:$("#f-actif").checked};
+   if(AD.edit==="new"){let s=slug(nom),k=2;while(AD.B.some(x=>x.id===s))s=slug(nom)+"-"+k++;o.id=s;AD.B.push(o);AD.sel=o.id;}else{Object.assign(AD.B.find(x=>x.id===AD.edit),o);AD.sel=AD.edit;}
+   close();window.__map&&window.__map.flyTo([la,ln],16);persist("bornes",msg);}
+  else if(a==="exp"){const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+   const r=[["Nom du lieu","Adresse","Commentaire d’emplacement","Latitude","Longitude","Photo (nom du fichier)","Actif"],...AD.B.map(b=>[b.nom,b.adr,b.com,b.lat,b.lng,b.photo,b.actif?"Oui":"Non"])];
+   const l=document.createElement("a");l.href=URL.createObjectURL(new Blob(["\ufeff"+r.map(x=>x.map(q).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}));l.download="bornes-coudpouce.csv";l.click();msg.textContent="Fichier exporté ("+AD.B.length+" bornes).";}
+ };
+ $("#imp").onchange=async e=>{const fl=e.target.files[0];if(!fl)return;
+  try{const out=[];parseCSV(await fl.text()).forEach(r=>{const la=parseFloat(String(r[3]).replace(",",".")),ln=parseFloat(String(r[4]).replace(",","."));if(isNaN(la)||isNaN(ln)||!String(r[0]).trim())return;
+    let s=slug(r[0]),k=2;while(out.some(x=>x.id===s))s=slug(r[0])+"-"+k++;out.push({id:s,nom:r[0].trim(),adr:(r[1]||"").trim(),com:(r[2]||"").trim(),lat:la,lng:ln,photo:(r[5]||"").trim(),actif:!/^non$/i.test((r[6]||"").trim())});});
+   if(!out.length){msg.textContent="Aucune borne valide dans ce fichier.";return;}
+   if(!confirmSoft("Remplacer les "+AD.B.length+" bornes par les "+out.length+" du fichier ?"))return;
+   AD.B=out;draw(true);persist("bornes",msg);}catch(x){msg.textContent="Fichier illisible.";}e.target.value="";};
+ draw(true);
+}
+function confirmSoft(t){try{return window.confirm(t)}catch(e){return true}}
+function parseCSV(t){t=t.replace(/^\ufeff/,"");const h=t.split("\n")[0],d=(h.match(/;/g)||[]).length>=(h.match(/,/g)||[]).length?";":",";const rows=[];let r=[],c="",q=false;
+ for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==d){r.push(c);c=""}
+  else if(ch=="\n"||ch=="\r"){if(ch=="\r"&&t[i+1]=="\n")i++;r.push(c);c="";if(r.some(x=>x.trim()))rows.push(r);r=[]}else c+=ch}
+ if(c||r.length){r.push(c);if(r.some(x=>x.trim()))rows.push(r)}const f0=(rows[0]||[])[0]||"";if(/nom/i.test(f0))rows.shift();return rows;}
+
+/* ---- Véhicules ---- */
+async function loadCtl(){if(AD.C)return AD.C;try{const j=await API.controles();AD.C=j.ok?j.list:[];}catch(e){AD.C=[];}return AD.C;}
+async function tabVeh(m){
+ m.innerHTML='<div class="wrap"><p class="mut">Chargement…</p></div>';const C=await loadCtl();
+ const vc=v=>C.filter(c=>c.plaque===v.plaque);
+ m.innerHTML=`<div class="wrap"><div class="row2"><b class="big">${AD.V.length} véhicule${AD.V.length>1?"s":""}</b><button class="btn pri inl" data-a="vnew" type="button">+ Ajouter un véhicule</button></div>
+ <div id="vlist">${AD.V.map(v=>{const d=DIMS[v.type]||DIMS.fourgon,l=vc(v)[0],an=l?(Number(l.nbAnomalies)||0)+(Number(l.nbDommages)||0):0;
+  return `<div class="vadm"><div class="vsil sm"><svg viewBox="-2 -2 ${d.L+4} ${d.H+4}">${side(d,false,false)}</svg></div><div class="vat"><div class="vn"><div><b>${esc(v.nom)}</b><small>${esc(TYPES[v.type]||"")}</small></div>${plate(v.plaque,v.dept,32)}</div>
+  <div class="kpis"><div><small>Dernier contrôle</small><b>${l?fmtD(l.dateControle):"—"}</b></div><div><small>Kilométrage</small><b>${l&&l.km?Number(l.km).toLocaleString("fr-FR")+" km":"—"}</b></div><div><small>Signalements</small><b class="${an?"hot":""}">${l?an:"—"}</b></div></div>
+  <div class="row"><a class="chip" href="#/vehicule/${encodeURIComponent(v.id)}" target="_blank" rel="noopener">Ouvrir le formulaire</a><button class="chip" data-a="vhist" data-id="${esc(v.id)}" type="button">Historique (${vc(v).length})</button><button class="chip" data-a="vedit" data-id="${esc(v.id)}" type="button">Modifier</button><button class="chip dg" data-a="vdel" data-id="${esc(v.id)}" type="button">Supprimer</button></div></div></div>`}).join("")||'<p class="mut">Aucun véhicule.</p>'}</div>
+ <div id="vform" class="card" hidden><h2 id="vft">Ajouter un véhicule</h2>
+ <label class="f">Nom</label><input type="text" id="v-nom" placeholder="Renault Trafic">
+ <div class="g2"><div><label class="f">Plaque</label><input type="text" id="v-pl" placeholder="AA-123-AA" maxlength="9" style="text-transform:uppercase"></div><div><label class="f">Département (plaque)</label><input type="text" id="v-dp" placeholder="59" maxlength="3"></div></div>
+ <label class="f">Type de véhicule (schéma)</label><select id="v-ty">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}">${t}</option>`).join("")}</select>
+ <div id="v-prev" class="vprev"></div><p class="err" id="vmsg"></p>
+ <div class="row"><button class="btn pri inl" data-a="vsave" type="button">Enregistrer</button><button class="btn sec inl" data-a="vcancel" type="button">Annuler</button></div></div><p class="msg" id="msg"></p></div>`;
+ const msg=$("#msg");
+ const prev=()=>{const d=DIMS[$("#v-ty").value];$("#v-prev").innerHTML=`<div class="vsil sm"><svg viewBox="-2 -2 ${d.L+4} ${d.H+4}">${side(d,false,false)}</svg></div>${plate($("#v-pl").value.toUpperCase()||"AA-123-AA",$("#v-dp").value||"59",32)}`;};
+ ["#v-pl","#v-dp","#v-ty"].forEach(s=>$(s).addEventListener("input",prev));
+ const open=v=>{AD.vedit=v?v.id:"new";$("#vft").textContent=v?"Modifier le véhicule":"Ajouter un véhicule";$("#v-nom").value=v?v.nom:"";$("#v-pl").value=v?v.plaque:"";$("#v-dp").value=v?v.dept:"59";$("#v-ty").value=v?v.type:"fourgon";$("#vmsg").textContent="";$("#vform").hidden=false;$("#vlist").hidden=true;prev();window.scrollTo(0,0);};
+ let delId=null;
+ m.onclick=e=>{const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a,id=t.dataset.id,v=AD.V.find(x=>x.id===id);
+  if(a==="vnew")open();else if(a==="vedit")open(v);else if(a==="vcancel")tabVeh(m);
+  else if(a==="vhist"){AD.tab="ctl";AD.cf=v.plaque;document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x.dataset.tab==="ctl"));tab();}
+  else if(a==="vdel"){if(delId===id){AD.V=AD.V.filter(x=>x.id!==id);persist("vehicules",msg).then(()=>tabVeh(m));}else{delId=id;t.textContent="Confirmer ?";}}
+  else if(a==="vsave"){const nom=$("#v-nom").value.trim(),pl=$("#v-pl").value.trim().toUpperCase().replace(/\s+/g,"-");
+   if(!nom||!pl){$("#vmsg").textContent="Le nom et la plaque sont obligatoires.";return;}
+   if(!/^[A-Z]{2}-?\d{3}-?[A-Z]{2}$/.test(pl)&&!confirmSoft("La plaque ne suit pas le format AA-123-AA. Enregistrer quand même ?"))return;
+   const o={nom,plaque:pl.replace(/^([A-Z]{2})-?(\d{3})-?([A-Z]{2})$/,"$1-$2-$3"),dept:$("#v-dp").value.trim(),type:$("#v-ty").value};
+   if(AD.vedit==="new"){let s=slug(nom),k=2;while(AD.V.some(x=>x.id===s))s=slug(nom)+"-"+k++;o.id=s;AD.V.push(o);}else Object.assign(AD.V.find(x=>x.id===AD.vedit),o);
+   persist("vehicules",msg).then(()=>tabVeh(m));}
+ };
+}
+
+/* ---- Contrôles reçus ---- */
+async function tabCtl(m){
+ m.innerHTML='<div class="wrap"><p class="mut">Chargement…</p></div>';const C=await loadCtl();
+ const list=AD.cf?C.filter(c=>c.plaque===AD.cf):C;
+ m.innerHTML=`<div class="wrap"><div class="row2"><b class="big">Contrôles reçus</b><select id="cf"><option value="">Tous les véhicules</option>${AD.V.map(v=>`<option value="${esc(v.plaque)}" ${AD.cf===v.plaque?"selected":""}>${esc(v.nom)} · ${esc(v.plaque)}</option>`).join("")}</select></div>
+ ${AD.demo?'<div class="note">Démonstration : seuls les contrôles envoyés depuis cet appareil apparaissent.</div>':""}
+ ${list.length?list.map((c,i)=>{const an=Number(c.nbAnomalies)||0,dm=Number(c.nbDommages)||(c.dommages?c.dommages.length:0);const v=AD.V.find(x=>x.plaque===c.plaque);
+  return `<details class="ctl"><summary><div class="cdate"><b>${fmtD(c.dateControle)}</b><small>${esc(c.conducteur||"")}</small></div><div class="cmid">${plate(c.plaque,v?v.dept:"",26)}<small>${c.km?Number(c.km).toLocaleString("fr-FR")+" km":""}</small></div><span class="badge ${an||dm?"hot":"ok"}">${an||dm?(an?an+" anomalie"+(an>1?"s":""):"")+(an&&dm?" · ":"")+(dm?dm+" dommage"+(dm>1?"s":""):""):"RAS"}</span></summary>
+  <pre>${esc(c.resume||"")}</pre>${c.schemaUrl?`<a class="chip" href="${esc(c.schemaUrl)}" target="_blank" rel="noopener">Voir le schéma</a> `:""}${c.photos?String(c.photos).split(/\s+/).filter(Boolean).map((u,k)=>`<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">Photo ${k+1}</a>`).join(" "):""}</details>`}).join(""):'<p class="mut">Aucun contrôle reçu pour l’instant.</p>'}</div>`;
+ $("#cf").onchange=e=>{AD.cf=e.target.value;tabCtl(m);};
+}
+
+/* ---- QR codes et autocollants ---- */
+function qrSVG(url,size,ox,oy){const q=qrcode(0,"M");q.addData(url);q.make();const n=q.getModuleCount(),s=size/n;let r="";
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))r+=`<rect x="${(ox+x*s).toFixed(2)}" y="${(oy+y*s).toFixed(2)}" width="${(s+.15).toFixed(2)}" height="${(s+.15).toFixed(2)}" rx="${(s*.28).toFixed(2)}"/>`;return `<g fill="#111">${r}</g>`;}
+function sticker(url,l1,l2,cta,extra){
+ const drop=(x,y,s,o)=>`<path transform="translate(${x} ${y}) scale(${s})" opacity="${o}" fill="#FFF1E6" d="M0 -20 C10 -6 16 2 16 10 a16 16 0 1 1 -32 0 C-16 2 -10 -6 0 -20z"/>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 800" width="600" height="800" font-family="'Trebuchet MS','Segoe UI',Helvetica,Arial,sans-serif">
+<rect width="600" height="800" rx="64" fill="#ff5a36"/><circle cx="575" cy="40" r="130" fill="#FFF1E6" opacity=".16"/><circle cx="20" cy="790" r="170" fill="#FFF1E6" opacity=".16"/>${drop(520,210,1.1,.9)}${drop(70,420,.8,.8)}${drop(540,430,.55,.7)}
+<g transform="rotate(-6 115 100)"><image x="48" y="42" width="136" height="110" xlink:href="${LOGO}"/></g>${extra||""}
+<text x="300" y="222" text-anchor="middle" font-size="46" font-weight="800" fill="#fff">${esc(l1)}</text><text x="300" y="278" text-anchor="middle" font-size="46" font-weight="800" fill="#fff">${esc(l2)}</text>
+<g transform="rotate(-3 300 485)"><rect x="159" y="344" width="310" height="310" rx="40" fill="#111"/><rect x="145" y="330" width="310" height="310" rx="40" fill="#FFF1E6"/><rect x="159" y="344" width="282" height="282" rx="26" fill="#fff"/>${qrSVG(url,250,175,360)}</g>
+<g transform="rotate(2 300 724)"><rect x="80" y="690" width="440" height="68" rx="34" fill="#111"/><text x="300" y="735" text-anchor="middle" font-size="29" font-weight="800" fill="#FFF1E6">${esc(cta)}</text></g></svg>`;}
+function plateSVG(p,x,y){const st=Array.from({length:12},(_,i)=>{const t=i*Math.PI/6;return `<circle cx="${(17+Math.sin(t)*7).toFixed(1)}" cy="${(17-Math.cos(t)*7).toFixed(1)}" r="1.2" fill="#fc0"/>`}).join("");
+ return `<g transform="translate(${x} ${y})"><rect width="230" height="52" rx="8" fill="#fff" stroke="#111" stroke-width="2.5"/><rect x="2.5" y="2.5" width="32" height="47" rx="5" fill="#0b3fa8"/>${st}<text x="18.5" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Arial">F</text><rect x="195.5" y="2.5" width="32" height="47" rx="5" fill="#0b3fa8"/><circle cx="211.5" cy="20" r="8" fill="#fff" opacity=".9"/><text x="115" y="36" text-anchor="middle" font-size="25" font-weight="700" fill="#111" font-family="Arial Narrow,Arial" letter-spacing="1">${esc(p)}</text></g>`;}
+function tabQR(m){
+ const def=location.protocol.startsWith("http")?location.href.split("#")[0]:"";
+ const base=LS.get("qrbase")||def;
+ m.innerHTML=`<div class="wrap"><div class="card noprint"><h2>Adresse de l’application</h2><p class="hint">Les QR codes pointent vers cette adresse. Utilisez l’adresse définitive une fois la page en ligne${location.protocol==="file:"?" (la page est ouverte depuis l’ordinateur : saisissez l’adresse web)":""}.</p><input type="url" id="qb" value="${esc(base)}" placeholder="https://…/coudpouce.html"><p class="err" id="qerr"></p></div><div id="stk" class="stk"></div></div>`;
+ const draw=()=>{const b=$("#qb").value.trim().split("#")[0];LS.set("qrbase",b);
+  if(typeof qrcode==="undefined"){$("#stk").innerHTML='<p class="mut">Le générateur de QR codes ne s’est pas chargé (connexion).</p>';return;}
+  if(!/^https?:\/\//.test(b)){$("#qerr").textContent="Saisissez une adresse commençant par https://";$("#stk").innerHTML="";return;}$("#qerr").textContent="";
+  const items=[{k:"carte",t:"Bornes (à coller sur chaque borne)",url:b+"#/",svg:sticker(b+"#/","D’autres bornes","près de chez vous !","Flashez, on vous guide !")},
+   ...AD.V.map(v=>({k:v.id,t:v.nom+" (à coller dans le véhicule)",url:b+"#/vehicule/"+encodeURIComponent(v.id),svg:sticker(b+"#/vehicule/"+encodeURIComponent(v.id),"Contrôle","hebdomadaire","Flashez avant de partir",plateSVG(v.plaque,330,70))}))];
+  $("#stk").innerHTML=items.map((it,i)=>`<div class="sti"><img alt="${esc(it.t)}" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(it.svg)}"><b>${esc(it.t)}</b><small class="mut url">${esc(it.url)}</small><button class="chip" data-dl="${i}" type="button">Télécharger (SVG)</button></div>`).join("");
+  $("#stk").onclick=e=>{const i=e.target.dataset.dl;if(i===undefined)return;const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([items[i].svg],{type:"image/svg+xml"}));l.download="autocollant-"+items[i].k+".svg";l.click();};
+ };
+ $("#qb").addEventListener("change",draw);draw();
+}
+
+route();
+</script>
+</body>
+</html>
