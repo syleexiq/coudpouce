@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Coud’pouce</title></head>
+<body style="margin:0;background:#faf8f4">
+<script>
+/* Adresses propres sur GitHub Pages : charge la page index.html la plus proche sans changer l’adresse. */
+(function(){
+ var s=location.pathname.split("/").filter(Boolean),c=[];
+ for(var n=s.length-1;n>=0;n--)c.push("/"+s.slice(0,n).join("/")+(n?"/":"")+"index.html");
+ (function essai(i){
+  if(i>=c.length){location.replace("/");return;}
+  fetch(c[i],{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.text();})
+   .then(function(t){document.open();document.write(t);document.close();})
+   .catch(function(){essai(i+1);});
+ })(0);
+})();
+</script>
+</body></html>
