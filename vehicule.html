@@ -325,7 +325,7 @@ function sideBox(d,right){
  return `<path d="M${X(.3)} ${Y(.72)}L${X(.3)} ${Y(.255)}L${X(.247)} ${Y(.255)}C${X(.236)} ${Y(.255)} ${X(.233)} ${Y(.24)} ${X(.236)} ${Y(.225)}L${X(.268)} ${Y(.07)}C${X(.273)} ${Y(.04)} ${X(.29)} ${Y(.03)} ${X(.31)} ${Y(.03)}L${X(.99)} ${Y(.03)}C${X(.997)} ${Y(.03)} ${X(.999)} ${Y(.04)} ${X(.999)} ${Y(.05)}L${X(.999)} ${Y(.72)}Z" ${OL}/>
  <path d="M${X(.31)} ${Y(.065)}L${X(.99)} ${Y(.065)}M${X(.3)} ${Y(.69)}L${X(.999)} ${Y(.69)}M${X(.316)} ${Y(.07)}L${X(.316)} ${Y(.69)}M${X(.978)} ${Y(.07)}L${X(.978)} ${Y(.69)}M${X(.248)} ${Y(.235)}L${X(.279)} ${Y(.085)}" ${TH}/>
  <rect x="${X(.33)}" y="${Y(.042)}" width="5" height="2" rx="1" ${OL}/><rect x="${X(.955)}" y="${Y(.042)}" width="5" height="2" rx="1" ${OL}/>
- ${right?`<rect x="${X(.33)}" y="${Y(.11)}" width="${X(.07)}" height="${Y(.56)}" rx="2" ${NO}/><rect x="${X(.385)}" y="${Y(.38)}" width="2" height="${Y(.07)}" rx="1" ${OL}/>`:""}
+ 
  <rect x="${X(.27)}" y="${Y(.72)}" width="${X(.7)}" height="${Y(.035)}" ${OL}/><rect x="${X(.43)}" y="${Y(.755)}" width="${X(.15)}" height="${Y(.075)}" rx="2" ${OL}/><path d="M${X(.445)} ${Y(.79)}L${X(.565)} ${Y(.79)}" ${TH}/>
  <path d="M${X(.905)} ${Y(.755)}L${X(.99)} ${Y(.755)}L${X(.99)} ${Y(.845)}L${X(.925)} ${Y(.845)}Z" ${OL}/><rect x="${X(.955)}" y="${Y(.85)}" width="${X(.044)}" height="${Y(.04)}" rx="1" ${OL}/>
  <path d="M${X(.03)} ${Y(.86)}C${X(.012)} ${Y(.85)} ${X(.004)} ${Y(.8)} ${X(.004)} ${Y(.72)}C${X(.004)} ${Y(.64)} ${X(.012)} ${Y(.6)} ${X(.05)} ${Y(.585)}C${X(.085)} ${Y(.535)} ${X(.13)} ${Y(.512)} ${X(.162)} ${Y(.505)}C${X(.18)} ${Y(.45)} ${X(.205)} ${Y(.34)} ${X(.225)} ${Y(.285)}C${X(.23)} ${Y(.27)} ${X(.24)} ${Y(.262)} ${X(.255)} ${Y(.262)}L${X(.305)} ${Y(.262)}L${X(.305)} ${Y(.86)}Z" ${OL}/>
@@ -388,7 +388,6 @@ function sideZone(fx,y,d,right){const t=fx/d.L,u=y/d.H,b=d.box,wy=b?.85:.8,rr=b?
  if(Math.hypot(fx-d.L*rr,y-d.H*wy)<d.H*.17)return "Roue arrière";
  if(b){
   if(t>=.3&&u>.72)return t>.9?"Hayon (mécanisme)":"Châssis / coffre";
-  if(right&&t>=.33&&t<.4&&u>.1&&u<.68)return "Porte latérale du caisson";
   if(t>=.27&&u<.08)return "Toit du caisson";
   if(t<.31&&u<.26)return "Carénage avant du caisson";
   if(t>.965)return "Angle arrière du caisson";
