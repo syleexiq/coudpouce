@@ -163,6 +163,9 @@ body.bw{background:#fff}
 .bw .mrow{flex-wrap:wrap;padding:10px 0;border-top:1px solid #eee}.bw .mrow input{flex:1 1 180px;min-width:0}.bw .mrow button{width:40px;height:40px}
 .bw .photo{min-height:44px;display:inline-flex;align-items:center}
 .bw .thumb{height:64px}
+.mph{flex-basis:100%;display:flex;align-items:center;gap:10px;margin-left:34px}
+.mph .phdel{border:0;background:none;color:#d33a2c;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:6px 0}
+.bw .mrow .mph .phdel{width:auto;height:auto;border-radius:0;background:none;white-space:nowrap}
 
 </style>
 <script>(function(){var p=location.pathname,i=p.search(/\/vehicule(\/|$)/);var r=i>-1?p.slice(0,i+1):p.replace(/[^/]*$/,"");window.ROOT=r;document.write('<script src="'+r+'config.js"><\/script>');})();</script>
@@ -386,7 +389,7 @@ function svgMarkup(d){
 /* ===== Formulaire de contrôle hebdomadaire ===== */
 const SECTIONS=[
 ["Extérieur",["Pneus : usure, hernies, objets plantés","Pression des pneus","Carrosserie : chocs, rayures, nouveaux dégâts","Pare-brise et vitres (fissures, impacts)","Rétroviseurs","Feux : phares, clignotants, stop, recul","Balais d’essuie-glace","Plaques d’immatriculation lisibles","Portes et hayon : ouverture et fermeture"]],
-["Niveaux",["Carburant suffisant","Huile moteur","Liquide de refroidissement","Liquide lave-glace","Liquide de frein","AdBlue suffisant"]],
+["Niveaux",["Huile moteur","Liquide de refroidissement","Liquide lave-glace","Liquide de frein","AdBlue suffisant"]],
 ["Habitacle et sécurité",["Voyants tableau de bord éteints","Freins (pédale ferme, frein à main)","Direction (pas de jeu ni bruit anormal)","Ceintures de sécurité","Klaxon","Propreté intérieure / extérieure"]]
 ];
 const VF_HTML=`<div class="stick"><div class="step" id="step">Étape 1/2 · Points de contrôle</div><div class="bar"><i id="barfill"></i></div></div>
@@ -416,7 +419,6 @@ const VF_HTML=`<div class="stick"><div class="step" id="step">Étape 1/2 · Poin
 <img id="schimg" alt="Schéma des dommages" hidden>
 <pre id="summary"></pre>
 <button class="btn" id="retry" type="button" hidden>Réessayer l’envoi</button>
-<a class="btn sec" id="mail" href="#" hidden>Envoyer aussi par e-mail (sans photos)</a>
 <button class="btn sec" id="copy" type="button">Copier le compte rendu</button>
 <button class="btn sec" type="button" onclick="window.print()">Imprimer / PDF</button>
 <button class="btn sec" type="button" onclick="location.reload()">Nouveau contrôle</button>
@@ -469,10 +471,11 @@ function initVehicle(v,DIM,KEYQR){
   document.querySelectorAll("#svg g.v").forEach(gr=>{gr.querySelector(".mk").innerHTML=marks.map((m,i)=>m.v!==gr.dataset.v?"":
    `<circle cx="${m.x}" cy="${m.y}" r="7" fill="#d33a2c" stroke="#fff" stroke-width="1.5"/><text x="${m.x}" y="${m.y+3.2}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="sans-serif">${i+1}</text>`).join("");});
   g("nodmgrow").hidden=marks.length>0;
-  g("marks").innerHTML=marks.map((m,i)=>`<div class="mrow"><b>${i+1}</b><span>${esc(m.v)}<br><em>${esc(m.z)}</em></span><input data-i="${i}" value="${esc(m.note)}" placeholder="Nature du dommage"><button type="button" data-del="${i}" aria-label="Supprimer">✕</button></div>`).join("");
+  g("marks").innerHTML=marks.map((m,i)=>`<div class="mrow"><b>${i+1}</b><span>${esc(m.v)}<br><em>${esc(m.z)}</em></span><input data-i="${i}" value="${esc(m.note)}" placeholder="Nature du dommage"><button type="button" data-del="${i}" aria-label="Supprimer">✕</button><div class="mph">${m.photo?`<img class="thumb" style="display:block" src="${m.photo}" alt="Photo du dommage ${i+1}"><button type="button" class="phdel" data-phdel="${i}">Retirer la photo</button>`:`<label class="photo">Ajouter une photo<input type="file" accept="image/*" capture="environment" data-ph="${i}"></label>`}</div></div>`).join("");
  }
  g("marks").addEventListener("input",e=>{if(e.target.dataset.i!==undefined)marks[e.target.dataset.i].note=e.target.value;});
- g("marks").addEventListener("click",e=>{if(e.target.dataset.del!==undefined){marks.splice(e.target.dataset.del,1);renderMarks();}});
+ g("marks").addEventListener("click",e=>{if(e.target.dataset.del!==undefined){marks.splice(e.target.dataset.del,1);renderMarks();}else if(e.target.dataset.phdel!==undefined){marks[e.target.dataset.phdel].photo=null;renderMarks();}});
+ g("marks").addEventListener("change",async e=>{const i=e.target.dataset.ph;if(i===undefined)return;const fl=e.target.files[0];if(!fl)return;try{marks[i].photo=await shrink(fl);}catch(x){}renderMarks();});
  function schemaImg(){return new Promise(res=>{try{
   const s=g("svg").cloneNode(true),vb=s.viewBox.baseVal;s.setAttribute("width",vb.width*2);s.setAttribute("height",vb.height*2);s.removeAttribute("style");
   const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)],{type:"image/svg+xml;charset=utf-8"})),im=new Image();
@@ -482,21 +485,20 @@ function initVehicle(v,DIM,KEYQR){
   if(!marks.length&&!g("nodmg").checked){g("err2").textContent="Touchez le schéma pour signaler un dommage, ou cochez « aucun nouveau dommage ».";return;}
   g("err2").textContent="";g("send").disabled=true;g("send").textContent="Préparation…";
   const R=rows(),bad=R.filter(r=>r.querySelector("input:checked").value==="Anomalie");
-  const driver=g("driver").value.trim(),km=parseInt(g("km").value),photos=R.filter(r=>r._photo).length;
+  const driver=g("driver").value.trim(),km=parseInt(g("km").value),photos=R.filter(r=>r._photo).length+marks.filter(m=>m.photo).length;
   let t=`CONTRÔLE HEBDOMADAIRE – ${v.nom} (${v.plaque})\nDate : ${g("date").value}\nConducteur : ${driver}\nKilométrage : ${km} km\n`;
   t+=bad.length?`\nANOMALIES (${bad.length}) :\n`+bad.map(r=>`- ${r.dataset.q} : ${r.querySelector("textarea").value.trim()}${r._photo?" [photo]":""}`).join("\n"):"\nAucune anomalie signalée.";
-  t+=marks.length?`\n\nDOMMAGES SUR LE SCHÉMA (${marks.length}) :\n`+marks.map((m,i)=>`${i+1}. ${m.v} – ${m.z}${m.note?" – "+m.note:""}`).join("\n"):"\n\nAucun nouveau dommage constaté.";
+  t+=marks.length?`\n\nDOMMAGES SUR LE SCHÉMA (${marks.length}) :\n`+marks.map((m,i)=>`${i+1}. ${m.v} – ${m.z}${m.note?" – "+m.note:""}${m.photo?" [photo]":""}`).join("\n"):"\n\nAucun nouveau dommage constaté.";
   t+=`\n\nPoints contrôlés : ${R.length} – OK : ${R.length-bad.length}`;
   if(photos)t+=`\nPhotos jointes : ${photos}`;
   if(g("notes").value.trim())t+=`\nRemarques : ${g("notes").value.trim()}`;
   PAYLOAD={vehiculeId:v.id,dateControle:g("date").value,vehicule:v.nom,plaque:v.plaque,conducteur:driver,km,nbAnomalies:bad.length,
    anomalies:bad.map(r=>r.dataset.q+" : "+r.querySelector("textarea").value.trim()).join(" | "),remarques:g("notes").value.trim(),
    points:R.map(r=>({point:r.dataset.q,etat:r.querySelector("input:checked").value,commentaire:r.querySelector("textarea").value.trim(),photo:r._photo||null})),
-   nbDommages:marks.length,dommages:marks.map((m,i)=>({n:i+1,vue:m.v,zone:m.z,note:m.note})),schema:marks.length?await schemaImg():null,resume:t};
+   nbDommages:marks.length,dommages:marks.map((m,i)=>({n:i+1,vue:m.v,zone:m.z,note:m.note,photo:m.photo||null})),schema:marks.length?await schemaImg():null,resume:t};
   g("summary").textContent=t;LS.set("drv",driver);
   if(PAYLOAD.schema){g("schimg").src=PAYLOAD.schema;g("schimg").hidden=false;}
-  if(CFG.email){g("mail").hidden=false;g("mail").href=`mailto:${CFG.email}?subject=${encodeURIComponent("Contrôle "+v.plaque+" – "+g("date").value+(bad.length||marks.length?" – ANOMALIES":""))}&body=${encodeURIComponent(t)}`;}
-  g("p2").hidden=true;g("result").hidden=false;g("step").textContent="Contrôle terminé";window.scrollTo(0,0);
+   g("p2").hidden=true;g("result").hidden=false;g("step").textContent="Contrôle terminé";window.scrollTo(0,0);
   deliver();
  };
  async function deliver(){
