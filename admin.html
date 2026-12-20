@@ -166,6 +166,9 @@ body.bw{background:#fff}
 .mph{flex-basis:100%;display:flex;align-items:center;gap:10px;margin-left:34px}
 .mph .phdel{border:0;background:none;color:#d33a2c;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:6px 0}
 .bw .mrow .mph .phdel{width:auto;height:auto;border-radius:0;background:none;white-space:nowrap}
+.phs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:10px}
+.ph1{margin:0}.ph1 img,.phbox{width:100%;aspect-ratio:3/4;object-fit:contain;background:#fff;border-radius:12px;border:1px solid var(--bd);background:var(--bg);display:grid;place-items:center;font-size:.8rem;color:var(--mut);cursor:zoom-in}
+.ph1 figcaption{font-size:.78rem;color:var(--mut);margin-top:4px}
 
 </style>
 <script>(function(){var p=location.pathname,i=p.search(/\/admin(\/|$)/);var r=i>-1?p.slice(0,i+1):p.replace(/[^/]*$/,"");window.ROOT=r;document.write('<script src="'+r+'config.js"><\/script>');})();</script>
@@ -538,8 +541,11 @@ async function tabCtl(m){
  ${AD.demo?'<div class="note">Démonstration : seuls les contrôles envoyés depuis cet appareil apparaissent.</div>':""}
  ${list.length?list.map((c,i)=>{const an=Number(c.nbAnomalies)||0,dm=Number(c.nbDommages)||(c.dommages?c.dommages.length:0);const v=AD.V.find(x=>x.plaque===c.plaque);
   return `<details class="ctl"><summary><div class="cdate"><b>${fmtD(c.dateControle)}</b><small>${esc(c.conducteur||"")}</small></div><div class="cmid">${plate(c.plaque,"",26)}<small>${c.km?Number(c.km).toLocaleString("fr-FR")+" km":""}</small></div><span class="badge ${an||dm?"hot":"ok"}">${an||dm?(an?an+" anomalie"+(an>1?"s":""):"")+(an&&dm?" · ":"")+(dm?dm+" dommage"+(dm>1?"s":""):""):"RAS"}</span></summary>
-  <pre>${esc(c.resume||"")}</pre>${c.schemaUrl?`<a class="chip" href="${esc(c.schemaUrl)}" target="_blank" rel="noopener">Voir le schéma</a> `:""}${c.photos?String(c.photos).split(/\s+/).filter(Boolean).map((u,k)=>`<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">Photo ${k+1}</a>`).join(" "):""}</details>`}).join(""):'<p class="mut">Aucun contrôle reçu pour l’instant.</p>'}</div>`;
+  <pre>${esc(c.resume||"")}</pre>${(()=>{const it=[];if(c.schemaUrl)it.push(["Schéma des dommages",c.schemaUrl]);String(c.photos||"").split(/\s+/).filter(Boolean).forEach((u,k)=>it.push(["Photo "+(k+1),u]));
+   return it.length?`<div class="phs">${it.map(([t,u])=>`<figure class="ph1" data-u="${esc(u)}"><div class="phbox">Chargement…</div><figcaption>${esc(t)}</figcaption></figure>`).join("")}</div>`:"";})()}</details>`}).join(""):'<p class="mut">Aucun contrôle reçu pour l’instant.</p>'}</div>`;
  $("#cf").onchange=e=>{AD.cf=e.target.value;tabCtl(m);};
+ m.querySelectorAll("details.ctl").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)d.querySelectorAll(".ph1:not([data-ok])").forEach(loadPhoto);}));
+ m.addEventListener("click",e=>{const im=e.target.closest(".ph1 img");if(!im)return;let lb=$("#lb");if(!lb){lb=document.createElement("div");lb.id="lb";lb.innerHTML='<img alt="Photo">';lb.onclick=()=>{lb.hidden=true;};document.body.appendChild(lb);}lb.firstElementChild.src=im.src;lb.hidden=false;});
 }
 
 /* ---- QR codes et autocollants ---- */
@@ -578,6 +584,13 @@ function tabSet(m){
   if(!c0||!c1){er.textContent="Remplissez les champs.";return;}if(c1.length<8){er.textContent="Le nouveau code doit faire au moins 8 caractères.";return;}if(c1!==c2){er.textContent="Les deux nouveaux codes ne correspondent pas.";return;}
   try{const j=await adm("changecode",{ancien:c0,nouveau:c1});if(!j.ok){er.textContent=j.error==="code"?"Code actuel incorrect.":j.error==="locked"?"Trop d’essais incorrects. Réessayez dans 15 minutes.":"Changement refusé.";return;}
    SS.del("tok");loginView("Code changé. Connectez-vous avec le nouveau code.");}catch(e){if(e.message!=="session")er.textContent="Serveur injoignable.";}};
+}
+
+const PHC={};
+async function loadPhoto(fig){
+ fig.dataset.ok="1";const u=fig.dataset.u,box=fig.querySelector(".phbox");
+ try{const j=PHC[u]||await adm("photo",{url:u});if(!j.ok)throw 0;PHC[u]=j;box.outerHTML=`<img src="${j.data}" alt="${esc(fig.querySelector("figcaption").textContent)}">`;}
+ catch(e){if(e&&e.message==="session")return;box.textContent="Photo indisponible";delete fig.dataset.ok;}
 }
 
 adminView();
