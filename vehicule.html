@@ -51,14 +51,14 @@ body.mapmode{height:100vh;height:100dvh;overflow:hidden}
 .vcards{display:grid;gap:16px}
 .vcard{display:block;background:#fff;border:1px solid var(--bd);border-radius:26px;box-shadow:var(--sh);padding:14px;text-decoration:none;color:inherit;transition:transform .15s}
 .vcard:active{transform:scale(.99)}
-.vsil{background:var(--cream);border-radius:18px;padding:12px 10px 8px;margin-bottom:12px}.vsil svg{width:100%;height:auto;display:block}
+.vsil{background:#f4f4f2;border-radius:18px;padding:12px 10px 8px;margin-bottom:12px}.vsil svg{width:100%;height:auto;display:block}
 .vsil.sm{margin:0;padding:8px;width:150px;flex:none}
 .vn{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.vn b{font-size:1.08rem;display:block}.vn small{color:var(--mut);font-size:.82rem}
 
 #vf .card,.card{background:#fff;border:1px solid var(--bd);border-radius:24px;padding:18px;margin:0 0 14px;box-shadow:var(--sh)}
 h2{font-size:1.05rem;margin:0 0 8px}
 label.f{display:block;font-size:.84rem;color:var(--mut);margin:12px 0 4px;font-weight:600}
-input[type=text],input[type=search],input[type=number],input[type=url],input[type=date],input[type=password],input:not([type]),textarea,select{width:100%;padding:12px 13px;border:1px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--tx);font:inherit}
+input[type=text],input[type=search],input[type=number],input[type=url],input[type=date],input[type=datetime-local],input[type=password],input:not([type]),textarea,select{width:100%;padding:12px 13px;border:1px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--tx);font:inherit}
 input:focus,textarea:focus,select:focus{outline:2px solid #111;outline-offset:0;border-color:transparent}
 .stick{position:sticky;top:8px;z-index:20;background:#fff;border:1px solid var(--bd);border-radius:18px;padding:10px 14px 12px;margin:0 0 12px;box-shadow:var(--sh)}
 .step{font-size:.84rem;color:var(--mut);font-weight:600}
@@ -140,7 +140,7 @@ body.bw{background:#fff}
 .bw .stick{box-shadow:none;border-color:#e3e3e3;border-radius:12px}
 .bw .bar{background:#eee}.bw .bar i{background:#111}
 .bw .sh h2:before{display:none}
-.bw input[type=text],.bw input[type=number],.bw input[type=date],.bw input:not([type]),.bw textarea{background:#fff;border-color:#cfcfcf;border-radius:10px}
+.bw input[type=text],.bw input[type=number],.bw input[type=date],.bw input[type=datetime-local],.bw input:not([type]),.bw textarea{background:#fff;border-color:#cfcfcf;border-radius:10px}
 .bw .opts label{border-color:#cfcfcf;border-radius:10px}
 .bw .opts label.o:has(input:checked){background:#1f8a4c;border-color:#1f8a4c;color:#fff}
 .bw .opts label.k:has(input:checked){background:#d33a2c;border-color:#d33a2c;color:#fff}
@@ -166,6 +166,40 @@ body.bw{background:#fff}
 .mph{flex-basis:100%;display:flex;align-items:center;gap:10px;margin-left:34px}
 .mph .phdel{border:0;background:none;color:#d33a2c;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:6px 0}
 .bw .mrow .mph .phdel{width:auto;height:auto;border-radius:0;background:none;white-space:nowrap}
+.phs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:10px}
+.ph1{margin:0}.ph1 img,.phbox{width:100%;aspect-ratio:3/4;object-fit:contain;background:#fff;border-radius:12px;border:1px solid var(--bd);background:var(--bg);display:grid;place-items:center;font-size:.8rem;color:var(--mut);cursor:zoom-in}
+.ph1 figcaption{font-size:.78rem;color:var(--mut);margin-top:4px}
+.bph{display:flex;gap:14px;align-items:flex-start;margin-top:4px}
+.bph img{width:90px;height:120px;object-fit:cover;border-radius:12px;border:1px solid var(--bd);flex:none}
+.lcph{width:44px;height:58px;object-fit:cover;border-radius:10px;flex:none;border:1px solid var(--bd)}
+.pinlogo{width:100%;height:100%;transition:transform .15s}.pinlogo img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 0 1.4px #fff) drop-shadow(0 0 1.4px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.pinlogo.off{opacity:.45}
+.mlegend{background:#fff;border-radius:12px;padding:8px 10px;font-size:12px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.15);color:#111;font-family:inherit}
+.mlegend span{display:flex;align-items:center;gap:8px}.mlegend .pin{width:20px;height:20px;border-width:1.5px}.mlegend img{width:26px;height:21px;object-fit:contain}
+.sheet .hor{color:#111!important;font-weight:600}
+.lclogo{width:44px;height:36px;object-fit:contain;flex:none;margin-top:2px}
+.tag.shop{background:#111}
+.go.sec2{background:#fff;color:#111!important;border:1.5px solid #111;margin-left:6px}
+.choice{display:grid;gap:12px}
+.chbtn{display:flex;gap:14px;align-items:center;background:#fff;border:1.5px solid #111;border-radius:14px;padding:16px;text-decoration:none;color:#111;min-height:78px}
+.chbtn:active{transform:scale(.99)}
+.chbtn .ic{width:46px;height:46px;border-radius:12px;background:#111;display:grid;place-items:center;flex:none}.chbtn .ic svg{width:26px;height:26px}
+.chbtn b{display:block;font-size:1.08rem}.chbtn small{color:#6f6c66;font-size:.86rem;display:block;margin-top:3px}
+.chbtn.inc .ic{background:#d33a2c}
+.spec{font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#111;color:#fff;border-radius:6px;padding:2px 7px;margin-left:4px;vertical-align:middle}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.seg label,.yn label{position:relative;cursor:pointer}
+.seg input,.yn input{position:absolute;opacity:0;width:0;height:0}
+.seg span{display:block;border:1.5px solid #cfcfcf;border-radius:10px;padding:10px 13px;font-weight:600;font-size:.92rem;background:#fff}
+.seg label:has(input:checked) span,.yn label:has(input:checked) span{background:#111;border-color:#111;color:#fff}
+.yn{display:flex;gap:8px;margin-top:6px}.yn label{flex:1}.yn span{display:flex;align-items:center;justify-content:center;min-height:50px;border:1.5px solid #cfcfcf;border-radius:10px;font-weight:600;background:#fff}
+.wrapv .card p.hint.left{text-align:left}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.xph{position:relative}.xph img{width:70px;height:92px;object-fit:cover;border-radius:10px;display:block}
+.xph button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:#111;color:#fff;font-size:12px;cursor:pointer}
+.bw .seg label:active span,.bw .yn label:active span{transform:scale(.98)}
+.badge.imm{background:#d33a2c;color:#fff}.badge.neu{background:#eee;color:#111}
+.tag.hot{background:#d33a2c}
+.kpis small.hot{color:#c0391b;font-weight:600}
 
 </style>
 <script>(function(){var p=location.pathname,i=p.search(/\/vehicule(\/|$)/);var r=i>-1?p.slice(0,i+1):p.replace(/[^/]*$/,"");window.ROOT=r;document.write('<script src="'+r+'config.js"><\/script>');})();</script>
@@ -190,12 +224,14 @@ async function post(body){const r=await fetch(CFG.api,{method:"POST",headers:{"C
 const fmtD=s=>{if(!s)return "—";const d=new Date(s);return isNaN(d)?String(s):d.toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"})};
 const topbar=(t,s,right)=>`<div class="top"><img alt="Coud’pouce" src="${LOGO}"><div><b>${t}</b><span id="tsub">${s||""}</span></div>${right||""}</div>`;
 const BIN='<svg viewBox="0 0 24 24" aria-hidden="true"><rect class="b" x="5" y="3" width="14" height="18" rx="2.5"/><rect class="s" x="8" y="7" width="8" height="2.4" rx="1.2"/><rect class="s" x="8" y="12" width="8" height="1.6" rx=".8"/></svg>';
+const shopIcon=(on,off,z)=>{const base=z==null?58:z>=17?58:z>=16?50:z>=15?44:z>=14?38:34,w=on?Math.round(base*1.25):base,h=Math.round(w*.81);return L.divIcon({className:"",html:'<div class="pinlogo'+(off?" off":"")+'"><img src="'+LOGO+'" alt=""></div>',iconSize:[w,h],iconAnchor:[w/2,h/2]});};
+const isShop=b=>b&&b.type==="boutique";
 const icon=(c,s)=>L.divIcon({className:"",html:'<div class="pin '+c+'">'+BIN+'</div>',iconSize:[s,s],iconAnchor:[s/2,s/2]});
 function tiles(m){(CFG.cartoKey?L.tileLayer("https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key="+CFG.cartoKey,{maxZoom:19,attribution:"© OpenStreetMap contributors, © CARTO"})
  :location.protocol==="file:"?L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Tiles © Esri (test local)"})
  :L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"})).addTo(m);}
 /* Données de démonstration (utilisées seulement tant que config.js ne contient pas l’adresse du serveur) */
-const DEMO_B=[["Place Jean Bart","Place Jean Bart, 59140 Dunkerque","Au pied de la statue, côté mairie",51.0355,2.3770],["Gare de Dunkerque","Place de la Gare, 59140 Dunkerque","Devant le parvis, près des taxis",51.0347,2.3711],["Malo-les-Bains, front de mer","Digue de Mer, 59240 Dunkerque","Près de la digue, niveau poste de secours",51.0500,2.4040],["Port de plaisance","Quai de la Citadelle, 59140 Dunkerque","Sur le quai, côté capitainerie",51.0420,2.3660],["Rosendaël","Rue Nationale, 59240 Dunkerque","Devant la mairie de quartier",51.0475,2.4190],["Petite-Synthe","Rue du Marché, 59640 Dunkerque","Près du marché, entrée nord",51.0270,2.3360],["Grande-Synthe","Place Albert Denvers, 59760 Grande-Synthe","Parvis de l’hôtel de ville",51.0150,2.3010],["Saint-Pol-sur-Mer","Rue Pasteur, 59430 Saint-Pol-sur-Mer","Devant l’église, côté rue principale",51.0310,2.3480]].map(a=>({id:slug(a[0]),nom:a[0],adr:a[1],com:a[2],lat:a[3],lng:a[4],photo:"",actif:true}));
+const DEMO_B=[["Place Jean Bart","Place Jean Bart, 59140 Dunkerque","Au pied de la statue, côté mairie",51.0355,2.3770],["Gare de Dunkerque","Place de la Gare, 59140 Dunkerque","Devant le parvis, près des taxis",51.0347,2.3711],["Malo-les-Bains, front de mer","Digue de Mer, 59240 Dunkerque","Près de la digue, niveau poste de secours",51.0500,2.4040],["Port de plaisance","Quai de la Citadelle, 59140 Dunkerque","Sur le quai, côté capitainerie",51.0420,2.3660],["Rosendaël","Rue Nationale, 59240 Dunkerque","Devant la mairie de quartier",51.0475,2.4190],["Petite-Synthe","Rue du Marché, 59640 Dunkerque","Près du marché, entrée nord",51.0270,2.3360],["Grande-Synthe","Place Albert Denvers, 59760 Grande-Synthe","Parvis de l’hôtel de ville",51.0150,2.3010],["Saint-Pol-sur-Mer","Rue Pasteur, 59430 Saint-Pol-sur-Mer","Devant l’église, côté rue principale",51.0310,2.3480]].map(a=>({id:slug(a[0]),nom:a[0],adr:a[1],com:a[2],lat:a[3],lng:a[4],photo:"",actif:true,type:"borne",horaires:""}));
 const demoB=()=>LS.get("demo_b")||DEMO_B;
 
 /* ===== Outils véhicules ===== */
@@ -386,143 +422,162 @@ function svgMarkup(d){
  return `<svg id="svg" viewBox="0 0 ${VBW} ${y}" xmlns="http://www.w3.org/2000/svg" style="width:100%;background:#fff;border-radius:14px;touch-action:manipulation"><rect width="${VBW}" height="${y}" fill="#fff"/>${out}</svg>`;
 }
 
-/* ===== Formulaire de contrôle hebdomadaire ===== */
-const SECTIONS=[
-["Extérieur",["Pneus : usure, hernies, objets plantés","Pression des pneus","Carrosserie : chocs, rayures, nouveaux dégâts","Pare-brise et vitres (fissures, impacts)","Rétroviseurs","Feux : phares, clignotants, stop, recul","Balais d’essuie-glace","Plaques d’immatriculation lisibles","Portes et hayon : ouverture et fermeture"]],
-["Niveaux",["Huile moteur","Liquide de refroidissement","Liquide lave-glace","Liquide de frein","AdBlue suffisant"]],
-["Habitacle et sécurité",["Voyants tableau de bord éteints","Freins (pédale ferme, frein à main)","Direction (pas de jeu ni bruit anormal)","Ceintures de sécurité","Klaxon","Propreté intérieure / extérieure"]]
+/* ===== Suivi du véhicule : contrôle hebdomadaire et déclaration d’incident ===== */
+const BASE_SECTIONS=[
+["Éclairage et signalisation",["Feux de croisement","Feux de route","Feux de position","Clignotants (avant, arrière, côtés)","Feux stop (à vérifier avec une 2e personne ou un reflet)","Feux de recul","Feux de détresse","Éclairage de la plaque arrière"]],
+["Pneus",["Usure et état (hernies, coupures, objets plantés)","Pression des pneus"]],
+["Niveaux",["Huile moteur","Liquide de refroidissement","Liquide lave-glace","Liquide de frein","AdBlue"]],
+["Visibilité",["Pare-brise (fissures, impacts)","Essuie-glaces","Rétroviseurs"]],
+["Habitacle et sécurité",["Voyants du tableau de bord éteints","Freins et frein à main","Klaxon","Ceintures de sécurité","Propreté intérieure et extérieure"]]
 ];
-const VF_HTML=`<div class="stick"><div class="step" id="step">Étape 1/2 · Points de contrôle</div><div class="bar"><i id="barfill"></i></div></div>
-<form id="p1" class="card" onsubmit="return false">
-<h2>Identification</h2>
-<label class="f" for="date">Date</label><input type="date" id="date">
-<label class="f" for="driver">Nom du conducteur</label><input id="driver" autocomplete="name" autocapitalize="words" enterkeyhint="next">
-<label class="f" for="km">Kilométrage actuel (km)</label><input id="km" type="number" inputmode="numeric" pattern="[0-9]*" min="0" enterkeyhint="done">
-<div id="kmhint" class="hint" style="margin:6px 0 0"></div>
-<div id="sections"></div>
-<label class="f" for="notes">Remarques générales</label><textarea id="notes" rows="3"></textarea>
-<div id="err" class="err"></div>
-<button class="btn" id="next" type="button">Suivant : schéma du véhicule</button>
-</form>
-<section id="p2" class="card" hidden>
-<h2>Schéma du véhicule</h2>
-<p class="hint">Touchez l’endroit exact d’un nouveau dommage (choc, rayure, bris…). La zone est reconnue automatiquement.</p>
-<div id="map"></div><div id="marks"></div>
-<label class="chk" id="nodmgrow"><input type="checkbox" id="nodmg"> Je confirme : aucun nouveau dommage constaté</label>
-<div id="err2" class="err"></div>
-<button class="btn pri" id="send" type="button">Envoyer le contrôle</button>
-<button class="btn sec" id="back" type="button">Retour</button>
-</section>
-<section id="result" class="card" hidden>
-<div id="status" class="status"></div>
-<h2>Récapitulatif</h2>
-<img id="schimg" alt="Schéma des dommages" hidden>
-<pre id="summary"></pre>
-<button class="btn" id="retry" type="button" hidden>Réessayer l’envoi</button>
-<button class="btn sec" id="copy" type="button">Copier le compte rendu</button>
-<button class="btn sec" type="button" onclick="window.print()">Imprimer / PDF</button>
-<button class="btn sec" type="button" onclick="location.reload()">Nouveau contrôle</button>
-</section>`;
+const SPEC={fourgon:["Portes","Fourgon",["Porte latérale coulissante","Portes arrière"]],
+ caisson:["Hayon et caisson","20 m³",["Montée et descente du hayon","Commande du hayon (boîtier, câble)","Plateforme et charnières (pas de jeu, pas de fuite)","Portes et fermeture du caisson","Sangles et arrimage"]]};
+const INC_TYPES=["Choc / accrochage","Bris de glace","Panne","Crevaison","Vol / vandalisme","Autre"];
+const g=id=>document.getElementById(id);
+let V=null,KEY="";
 function shrink(file,max=1000,q=.65){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
  im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;
  c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",q));};im.onerror=rej;im.src=u;});}
-function initVehicle(v,DIM,KEYQR){
- const g=id=>document.getElementById(id),KEY="km_"+v.plaque;let n=0,marks=[],PAYLOAD=null,warned=false;
- g("sections").innerHTML=SECTIONS.map(([t,items])=>`<div class="sh"><h2>${t}</h2><button type="button" class="allok">Tout OK</button></div>`+items.map(q=>{const i=n++;
-  return `<div class="item" data-q="${esc(q)}"><div class="q">${esc(q)}</div><div class="opts"><label class="o"><input type="radio" name="r${i}" value="OK">OK</label><label class="k"><input type="radio" name="r${i}" value="Anomalie">Anomalie</label></div><textarea rows="2" placeholder="Décrivez le problème…"></textarea><div class="ph"><label class="photo">Ajouter une photo<input type="file" accept="image/*" capture="environment"></label><img class="thumb" alt="Photo de l’anomalie"></div></div>`}).join("")).join("");
- const rows=()=>[...document.querySelectorAll("#vf .item")];
- const upd=()=>{const r=rows(),d=r.filter(x=>x.querySelector("input:checked")).length;g("barfill").style.width=(100*d/r.length)+"%";g("step").textContent="Étape 1/2 · Points de contrôle · "+d+"/"+r.length;};
- rows().forEach(el=>el.addEventListener("change",async e=>{
-  const th=el.querySelector(".thumb");
+const nowLocal=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16);};
+const hero=k=>`<div class="hero"><img class="hlogo sm" alt="Coud’pouce" src="${LOGO}"><div class="hk">${k}${DEMO?" · démonstration":""}</div><h1>${esc(V.nom)}</h1>${plate(V.plaque,"",42)}</div>`;
+const RESULT=`<section id="result" class="card" hidden><div id="status" class="status"></div><h2>Récapitulatif</h2><img id="schimg" alt="Schéma des dommages" hidden><pre id="summary"></pre>
+<button class="btn" id="retry" type="button" hidden>Réessayer l’envoi</button><button class="btn sec" id="copy" type="button">Copier le compte rendu</button><a class="btn sec" href="#">Retour à l’accueil du véhicule</a></section>`;
+const I_CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg>';
+const I_WARN='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>';
+
+/* ---------- Accueil du véhicule ---------- */
+function choiceView(){
+ APP.innerHTML=hero("Suivi du véhicule")+`<div class="wrapv"><div class="card"><h2>Que voulez-vous faire ?</h2><div class="choice">
+ <a class="chbtn" href="#controle"><span class="ic">${I_CHECK}</span><span><b>Contrôle hebdomadaire</b><small>${V.dernierControle?"Dernier contrôle : "+fmtD(V.dernierControle):"Aucun contrôle enregistré"}</small></span></a>
+ <a class="chbtn inc" href="#incident"><span class="ic">${I_WARN}</span><span><b>Déclarer un incident</b></span></a></div></div></div>`;
+ window.scrollTo(0,0);
+}
+function vroute(){if(location.hash==="#controle")return controleView();if(location.hash==="#incident")return incidentView();choiceView();}
+
+/* ---------- Envoi commun ---------- */
+async function send(action,p){
+ if(DEMO){const k=action==="controle"?"demo_c":"demo_i",l=LS.get(k)||[];l.unshift(Object.assign({},p,{schema:null,points:[],photos:[],dommages:(p.dommages||[]).map(d=>Object.assign({},d,{photo:null})),recu:new Date().toISOString()}));LS.set(k,l.slice(0,40));return {ok:true};}
+ return post({action,k:KEY,payload:p});
+}
+function finish(P,action,txt,okMsg){
+ g("summary").textContent=txt;g("result").hidden=false;window.scrollTo(0,0);
+ const st=g("status");
+ const go=async()=>{g("retry").hidden=true;st.className="status";st.textContent="Envoi en cours…";
+  try{const j=await send(action,P);if(!j.ok)throw new Error(j.error||"refus");
+   st.className="status ok";st.innerHTML=`<b>${okMsg}</b>${DEMO?" (démonstration : enregistré sur cet appareil)":""}`;
+   if(action==="controle"){V.dernierControle=P.dateControle;V.dernierKm=P.km;LS.set("km_"+V.plaque,P.km);}
+  }catch(e){st.className="status ko";st.innerHTML=e.message==="key"?"<b>Ce QR code n’est plus valable.</b> Scannez l’autocollant actuel du véhicule.":"<b>Échec de l’envoi.</b> Vérifiez le réseau puis réessayez.";g("retry").hidden=e.message==="key";}};
+ g("retry").onclick=go;g("copy").onclick=async()=>{try{await navigator.clipboard.writeText(txt);g("copy").textContent="Copié ✓";}catch(e){}};
+ go();
+}
+function photoRow(name){return `<div class="ph"><label class="photo">Ajouter une photo<input type="file" accept="image/*" capture="environment"></label><img class="thumb" alt="Photo"></div>`;}
+
+/* ---------- Contrôle hebdomadaire ---------- */
+function controleView(){
+ const sp=SPEC[V.type]||SPEC.fourgon,secs=BASE_SECTIONS.concat([[sp[0],sp[2],sp[1]]]);let n=0;
+ APP.innerHTML=hero("Contrôle hebdomadaire")+`<div class="wrapv"><div class="stick"><div class="step" id="step"></div><div class="bar"><i id="barfill"></i></div></div>
+ <form id="p1" class="card" onsubmit="return false"><h2>Identification</h2>
+ <label class="f" for="date">Date</label><input type="date" id="date" value="${nowLocal().slice(0,10)}">
+ <label class="f" for="driver">Nom du conducteur</label><input id="driver" autocomplete="name" autocapitalize="words" enterkeyhint="next">
+ <label class="f" for="km">Kilométrage actuel (km)</label><input id="km" type="number" inputmode="numeric" pattern="[0-9]*" min="0" enterkeyhint="done"><div id="kmhint" class="hint" style="margin:6px 0 0"></div>
+ <div id="sections">${secs.map(([t,items,tag])=>`<div class="sh"><h2>${t}${tag?` <span class="spec">${tag}</span>`:""}</h2><button type="button" class="allok">Tout OK</button></div>`+items.map(q=>{const i=n++;
+  return `<div class="item" data-q="${esc(q)}"><div class="q">${esc(q)}</div><div class="opts"><label class="o"><input type="radio" name="r${i}" value="OK">OK</label><label class="k"><input type="radio" name="r${i}" value="Anomalie">Anomalie</label></div><textarea rows="2" placeholder="Décrivez le problème…"></textarea>${photoRow()}</div>`}).join("")).join("")}</div>
+ <label class="f" for="notes">Remarques générales</label><textarea id="notes" rows="3"></textarea>
+ <div id="err" class="err"></div><button class="btn pri" id="send" type="button">Envoyer le contrôle</button></form>${RESULT}</div>`;
+ const rows=()=>[...document.querySelectorAll("#p1 .item")];
+ const upd=()=>{const r=rows(),d=r.filter(x=>x.querySelector("input:checked")).length;g("barfill").style.width=(100*d/r.length)+"%";g("step").textContent="Points de contrôle · "+d+"/"+r.length;};
+ rows().forEach(el=>el.addEventListener("change",async e=>{const th=el.querySelector(".thumb");
   if(e.target.type==="file"){const fl=e.target.files[0];if(fl){try{el._photo=await shrink(fl);th.src=el._photo;th.style.display="block";}catch(x){}}return;}
   const ko=el.querySelector("input[type=radio]:checked")?.value==="Anomalie";el.classList.toggle("ko",ko);
-  if(ko&&e.target.type==="radio"){const ta=el.querySelector("textarea");if(!ta.value)setTimeout(()=>ta.focus(),60);}
-  if(!ko){el._photo=null;th.removeAttribute("src");th.style.display="none";el.querySelector("input[type=file]").value="";}
-  upd();
- }));
+  if(ko){const ta=el.querySelector("textarea");if(!ta.value)setTimeout(()=>ta.focus(),60);}
+  else{el._photo=null;th.removeAttribute("src");th.style.display="none";el.querySelector("input[type=file]").value="";}
+  upd();}));
  g("sections").addEventListener("click",e=>{const b=e.target.closest(".allok");if(!b)return;let el=b.closest(".sh").nextElementSibling;
   while(el&&el.classList.contains("item")){if(!el.querySelector("input:checked")){const o=el.querySelector('input[value="OK"]');o.checked=true;o.dispatchEvent(new Event("change",{bubbles:true}));}el=el.nextElementSibling;}});
- g("date").value=new Date().toISOString().slice(0,10);
  const drv=LS.get("drv");if(drv)g("driver").value=drv;
- let last=Math.max(Number(LS.get(KEY))||0,Number(v.dernierKm)||0)||null;
- if(last)g("kmhint").textContent="Dernier relevé : "+last.toLocaleString("fr-FR")+" km"+(v.dernierControle?" ("+fmtD(v.dernierControle)+")":"");
- g("km").addEventListener("input",()=>{warned=false});
- upd();
- g("next").onclick=()=>{
-  const err=g("err");err.textContent="";
-  const driver=g("driver").value.trim(),km=parseInt(g("km").value);
-  if(!driver||isNaN(km)){err.textContent="Renseignez votre nom et le kilométrage.";return;}
+ const last=Math.max(Number(LS.get("km_"+V.plaque))||0,Number(V.dernierKm)||0)||null;let warned=false;
+ if(last)g("kmhint").textContent="Dernier relevé : "+last.toLocaleString("fr-FR")+" km"+(V.dernierControle?" ("+fmtD(V.dernierControle)+")":"");
+ g("km").addEventListener("input",()=>{warned=false});upd();
+ g("send").onclick=()=>{
+  const err=g("err");err.textContent="";const driver=g("driver").value.trim(),km=parseInt(g("km").value);
+  if(!driver||isNaN(km)){err.textContent="Renseignez votre nom et le kilométrage.";g("driver").scrollIntoView({block:"center"});return;}
   if(last&&km<last){err.textContent="Le kilométrage est inférieur au dernier relevé ("+last+" km).";return;}
-  if(last&&km-last>3000&&!warned){err.textContent="Écart de "+(km-last)+" km depuis le dernier relevé : vérifiez la saisie, puis appuyez de nouveau sur Suivant.";warned=true;return;}
-  const miss=rows().find(r=>!r.querySelector("input:checked"));
-  if(miss){err.textContent="Point non renseigné : "+miss.dataset.q;miss.scrollIntoView({block:"center"});return;}
-  if(rows().some(r=>r.querySelector("input:checked").value==="Anomalie"&&!r.querySelector("textarea").value.trim())){err.textContent="Précisez chaque anomalie signalée.";return;}
-  g("p1").hidden=true;g("p2").hidden=false;g("step").textContent="Étape 2/2 · Schéma du véhicule";g("barfill").style.width="100%";
-  if(!g("svg"))buildMap();window.scrollTo(0,0);
+  if(last&&km-last>3000&&!warned){err.textContent="Écart de "+(km-last)+" km depuis le dernier relevé : vérifiez, puis appuyez de nouveau sur Envoyer.";warned=true;return;}
+  const miss=rows().find(r=>!r.querySelector("input:checked"));if(miss){err.textContent="Point non renseigné : "+miss.dataset.q;miss.scrollIntoView({block:"center"});return;}
+  const R=rows(),bad=R.filter(r=>r.querySelector("input:checked").value==="Anomalie");
+  const nodesc=bad.find(r=>!r.querySelector("textarea").value.trim());if(nodesc){err.textContent="Précisez chaque anomalie signalée.";nodesc.scrollIntoView({block:"center"});return;}
+  LS.set("drv",driver);
+  let t=`CONTRÔLE HEBDOMADAIRE – ${V.nom} (${V.plaque})\nDate : ${g("date").value}\nConducteur : ${driver}\nKilométrage : ${km} km\n`;
+  t+=bad.length?`\nANOMALIES (${bad.length}) :\n`+bad.map(r=>`- ${r.dataset.q} : ${r.querySelector("textarea").value.trim()}${r._photo?" [photo]":""}`).join("\n"):"\nAucune anomalie signalée.";
+  t+=`\n\nPoints contrôlés : ${R.length} – OK : ${R.length-bad.length}`;if(g("notes").value.trim())t+=`\nRemarques : ${g("notes").value.trim()}`;
+  const P={vehiculeId:V.id,vehicule:V.nom,plaque:V.plaque,dateControle:g("date").value,conducteur:driver,km,nbAnomalies:bad.length,anomalies:bad.map(r=>r.dataset.q+" : "+r.querySelector("textarea").value.trim()).join(" | "),remarques:g("notes").value.trim(),
+   points:R.map(r=>({point:r.dataset.q,etat:r.querySelector("input:checked").value,commentaire:r.querySelector("textarea").value.trim(),photo:r._photo||null})),resume:t};
+  g("p1").hidden=true;document.querySelector(".stick").hidden=true;finish(P,"controle",t,"Contrôle envoyé. Merci !");
  };
- g("back").onclick=()=>{g("p2").hidden=true;g("p1").hidden=false;upd();window.scrollTo(0,0);};
- function buildMap(){
-  g("map").innerHTML=svgMarkup(DIM);const svg=g("svg");
-  svg.addEventListener("click",ev=>{const gr=ev.target.closest("g.v");if(!gr)return;
-   const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const q=p.matrixTransform(gr.getScreenCTM().inverse());
-   marks.push({v:gr.dataset.v,z:zn[gr.dataset.v](q.x,q.y,DIM),x:Math.round(q.x),y:Math.round(q.y),note:""});renderMarks();});
- }
- function renderMarks(){
-  document.querySelectorAll("#svg g.v").forEach(gr=>{gr.querySelector(".mk").innerHTML=marks.map((m,i)=>m.v!==gr.dataset.v?"":
-   `<circle cx="${m.x}" cy="${m.y}" r="7" fill="#d33a2c" stroke="#fff" stroke-width="1.5"/><text x="${m.x}" y="${m.y+3.2}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="sans-serif">${i+1}</text>`).join("");});
-  g("nodmgrow").hidden=marks.length>0;
+}
+
+/* ---------- Déclaration d’incident ---------- */
+function incidentView(){
+ const DIM=DIMS[V.type]||DIMS.fourgon,marks=[],extra=[];
+ APP.innerHTML=hero("Déclaration d’incident")+`<div class="wrapv"><form id="i1" class="card" onsubmit="return false"><h2>Que s’est-il passé ?</h2>
+ <label class="f">Type d’incident</label><div class="seg">${INC_TYPES.map(t=>`<label><input type="radio" name="it" value="${esc(t)}"><span>${esc(t)}</span></label>`).join("")}</div>
+ <label class="f" for="idate">Date et heure</label><input type="datetime-local" id="idate" value="${nowLocal()}" max="${nowLocal()}">
+ <label class="f" for="ilieu">Lieu</label><input id="ilieu" placeholder="Adresse, parking, route…" autocapitalize="sentences">
+ <label class="f" for="idrv">Nom du conducteur</label><input id="idrv" autocomplete="name" autocapitalize="words">
+ <label class="f" for="ikm">Kilométrage (si connu)</label><input id="ikm" type="number" inputmode="numeric" pattern="[0-9]*" min="0">
+ <label class="f">Un autre véhicule ou une personne est-il impliqué ?</label><div class="yn"><label><input type="radio" name="tiers" value="Oui"><span>Oui</span></label><label><input type="radio" name="tiers" value="Non"><span>Non</span></label></div>
+ <div class="note" id="tiershint" hidden>Remplissez si possible un constat amiable avec l’autre partie et remettez-le au responsable.</div>
+ <label class="f">Le véhicule peut-il encore rouler ?</label><div class="yn"><label><input type="radio" name="roul" value="Oui"><span>Oui</span></label><label><input type="radio" name="roul" value="Non"><span>Non</span></label></div>
+ <label class="f" for="idesc">Description</label><textarea id="idesc" rows="3" placeholder="Décrivez ce qui s’est passé…" autocapitalize="sentences"></textarea>
+ <h2 style="margin-top:20px">Où est le dommage ?</h2><p class="hint left">Touchez le schéma à l’endroit exact. Ajoutez une photo pour chaque dommage. Laissez vide s’il n’y a pas de dommage visible (panne, crevaison…).</p>
+ <div id="map">${svgMarkup(DIM)}</div><div id="marks"></div>
+ <label class="f">Autres photos (facultatif)</label><div class="ph" style="display:flex"><label class="photo">Ajouter des photos<input type="file" accept="image/*" multiple id="iph"></label></div><div id="iphs" class="thumbs"></div>
+ <div id="ierr" class="err"></div><button class="btn pri" id="isend" type="button">Envoyer la déclaration</button></form>${RESULT}</div>`;
+ const drv=LS.get("drv");if(drv)g("idrv").value=drv;
+ g("i1").addEventListener("change",e=>{if(e.target.name==="tiers")g("tiershint").hidden=e.target.value!=="Oui";});
+ const svg=g("svg");
+ svg.addEventListener("click",ev=>{const gr=ev.target.closest("g.v");if(!gr)return;const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const q=p.matrixTransform(gr.getScreenCTM().inverse());
+  marks.push({v:gr.dataset.v,z:zn[gr.dataset.v](q.x,q.y,DIM),x:Math.round(q.x),y:Math.round(q.y),note:"",photo:null});render();});
+ function render(){
+  document.querySelectorAll("#svg g.v").forEach(gr=>{gr.querySelector(".mk").innerHTML=marks.map((m,i)=>m.v!==gr.dataset.v?"":`<circle cx="${m.x}" cy="${m.y}" r="7" fill="#d33a2c" stroke="#fff" stroke-width="1.5"/><text x="${m.x}" y="${m.y+3.2}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="sans-serif">${i+1}</text>`).join("");});
   g("marks").innerHTML=marks.map((m,i)=>`<div class="mrow"><b>${i+1}</b><span>${esc(m.v)}<br><em>${esc(m.z)}</em></span><input data-i="${i}" value="${esc(m.note)}" placeholder="Nature du dommage"><button type="button" data-del="${i}" aria-label="Supprimer">✕</button><div class="mph">${m.photo?`<img class="thumb" style="display:block" src="${m.photo}" alt="Photo du dommage ${i+1}"><button type="button" class="phdel" data-phdel="${i}">Retirer la photo</button>`:`<label class="photo">Ajouter une photo<input type="file" accept="image/*" capture="environment" data-ph="${i}"></label>`}</div></div>`).join("");
  }
  g("marks").addEventListener("input",e=>{if(e.target.dataset.i!==undefined)marks[e.target.dataset.i].note=e.target.value;});
- g("marks").addEventListener("click",e=>{if(e.target.dataset.del!==undefined){marks.splice(e.target.dataset.del,1);renderMarks();}else if(e.target.dataset.phdel!==undefined){marks[e.target.dataset.phdel].photo=null;renderMarks();}});
- g("marks").addEventListener("change",async e=>{const i=e.target.dataset.ph;if(i===undefined)return;const fl=e.target.files[0];if(!fl)return;try{marks[i].photo=await shrink(fl);}catch(x){}renderMarks();});
- function schemaImg(){return new Promise(res=>{try{
-  const s=g("svg").cloneNode(true),vb=s.viewBox.baseVal;s.setAttribute("width",vb.width*2);s.setAttribute("height",vb.height*2);s.removeAttribute("style");
+ g("marks").addEventListener("click",e=>{if(e.target.dataset.del!==undefined){marks.splice(e.target.dataset.del,1);render();}else if(e.target.dataset.phdel!==undefined){marks[e.target.dataset.phdel].photo=null;render();}});
+ g("marks").addEventListener("change",async e=>{const i=e.target.dataset.ph;if(i===undefined)return;const fl=e.target.files[0];if(!fl)return;try{marks[i].photo=await shrink(fl);}catch(x){}render();});
+ const drawExtra=()=>{g("iphs").innerHTML=extra.map((p,i)=>`<span class="xph"><img src="${p}" alt="Photo ${i+1}"><button type="button" data-x="${i}" aria-label="Retirer">✕</button></span>`).join("");};
+ g("iph").addEventListener("change",async e=>{for(const fl of [...e.target.files].slice(0,6-extra.length)){try{extra.push(await shrink(fl));}catch(x){}}e.target.value="";drawExtra();});
+ g("iphs").addEventListener("click",e=>{if(e.target.dataset.x!==undefined){extra.splice(e.target.dataset.x,1);drawExtra();}});
+ function schemaImg(){return new Promise(res=>{try{const s=svg.cloneNode(true),vb=s.viewBox.baseVal;s.setAttribute("width",vb.width*2);s.setAttribute("height",vb.height*2);s.removeAttribute("style");
   const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)],{type:"image/svg+xml;charset=utf-8"})),im=new Image();
   im.onload=()=>{const c=document.createElement("canvas");c.width=vb.width*2;c.height=vb.height*2;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.8));};
   im.onerror=()=>res(null);im.src=u;}catch(e){res(null);}});}
- g("send").onclick=async()=>{
-  if(!marks.length&&!g("nodmg").checked){g("err2").textContent="Touchez le schéma pour signaler un dommage, ou cochez « aucun nouveau dommage ».";return;}
-  g("err2").textContent="";g("send").disabled=true;g("send").textContent="Préparation…";
-  const R=rows(),bad=R.filter(r=>r.querySelector("input:checked").value==="Anomalie");
-  const driver=g("driver").value.trim(),km=parseInt(g("km").value),photos=R.filter(r=>r._photo).length+marks.filter(m=>m.photo).length;
-  let t=`CONTRÔLE HEBDOMADAIRE – ${v.nom} (${v.plaque})\nDate : ${g("date").value}\nConducteur : ${driver}\nKilométrage : ${km} km\n`;
-  t+=bad.length?`\nANOMALIES (${bad.length}) :\n`+bad.map(r=>`- ${r.dataset.q} : ${r.querySelector("textarea").value.trim()}${r._photo?" [photo]":""}`).join("\n"):"\nAucune anomalie signalée.";
-  t+=marks.length?`\n\nDOMMAGES SUR LE SCHÉMA (${marks.length}) :\n`+marks.map((m,i)=>`${i+1}. ${m.v} – ${m.z}${m.note?" – "+m.note:""}${m.photo?" [photo]":""}`).join("\n"):"\n\nAucun nouveau dommage constaté.";
-  t+=`\n\nPoints contrôlés : ${R.length} – OK : ${R.length-bad.length}`;
-  if(photos)t+=`\nPhotos jointes : ${photos}`;
-  if(g("notes").value.trim())t+=`\nRemarques : ${g("notes").value.trim()}`;
-  PAYLOAD={vehiculeId:v.id,dateControle:g("date").value,vehicule:v.nom,plaque:v.plaque,conducteur:driver,km,nbAnomalies:bad.length,
-   anomalies:bad.map(r=>r.dataset.q+" : "+r.querySelector("textarea").value.trim()).join(" | "),remarques:g("notes").value.trim(),
-   points:R.map(r=>({point:r.dataset.q,etat:r.querySelector("input:checked").value,commentaire:r.querySelector("textarea").value.trim(),photo:r._photo||null})),
-   nbDommages:marks.length,dommages:marks.map((m,i)=>({n:i+1,vue:m.v,zone:m.z,note:m.note,photo:m.photo||null})),schema:marks.length?await schemaImg():null,resume:t};
-  g("summary").textContent=t;LS.set("drv",driver);
-  if(PAYLOAD.schema){g("schimg").src=PAYLOAD.schema;g("schimg").hidden=false;}
-   g("p2").hidden=true;g("result").hidden=false;g("step").textContent="Contrôle terminé";window.scrollTo(0,0);
-  deliver();
+ g("isend").onclick=async()=>{
+  const err=g("ierr");err.textContent="";const val=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value||"";
+  const type=val("it"),tiers=val("tiers"),roul=val("roul"),driver=g("idrv").value.trim(),desc=g("idesc").value.trim(),dt=g("idate").value;
+  if(!type){err.textContent="Choisissez le type d’incident.";document.querySelector(".seg").scrollIntoView({block:"center"});return;}
+  if(!dt||!driver){err.textContent="Renseignez la date et votre nom.";return;}
+  if(!tiers||!roul){err.textContent="Répondez aux questions « impliqué » et « peut encore rouler ».";return;}
+  if(!desc){err.textContent="Décrivez l’incident.";g("idesc").focus();return;}
+  g("isend").disabled=true;g("isend").textContent="Préparation…";LS.set("drv",driver);
+  const km=parseInt(g("ikm").value),when=dt.replace("T"," à ");
+  let t=`DÉCLARATION D’INCIDENT – ${V.nom} (${V.plaque})\nType : ${type}\nDate : ${when}\nLieu : ${g("ilieu").value.trim()||"non précisé"}\nConducteur : ${driver}${isNaN(km)?"":"\nKilométrage : "+km+" km"}\nTiers impliqué : ${tiers}\nVéhicule roulant : ${roul}${roul==="Non"?" – VÉHICULE IMMOBILISÉ":""}\n\nDescription : ${desc}`;
+  t+=marks.length?`\n\nDOMMAGES (${marks.length}) :\n`+marks.map((m,i)=>`${i+1}. ${m.v} – ${m.z}${m.note?" – "+m.note:""}${m.photo?" [photo]":""}`).join("\n"):"\n\nAucun dommage indiqué sur le schéma.";
+  if(extra.length)t+=`\nAutres photos : ${extra.length}`;
+  const P={vehiculeId:V.id,vehicule:V.nom,plaque:V.plaque,dateHeure:dt,type,lieu:g("ilieu").value.trim(),conducteur:driver,km:isNaN(km)?"":km,tiers,roulant:roul,description:desc,
+   dommages:marks.map((m,i)=>({n:i+1,vue:m.v,zone:m.z,note:m.note,photo:m.photo||null})),photos:extra,schema:marks.length?await schemaImg():null,resume:t};
+  g("i1").hidden=true;if(P.schema){g("schimg").src=P.schema;g("schimg").hidden=false;}
+  finish(P,"incident",t,"Déclaration envoyée. Le responsable est informé dans l’administration.");
  };
- async function deliver(){
-  const st=g("status");g("retry").hidden=true;st.className="status";st.textContent="Envoi en cours…";
-  try{const j=await sendControle(PAYLOAD,KEYQR);if(!j.ok)throw new Error("refus");
-   LS.set(KEY,PAYLOAD.km);st.className="status ok";
-   st.innerHTML=CFG.api?"<b>Contrôle envoyé.</b> Merci !":"<b>Contrôle enregistré (démonstration).</b> Enregistré sur cet appareil uniquement.";
-  }catch(e){st.className="status ko";st.innerHTML="<b>Échec de l’envoi.</b> Vérifiez le réseau puis réessayez.";g("retry").hidden=false;}
- }
- g("retry").onclick=deliver;
- g("copy").onclick=async()=>{try{await navigator.clipboard.writeText(g("summary").textContent);g("copy").textContent="Copié ✓";}catch(e){}};
 }
 
-/* ===== Page du formulaire : accessible uniquement avec la clé du QR code ===== */
+/* ---------- Accès : uniquement avec la clé du QR code ---------- */
 function vehicleId(){const m=location.pathname.match(/\/vehicule\/([^/]+)$/);if(m&&!/\.html?$/.test(m[1]))return decodeURIComponent(m[1]);return new URLSearchParams(location.search).get("v")||"";}
 async function getVehicle(id,k){
  if(DEMO){const v=demoV().find(x=>x.id===id&&x.cle===k);if(!v)return {ok:false,error:"key"};const c=demoC().find(x=>x.plaque===v.plaque);return {ok:true,demo:true,vehicule:Object.assign({id:v.id,nom:v.nom,plaque:v.plaque,type:v.type},c?{dernierKm:c.km,dernierControle:c.dateControle}:{})};}
  return post({action:"vehicule",id,k});
 }
-async function sendControle(p,k){
- if(DEMO){const l=demoC();l.unshift(Object.assign({},p,{schema:null,points:[],recu:new Date().toISOString()}));LS.set("demo_c",l.slice(0,40));return {ok:true};}
- return post({action:"controle",k,payload:p});
-}
-function blocked(t,s){APP.innerHTML=`<div class="hero"><img class="hlogo" alt="Coud’pouce" src="${LOGO}"><div class="hk">Suivi des véhicules</div><h1>${t}</h1></div><div class="wrapv"><div class="card"><div class="qrill"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="22" height="22" rx="4" fill="none" stroke="#111" stroke-width="4"/><rect x="38" y="4" width="22" height="22" rx="4" fill="none" stroke="#111" stroke-width="4"/><rect x="4" y="38" width="22" height="22" rx="4" fill="none" stroke="#111" stroke-width="4"/><rect x="11" y="11" width="8" height="8" fill="#111"/><rect x="45" y="11" width="8" height="8" fill="#111"/><rect x="11" y="45" width="8" height="8" fill="#111"/><rect x="38" y="38" width="8" height="8" fill="#ff5a36"/><rect x="52" y="38" width="8" height="8" fill="#111"/><rect x="38" y="52" width="8" height="8" fill="#111"/><rect x="52" y="52" width="8" height="8" fill="#ff5a36"/></svg></div><p>${s}</p></div></div>`;}
+function blocked(t,s){APP.innerHTML=`<div class="hero"><img class="hlogo" alt="Coud’pouce" src="${LOGO}"><div class="hk">Suivi des véhicules</div><h1>${t}</h1></div><div class="wrapv"><div class="card"><div class="qrill"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="22" height="22" rx="4" fill="none" stroke="#111" stroke-width="4"/><rect x="38" y="4" width="22" height="22" rx="4" fill="none" stroke="#111" stroke-width="4"/><rect x="4" y="38" width="22" height="22" rx="4" fill="none" stroke="#111" stroke-width="4"/><rect x="11" y="11" width="8" height="8" fill="#111"/><rect x="45" y="11" width="8" height="8" fill="#111"/><rect x="11" y="45" width="8" height="8" fill="#111"/><rect x="38" y="38" width="8" height="8" fill="#111"/><rect x="52" y="38" width="8" height="8" fill="#111"/><rect x="38" y="52" width="8" height="8" fill="#111"/><rect x="52" y="52" width="8" height="8" fill="#111"/></svg></div><p>${s}</p></div></div>`;}
 async function start(){
  document.body.classList.add("bw");
  const id=vehicleId(),q=new URLSearchParams(location.search),k=q.get("k")||(id?LS.get("k_"+id):"")||"";
@@ -530,11 +585,9 @@ async function start(){
  APP.innerHTML=`<div class="hero"><img class="hlogo" alt="Coud’pouce" src="${LOGO}"><div class="hk">Suivi des véhicules</div><h1>Chargement…</h1></div>`;
  let r;try{r=await getVehicle(id,k);}catch(e){return blocked("Connexion impossible","Vérifiez votre connexion internet, puis scannez de nouveau le QR code.");}
  if(!r.ok){LS.del("k_"+id);return blocked(r.error==="key"?"QR code non valable":"Accès impossible",r.error==="key"?"Ce QR code a été remplacé ou n’est pas reconnu. Scannez l’autocollant actuel situé dans le véhicule.":"Réessayez dans quelques instants.");}
- LS.set("k_"+id,k);
- if(q.has("k")){try{history.replaceState(null,"",location.pathname+(q.has("v")?"?v="+encodeURIComponent(id):""))}catch(e){}}
- const v=r.vehicule;
- APP.innerHTML=`<div class="hero"><img class="hlogo sm" alt="Coud’pouce" src="${LOGO}"><div class="hk">Contrôle hebdomadaire${r.demo?" · démonstration":""}</div><h1>${esc(v.nom)}</h1>${plate(v.plaque,"",42)}</div><div id="vf" class="wrapv">${VF_HTML}</div>`;
- initVehicle(v,DIMS[v.type]||DIMS.fourgon,k);
+ LS.set("k_"+id,k);KEY=k;V=r.vehicule;
+ if(q.has("k")){try{history.replaceState(null,"",location.pathname+(q.has("v")?"?v="+encodeURIComponent(id):"")+location.hash)}catch(e){}}
+ addEventListener("hashchange",vroute);vroute();
 }
 
 start();
