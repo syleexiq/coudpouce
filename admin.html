@@ -172,6 +172,14 @@ body.bw{background:#fff}
 .bph{display:flex;gap:14px;align-items:flex-start;margin-top:4px}
 .bph img{width:90px;height:120px;object-fit:cover;border-radius:12px;border:1px solid var(--bd);flex:none}
 .lcph{width:44px;height:58px;object-fit:cover;border-radius:10px;flex:none;border:1px solid var(--bd)}
+.pinlogo{width:100%;height:100%;transition:transform .15s}.pinlogo img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 0 1.4px #fff) drop-shadow(0 0 1.4px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.pinlogo.off{opacity:.45}
+.mlegend{background:#fff;border-radius:12px;padding:8px 10px;font-size:12px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.15);color:#111;font-family:inherit}
+.mlegend span{display:flex;align-items:center;gap:8px}.mlegend .pin{width:20px;height:20px;border-width:1.5px}.mlegend img{width:26px;height:21px;object-fit:contain}
+.sheet .hor{color:#111!important;font-weight:600}
+.lclogo{width:44px;height:36px;object-fit:contain;flex:none;margin-top:2px}
+.tag.shop{background:#111}
+.go.sec2{background:#fff;color:#111!important;border:1.5px solid #111;margin-left:6px}
 
 </style>
 <script>(function(){var p=location.pathname,i=p.search(/\/admin(\/|$)/);var r=i>-1?p.slice(0,i+1):p.replace(/[^/]*$/,"");window.ROOT=r;document.write('<script src="'+r+'config.js"><\/script>');})();</script>
@@ -197,12 +205,14 @@ async function post(body){const r=await fetch(CFG.api,{method:"POST",headers:{"C
 const fmtD=s=>{if(!s)return "—";const d=new Date(s);return isNaN(d)?String(s):d.toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"})};
 const topbar=(t,s,right)=>`<div class="top"><img alt="Coud’pouce" src="${LOGO}"><div><b>${t}</b><span id="tsub">${s||""}</span></div>${right||""}</div>`;
 const BIN='<svg viewBox="0 0 24 24" aria-hidden="true"><rect class="b" x="5" y="3" width="14" height="18" rx="2.5"/><rect class="s" x="8" y="7" width="8" height="2.4" rx="1.2"/><rect class="s" x="8" y="12" width="8" height="1.6" rx=".8"/></svg>';
+const shopIcon=(on,off)=>{const w=on?74:58,h=Math.round(w*.81);return L.divIcon({className:"",html:'<div class="pinlogo'+(off?" off":"")+'"><img src="'+LOGO+'" alt=""></div>',iconSize:[w,h],iconAnchor:[w/2,h/2]});};
+const isShop=b=>b&&b.type==="boutique";
 const icon=(c,s)=>L.divIcon({className:"",html:'<div class="pin '+c+'">'+BIN+'</div>',iconSize:[s,s],iconAnchor:[s/2,s/2]});
 function tiles(m){(CFG.cartoKey?L.tileLayer("https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key="+CFG.cartoKey,{maxZoom:19,attribution:"© OpenStreetMap contributors, © CARTO"})
  :location.protocol==="file:"?L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Tiles © Esri (test local)"})
  :L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"})).addTo(m);}
 /* Données de démonstration (utilisées seulement tant que config.js ne contient pas l’adresse du serveur) */
-const DEMO_B=[["Place Jean Bart","Place Jean Bart, 59140 Dunkerque","Au pied de la statue, côté mairie",51.0355,2.3770],["Gare de Dunkerque","Place de la Gare, 59140 Dunkerque","Devant le parvis, près des taxis",51.0347,2.3711],["Malo-les-Bains, front de mer","Digue de Mer, 59240 Dunkerque","Près de la digue, niveau poste de secours",51.0500,2.4040],["Port de plaisance","Quai de la Citadelle, 59140 Dunkerque","Sur le quai, côté capitainerie",51.0420,2.3660],["Rosendaël","Rue Nationale, 59240 Dunkerque","Devant la mairie de quartier",51.0475,2.4190],["Petite-Synthe","Rue du Marché, 59640 Dunkerque","Près du marché, entrée nord",51.0270,2.3360],["Grande-Synthe","Place Albert Denvers, 59760 Grande-Synthe","Parvis de l’hôtel de ville",51.0150,2.3010],["Saint-Pol-sur-Mer","Rue Pasteur, 59430 Saint-Pol-sur-Mer","Devant l’église, côté rue principale",51.0310,2.3480]].map(a=>({id:slug(a[0]),nom:a[0],adr:a[1],com:a[2],lat:a[3],lng:a[4],photo:"",actif:true}));
+const DEMO_B=[["Place Jean Bart","Place Jean Bart, 59140 Dunkerque","Au pied de la statue, côté mairie",51.0355,2.3770],["Gare de Dunkerque","Place de la Gare, 59140 Dunkerque","Devant le parvis, près des taxis",51.0347,2.3711],["Malo-les-Bains, front de mer","Digue de Mer, 59240 Dunkerque","Près de la digue, niveau poste de secours",51.0500,2.4040],["Port de plaisance","Quai de la Citadelle, 59140 Dunkerque","Sur le quai, côté capitainerie",51.0420,2.3660],["Rosendaël","Rue Nationale, 59240 Dunkerque","Devant la mairie de quartier",51.0475,2.4190],["Petite-Synthe","Rue du Marché, 59640 Dunkerque","Près du marché, entrée nord",51.0270,2.3360],["Grande-Synthe","Place Albert Denvers, 59760 Grande-Synthe","Parvis de l’hôtel de ville",51.0150,2.3010],["Saint-Pol-sur-Mer","Rue Pasteur, 59430 Saint-Pol-sur-Mer","Devant l’église, côté rue principale",51.0310,2.3480]].map(a=>({id:slug(a[0]),nom:a[0],adr:a[1],com:a[2],lat:a[3],lng:a[4],photo:"",actif:true,type:"borne",horaires:""}));
 const demoB=()=>LS.get("demo_b")||DEMO_B;
 
 /* ===== Outils véhicules ===== */
@@ -455,11 +465,11 @@ function tabBornes(m){
  else{const map=window.__map=L.map("admap");tiles(map);AD.layer=L.layerGroup().addTo(map);map.on("click",e=>{if(!$("#bf").hidden)setC(e.latlng.lat,e.latlng.lng);});}
  const msg=$("#msg");
  const draw=fit=>{const map=window.__map;
-  if(map){AD.layer.clearLayers();AD.B.forEach(b=>{if(!isFinite(b.lat))return;const on=b.id===AD.sel;L.marker([b.lat,b.lng],{icon:icon(on?"on":(b.actif?"":"off"),on?40:28),zIndexOffset:on?1000:0}).addTo(AD.layer).on("click",()=>{if(!$("#bf").hidden)return;AD.sel=b.id;draw();const c=document.getElementById("c-"+b.id);c&&c.scrollIntoView({behavior:"smooth",block:"center"});});});
+  if(map){AD.layer.clearLayers();AD.B.forEach(b=>{if(!isFinite(b.lat))return;const on=b.id===AD.sel;L.marker([b.lat,b.lng],{icon:isShop(b)?shopIcon(on,!b.actif):icon(on?"on":(b.actif?"":"off"),on?40:28),zIndexOffset:on?1000:(isShop(b)?500:0)}).addTo(AD.layer).on("click",()=>{if(!$("#bf").hidden)return;AD.sel=b.id;draw();const c=document.getElementById("c-"+b.id);c&&c.scrollIntoView({behavior:"smooth",block:"center"});});});
    if(fit&&AD.B.length)map.fitBounds(AD.B.map(b=>[b.lat,b.lng]),{padding:[30,30],maxZoom:15});else if(!AD.B.length)map.setView([51.0343,2.3768],12);}
-  const a=AD.B.filter(b=>b.actif).length,h=AD.B.length-a;$("#cnt").textContent=a+" borne"+(a>1?"s":"")+" active"+(a>1?"s":"")+(h?" · "+h+" masquée"+(h>1?"s":""):"");
+  const a=AD.B.filter(b=>b.actif&&!isShop(b)).length,s=AD.B.filter(isShop).length,h=AD.B.filter(b=>!b.actif).length;$("#cnt").textContent=a+" borne"+(a>1?"s":"")+" active"+(a>1?"s":"")+(s?" · "+s+" boutique"+(s>1?"s":""):"")+(h?" · "+h+" masquée"+(h>1?"s":""):"");
   const q=$("#q").value.trim().toLowerCase(),it=AD.B.filter(b=>!q||(b.nom+" "+b.adr).toLowerCase().includes(q));
-  $("#list").innerHTML=it.length?it.map(b=>`<div class="lc ${b.id===AD.sel?"sel":""} ${b.actif?"":"off"}" id="c-${esc(b.id)}">${b.photo?`<img class="lcph" src="${esc(bPhoto(b.photo))}" alt="">`:`<div class="lci">${BIN}</div>`}<div class="lct"><b>${esc(b.nom)}</b>${b.actif?"":'<span class="tag">Masquée</span>'}<small>${esc(b.adr)}</small><small class="mut">${esc(b.com)}</small><div class="row"><button class="chip" data-a="see" data-id="${esc(b.id)}" type="button">Voir</button><button class="chip" data-a="edit" data-id="${esc(b.id)}" type="button">Modifier</button><button class="chip" data-a="tog" data-id="${esc(b.id)}" type="button">${b.actif?"Masquer":"Réactiver"}</button><button class="chip dg" data-a="del" data-id="${esc(b.id)}" type="button">Supprimer</button></div></div></div>`).join(""):'<p class="mut">Aucune borne.</p>';
+  $("#list").innerHTML=it.length?it.map(b=>`<div class="lc ${b.id===AD.sel?"sel":""} ${b.actif?"":"off"}" id="c-${esc(b.id)}">${b.photo?`<img class="lcph" src="${esc(bPhoto(b.photo))}" alt="">`:isShop(b)?`<img class="lclogo" src="${LOGO}" alt="">`:`<div class="lci">${BIN}</div>`}<div class="lct"><b>${esc(b.nom)}</b>${isShop(b)?'<span class="tag shop">Boutique</span>':""}${b.actif?"":'<span class="tag">Masquée</span>'}<small>${esc(b.adr)}</small><small class="mut">${esc(b.com)}</small><div class="row"><button class="chip" data-a="see" data-id="${esc(b.id)}" type="button">Voir</button><button class="chip" data-a="edit" data-id="${esc(b.id)}" type="button">Modifier</button><button class="chip" data-a="tog" data-id="${esc(b.id)}" type="button">${b.actif?"Masquer":"Réactiver"}</button><button class="chip dg" data-a="del" data-id="${esc(b.id)}" type="button">Supprimer</button></div></div></div>`).join(""):'<p class="mut">Aucune borne.</p>';
  };
  const setT=(la,ln)=>{const map=window.__map;if(!map||isNaN(la)||isNaN(ln))return;if(AD.tmp)AD.tmp.setLatLng([la,ln]);else AD.tmp=L.marker([la,ln],{icon:icon("on",40)}).addTo(map);};
  const setC=(la,ln)=>{$("#f-lat").value=(+la).toFixed(6);$("#f-lng").value=(+ln).toFixed(6);setT(+la,+ln);};
@@ -488,16 +498,16 @@ function tabBornes(m){
   else if(a==="save"){const la=parseFloat($("#f-lat").value.replace(",",".")),ln=parseFloat($("#f-lng").value.replace(",",".")),nom=$("#f-nom").value.trim();
    if(!nom){$("#fmsg").textContent="Le nom du lieu est obligatoire.";return;}
    if(isNaN(la)||isNaN(ln)||Math.abs(la)>90||Math.abs(ln)>180){$("#fmsg").textContent="Placez la borne sur la carte ou saisissez des coordonnées valides.";return;}
-   const o={nom,adr:$("#f-adr").value.trim(),com:$("#f-com").value.trim(),lat:la,lng:ln,photo:$("#f-photo").value.trim(),actif:$("#f-actif").checked};
+   const o={nom,adr:$("#f-adr").value.trim(),com:$("#f-com").value.trim(),lat:la,lng:ln,photo:$("#f-photo").value.trim(),actif:$("#f-actif").checked,type:"borne",horaires:""};
    if(AD.edit==="new"){let s=slug(nom),k=2;while(AD.B.some(x=>x.id===s))s=slug(nom)+"-"+k++;o.id=s;AD.B.push(o);AD.sel=o.id;}else{Object.assign(AD.B.find(x=>x.id===AD.edit),o);AD.sel=AD.edit;}
    close();window.__map&&window.__map.flyTo([la,ln],16);persist("bornes",msg);}
   else if(a==="exp"){const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
-   const r=[["Nom du lieu","Adresse","Commentaire d’emplacement","Latitude","Longitude","Photo (nom du fichier)","Actif"],...AD.B.map(b=>[b.nom,b.adr,b.com,b.lat,b.lng,b.photo,b.actif?"Oui":"Non"])];
+   const r=[["Nom du lieu","Adresse","Commentaire d’emplacement","Latitude","Longitude","Photo (nom du fichier)","Actif","Type","Horaires"],...AD.B.map(b=>[b.nom,b.adr,b.com,b.lat,b.lng,b.photo,b.actif?"Oui":"Non",isShop(b)?"Boutique":"Borne",b.horaires||""])];
    const l=document.createElement("a");l.href=URL.createObjectURL(new Blob(["\ufeff"+r.map(x=>x.map(q).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}));l.download="bornes-coudpouce.csv";l.click();msg.textContent="Fichier exporté ("+AD.B.length+" bornes).";}
  };
  $("#imp").onchange=async e=>{const fl=e.target.files[0];if(!fl)return;
   try{const out=[];parseCSV(await fl.text()).forEach(r=>{const la=parseFloat(String(r[3]).replace(",",".")),ln=parseFloat(String(r[4]).replace(",","."));if(isNaN(la)||isNaN(ln)||!String(r[0]).trim())return;
-    let s=slug(r[0]),k=2;while(out.some(x=>x.id===s))s=slug(r[0])+"-"+k++;out.push({id:s,nom:r[0].trim(),adr:(r[1]||"").trim(),com:(r[2]||"").trim(),lat:la,lng:ln,photo:(r[5]||"").trim(),actif:!/^non$/i.test((r[6]||"").trim())});});
+    let s=slug(r[0]),k=2;while(out.some(x=>x.id===s))s=slug(r[0])+"-"+k++;out.push({id:s,nom:r[0].trim(),adr:(r[1]||"").trim(),com:(r[2]||"").trim(),lat:la,lng:ln,photo:(r[5]||"").trim(),actif:!/^non$/i.test((r[6]||"").trim()),type:/boutique/i.test(r[7]||"")?"boutique":"borne",horaires:(r[8]||"").trim()});});
    if(!out.length){msg.textContent="Aucune borne valide dans ce fichier.";return;}
    if(!confirmSoft("Remplacer les "+AD.B.length+" bornes par les "+out.length+" du fichier ?"))return;
    AD.B=out;draw(true);persist("bornes",msg);}catch(x){msg.textContent="Fichier illisible.";}e.target.value="";};
