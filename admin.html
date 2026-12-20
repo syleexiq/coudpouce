@@ -114,7 +114,7 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);border-
 .vprev{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .ctl{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:12px 14px;margin:10px 0}
 .ctl summary{display:flex;gap:12px;align-items:center;cursor:pointer;list-style:none;flex-wrap:wrap}.ctl summary::-webkit-details-marker{display:none}
-.cdate{min-width:110px}.cdate small,.cmid small{display:block;color:var(--mut);font-size:.8rem}.cmid{flex:1}
+.cdate{min-width:110px}.cdate small,.cmid small{display:block;color:var(--mut);font-size:.8rem}.cmid{flex:1}.cmid .vnom{font-size:.95rem}
 .badge{border-radius:99px;padding:4px 11px;font-size:.78rem;font-weight:700}.badge.ok{background:#e8f3ec;color:var(--ok)}.badge.hot{background:#ffece6;color:#c0391b}
 .ctl pre{margin-top:12px}
 .login{max-width:380px;margin:40px auto;background:#fff;border:1px solid var(--bd);border-radius:26px;box-shadow:var(--sh);padding:24px}
@@ -591,7 +591,7 @@ async function tabInc(m){
  m.innerHTML=`<div class="wrap"><div class="row2"><b class="big">Incidents déclarés</b>${vSelect()}</div>
  ${DEMO?'<div class="note">Démonstration : seuls les incidents déclarés depuis cet appareil apparaissent.</div>':""}
  ${list.length?list.map(c=>{const dm=Number(c.nbDommages)||(c.dommages?c.dommages.length:0);
-  return `<details class="ctl"><summary><div class="cdate"><b>${esc(dfr(c.dateHeure))}</b><small>${esc(c.conducteur||"")}</small></div><div class="cmid">${plate(c.plaque,"",26)}<small>${esc(c.lieu||"")}</small></div><span class="badge hot">${esc(c.type||"Incident")}</span>${c.roulant==="Non"?'<span class="badge imm">Immobilisé</span>':""}${c.tiers==="Oui"?'<span class="badge neu">Tiers impliqué</span>':""}</summary>
+  return `<details class="ctl"><summary><div class="cdate"><b>${esc(dfr(c.dateHeure))}</b><small>${esc(c.conducteur||"")}</small></div><div class="cmid"><b class="vnom">${esc(vNom(c))}</b><small>${esc(c.lieu||"")}</small></div><span class="badge hot">${esc(c.type||"Incident")}</span>${c.roulant==="Non"?'<span class="badge imm">Immobilisé</span>':""}${c.tiers==="Oui"?'<span class="badge neu">Tiers impliqué</span>':""}</summary>
   <pre>${esc(c.resume||"")}</pre>${phHTML(c)}</details>`}).join(""):'<p class="mut">Aucun incident déclaré.</p>'}</div>`;
  $("#cf").onchange=e=>{AD.cf=e.target.value;tabInc(m);};bindPhotos(m);
 }
@@ -601,7 +601,7 @@ async function tabCtl(m){
  m.innerHTML=`<div class="wrap"><div class="row2"><b class="big">Contrôles reçus</b>${vSelect()}</div>
  ${DEMO?'<div class="note">Démonstration : seuls les contrôles envoyés depuis cet appareil apparaissent.</div>':""}
  ${list.length?list.map((c,i)=>{const an=Number(c.nbAnomalies)||0,dm=Number(c.nbDommages)||(c.dommages?c.dommages.length:0);const v=AD.V.find(x=>x.plaque===c.plaque);
-  return `<details class="ctl"><summary><div class="cdate"><b>${fmtD(c.dateControle)}</b><small>${esc(c.conducteur||"")}</small></div><div class="cmid">${plate(c.plaque,"",26)}<small>${c.km?Number(c.km).toLocaleString("fr-FR")+" km":""}</small></div><span class="badge ${an||dm?"hot":"ok"}">${an||dm?(an?an+" anomalie"+(an>1?"s":""):"")+(an&&dm?" · ":"")+(dm?dm+" dommage"+(dm>1?"s":""):""):"RAS"}</span></summary>
+  return `<details class="ctl"><summary><div class="cdate"><b>${fmtD(c.dateControle)}</b><small>${esc(c.conducteur||"")}</small></div><div class="cmid"><b class="vnom">${esc(vNom(c))}</b><small>${c.km?Number(c.km).toLocaleString("fr-FR")+" km":""}</small></div><span class="badge ${an||dm?"hot":"ok"}">${an||dm?(an?an+" anomalie"+(an>1?"s":""):"")+(an&&dm?" · ":"")+(dm?dm+" dommage"+(dm>1?"s":""):""):"RAS"}</span></summary>
   <pre>${esc(c.resume||"")}</pre>${phHTML(c)}</details>`}).join(""):'<p class="mut">Aucun contrôle reçu pour l’instant.</p>'}</div>`;
  $("#cf").onchange=e=>{AD.cf=e.target.value;tabCtl(m);};
  bindPhotos(m);
@@ -666,6 +666,11 @@ function fmtDT(s,heure){
  const p=n=>String(n).padStart(2,"0");
  return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()}`+(heure?` · ${p(d.getHours())} h ${p(d.getMinutes())}`:"");
 }
+
+/* Nom du véhicule d’un contrôle ou d’un incident (retrouvé par la plaque) */
+function vNom(c){const n=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+ const v=(AD.V||[]).find(x=>n(x.plaque)===n(c.plaque)||(c.vehicule&&x.id===c.vehicule));
+ return v?v.nom:(c.vehicule||c.plaque||"—");}
 
 adminView();
 </script>
