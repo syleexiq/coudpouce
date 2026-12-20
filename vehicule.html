@@ -208,6 +208,16 @@ body.bw{background:#fff}
 .bw .hero.hc .hk{margin-top:0}
 @media (max-width:600px){.bw .hero.hc{grid-template-columns:66px minmax(0,1fr) 66px;column-gap:6px;padding:14px 12px 18px}.bw .hero.hc .hlogo{height:auto;width:66px}.bw .hero.hc .hk{font-size:.66rem;letter-spacing:.08em}.bw .hero.hc h1{font-size:1.3rem}}
 .bw .hero.hc h1{margin:.1em 0 0}
+.depot{margin:6px 0 2px;padding:7px 10px;border-left:3px solid #111;background:#f4f4f2;border-radius:0 8px 8px 0}
+.depot em{display:block;font-style:normal;font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.depot small{display:block;margin:2px 0}.depot small b{color:#111;font-weight:600}
+
+
+.sheet .tx>b{font-size:1.02rem}
+.sheet .tx>span:not(.kick){font-size:.9rem;line-height:1.35}
+.sheet .kick{letter-spacing:.08em}
+.sheet .hor{font-size:.8rem}
+.sheet .depot b{font-size:.9rem;margin-top:3px}.depot small{font-size:.78rem}.depot em{font-size:.68rem}
 
 </style>
 <script>(function(){var p=location.pathname,i=p.search(/\/vehicule(\/|$)/);var r=i>-1?p.slice(0,i+1):p.replace(/[^/]*$/,"");window.ROOT=r;document.write('<script src="'+r+'config.js"><\/script>');})();</script>
@@ -515,7 +525,7 @@ function controleView(){
   const R=rows(),bad=R.filter(r=>r.querySelector("input:checked").value==="Anomalie");
   const nodesc=bad.find(r=>!r.querySelector("textarea").value.trim());if(nodesc){err.textContent="Précisez chaque anomalie signalée.";nodesc.scrollIntoView({block:"center"});return;}
   LS.set("drv",driver);
-  let t=`CONTRÔLE HEBDOMADAIRE – ${V.nom} (${V.plaque})\nDate : ${g("date").value}\nConducteur : ${driver}\nKilométrage : ${km} km\n`;
+  let t=`CONTRÔLE HEBDOMADAIRE – ${V.nom} (${V.plaque})\nDate : ${frDT(g("date").value)}\nConducteur : ${driver}\nKilométrage : ${km} km\n`;
   t+=bad.length?`\nANOMALIES (${bad.length}) :\n`+bad.map(r=>`- ${r.dataset.q} : ${r.querySelector("textarea").value.trim()}${r._photo?" [photo]":""}`).join("\n"):"\nAucune anomalie signalée.";
   t+=`\n\nPoints contrôlés : ${R.length} – OK : ${R.length-bad.length}`;if(g("notes").value.trim())t+=`\nRemarques : ${g("notes").value.trim()}`;
   const P={vehiculeId:V.id,vehicule:V.nom,plaque:V.plaque,dateControle:g("date").value,conducteur:driver,km,nbAnomalies:bad.length,anomalies:bad.map(r=>r.dataset.q+" : "+r.querySelector("textarea").value.trim()).join(" | "),remarques:g("notes").value.trim(),
@@ -568,7 +578,7 @@ function incidentView(){
   if(!tiers||!roul){err.textContent="Répondez aux questions « impliqué » et « peut encore rouler ».";return;}
   if(!desc){err.textContent="Décrivez l’incident.";g("idesc").focus();return;}
   g("isend").disabled=true;g("isend").textContent="Préparation…";LS.set("drv",driver);
-  const km=parseInt(g("ikm").value),when=dt.replace("T"," à ");
+  const km=parseInt(g("ikm").value),when=frDT(dt);
   let t=`DÉCLARATION D’INCIDENT – ${V.nom} (${V.plaque})\nType : ${type}\nDate : ${when}\nLieu : ${g("ilieu").value.trim()||"non précisé"}\nConducteur : ${driver}${isNaN(km)?"":"\nKilométrage : "+km+" km"}\nTiers impliqué : ${tiers}\nVéhicule roulant : ${roul}${roul==="Non"?" – VÉHICULE IMMOBILISÉ":""}\n\nDescription : ${desc}`;
   t+=marks.length?`\n\nDOMMAGES (${marks.length}) :\n`+marks.map((m,i)=>`${i+1}. ${m.v} – ${m.z}${m.note?" – "+m.note:""}${m.photo?" [photo]":""}`).join("\n"):"\n\nAucun dommage indiqué sur le schéma.";
   if(extra.length)t+=`\nAutres photos : ${extra.length}`;
@@ -597,6 +607,10 @@ async function start(){
  if(q.has("k")){try{history.replaceState(null,"",location.pathname+(q.has("v")?"?v="+encodeURIComponent(id):"")+location.hash)}catch(e){}}
  addEventListener("hashchange",vroute);vroute();
 }
+
+/* « 2026-12-20T22:29 » → « 20/12/2026 à 22 h 29 » */
+function frDT(s){const m=String(s||"").match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/);
+ return m?`${m[3]}/${m[2]}/${m[1]}`+(m[4]?` à ${m[4]} h ${m[5]}`:""):String(s||"");}
 
 start();
 </script>
