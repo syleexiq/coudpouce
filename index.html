@@ -203,7 +203,7 @@ async function post(body){const r=await fetch(CFG.api,{method:"POST",headers:{"C
 const fmtD=s=>{if(!s)return "—";const d=new Date(s);return isNaN(d)?String(s):d.toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"})};
 const topbar=(t,s,right)=>`<div class="top"><img alt="Coud’pouce" src="${LOGO}"><div><b>${t}</b><span id="tsub">${s||""}</span></div>${right||""}</div>`;
 const BIN='<svg viewBox="0 0 24 24" aria-hidden="true"><rect class="b" x="5" y="3" width="14" height="18" rx="2.5"/><rect class="s" x="8" y="7" width="8" height="2.4" rx="1.2"/><rect class="s" x="8" y="12" width="8" height="1.6" rx=".8"/></svg>';
-const shopIcon=(on,off)=>{const w=on?74:58,h=Math.round(w*.81);return L.divIcon({className:"",html:'<div class="pinlogo'+(off?" off":"")+'"><img src="'+LOGO+'" alt=""></div>',iconSize:[w,h],iconAnchor:[w/2,h/2]});};
+const shopIcon=(on,off,z)=>{const base=z==null?58:z>=17?58:z>=16?50:z>=15?44:z>=14?38:34,w=on?Math.round(base*1.25):base,h=Math.round(w*.81);return L.divIcon({className:"",html:'<div class="pinlogo'+(off?" off":"")+'"><img src="'+LOGO+'" alt=""></div>',iconSize:[w,h],iconAnchor:[w/2,h/2]});};
 const isShop=b=>b&&b.type==="boutique";
 const icon=(c,s)=>L.divIcon({className:"",html:'<div class="pin '+c+'">'+BIN+'</div>',iconSize:[s,s],iconAnchor:[s/2,s/2]});
 function tiles(m){(CFG.cartoKey?L.tileLayer("https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key="+CFG.cartoKey,{maxZoom:19,attribution:"© OpenStreetMap contributors, © CARTO"})
@@ -243,7 +243,7 @@ async function mapView(){
  if(typeof L==="undefined"){info.innerHTML='<div class="tx"><b>La carte ne peut pas se charger.</b><small>Vérifiez votre connexion internet.</small></div>';return;}
  const map=L.map("mpmap",{zoomControl:false});L.control.zoom({position:"topright"}).addTo(map);tiles(map);
  if(!B.length){map.setView([51.0343,2.3768],12);info.innerHTML='<div class="tx"><span class="kick">Bientôt</span><b>Aucune borne pour le moment.</b><small>Les bornes apparaîtront ici dès leur ajout.</small></div>';return;}
- let cur=-1;const ic=(b,on)=>isShop(b)?shopIcon(on):icon(on?"on":"",on?44:30);
+ let cur=-1;const ic=(b,on)=>isShop(b)?shopIcon(on,false,map.getZoom()):icon(on?"on":"",on?44:30);
  const mk=B.map((b,i)=>L.marker([b.lat,b.lng],{icon:ic(b,false),zIndexOffset:isShop(b)?500:0}).addTo(map).on("click",()=>pick(i)));
  if(B.some(isShop)){const lg=L.control({position:"topleft"});lg.onAdd=()=>{const d=L.DomUtil.create("div","mlegend");d.innerHTML=`<span><i class="pin">${BIN}</i>Borne de collecte</span><span><img src="${LOGO}" alt="">Boutique · dépôt de dons</span>`;return d;};lg.addTo(map);}
  function pick(i){
@@ -252,6 +252,7 @@ async function mapView(){
   map.invalidateSize();map.flyTo([b.lat,b.lng],17,{duration:.8});setUrl(b.id);
  }
  map.fitBounds(B.map(b=>[b.lat,b.lng]),{padding:[30,30],maxZoom:15});
+ const resize=()=>B.forEach((b,i)=>{if(isShop(b))mk[i].setIcon(ic(b,i===cur));});map.on("zoomend",resize);resize();
  const sel=selected(),k=sel?B.findIndex(b=>b.id===sel):-1;
  if(k>-1)setTimeout(()=>pick(k),300);else info.innerHTML=`<div class="tx"><span class="kick">${(()=>{const n=B.filter(x=>!isShop(x)).length,s=B.length-n;return n+" borne"+(n>1?"s":"")+(s?" · "+s+" boutique"+(s>1?"s":""):"");})()}</span><b>Touchez une borne</b><small>pour voir son adresse et son emplacement exact.</small></div>`;
  info.addEventListener("click",e=>{if(e.target.classList.contains("bphoto")){const l=$("#lb");l.firstElementChild.src=e.target.src;l.hidden=false;}});
