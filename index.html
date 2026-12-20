@@ -296,6 +296,16 @@ async function mapView(){
  /* Toucher un endroit vide de la carte referme la fiche */
  function unpick(){if(cur<0)return;mk[cur].setIcon(ic(B[cur],false));mk[cur].setZIndexOffset(isShop(B[cur])?500:0);cur=-1;home();map.invalidateSize();setUrl("");map.flyToBounds(B.map(b=>[b.lat,b.lng]),{padding:[30,30],maxZoom:15,duration:.8});}
  map.on("click",unpick);
+ /* Android : plein écran (barre d’adresse masquée) au premier toucher de la carte.
+    Le navigateur exige un geste ; sans effet sur iPhone et sur ordinateur. */
+ const root=document.documentElement,fs=root.requestFullscreen||root.webkitRequestFullscreen;
+ if(fs&&matchMedia("(pointer:coarse)").matches&&!matchMedia("(display-mode: standalone)").matches){
+  const go=e=>{if(e.target.closest("a,button,.bphoto"))return;
+   if(document.fullscreenElement||document.webkitFullscreenElement||SS.get("fs"))return;
+   SS.set("fs",1);try{const r=fs.call(root,{navigationUI:"hide"});if(r&&r.catch)r.catch(()=>{});}catch(x){}};
+  $("#mp").addEventListener("pointerdown",go,{passive:true});
+  document.addEventListener("fullscreenchange",()=>setTimeout(()=>map.invalidateSize(),150));
+ }
  const sel=selected(),k=sel?B.findIndex(b=>b.id===sel):-1;
  if(k>-1)setTimeout(()=>pick(k),300);else home();
  info.addEventListener("click",e=>{if(e.target.classList.contains("bphoto")){const l=$("#lb");l.firstElementChild.src=e.target.src;l.hidden=false;}});
