@@ -271,7 +271,7 @@ function selected(){
  if(location.hash.startsWith("#/borne/"))return decodeURIComponent(location.hash.slice(8));
  const m=location.pathname.slice(BASE.length).match(/^borne\/([^/]+)/);return m?decodeURIComponent(m[1]):null;
 }
-function setUrl(id){try{if(CLEAN)history.replaceState(null,"",BASE+(id?"borne/"+encodeURIComponent(id):""));else history.replaceState(null,"","#/borne/"+encodeURIComponent(id));}catch(e){}}
+function setUrl(id){try{if(CLEAN)history.replaceState(null,"",BASE+(id?"borne/"+encodeURIComponent(id):""));else history.replaceState(null,"",id?"#/borne/"+encodeURIComponent(id):location.pathname+location.search);}catch(e){}}
 async function mapView(){
  document.body.className="mapmode";
  APP.innerHTML=`<div id="mp">${topbar("Bornes de collecte","Trouvez la borne la plus proche")}<div id="mpmap"></div><div class="sheet" id="mpinfo"><div class="tx"><b>Chargement…</b></div></div></div><div id="lb" hidden><img alt="Photo de la borne"></div>`;
@@ -292,8 +292,12 @@ async function mapView(){
  }
  map.fitBounds(B.map(b=>[b.lat,b.lng]),{padding:[30,30],maxZoom:15});
  const resize=()=>B.forEach((b,i)=>{if(isShop(b))mk[i].setIcon(ic(b,i===cur));});map.on("zoomend",resize);resize();
+ const home=()=>{info.innerHTML=`<div class="tx"><span class="kick">${(()=>{const n=B.filter(x=>!isShop(x)).length,s=B.length-n;return n+" borne"+(n>1?"s":"")+(s?" · "+s+" boutique"+(s>1?"s":""):"");})()}</span><b>Touchez une borne</b><small>pour voir son adresse et son emplacement exact.</small></div>`;};
+ /* Toucher un endroit vide de la carte referme la fiche */
+ function unpick(){if(cur<0)return;mk[cur].setIcon(ic(B[cur],false));mk[cur].setZIndexOffset(isShop(B[cur])?500:0);cur=-1;home();map.invalidateSize();setUrl("");}
+ map.on("click",unpick);
  const sel=selected(),k=sel?B.findIndex(b=>b.id===sel):-1;
- if(k>-1)setTimeout(()=>pick(k),300);else info.innerHTML=`<div class="tx"><span class="kick">${(()=>{const n=B.filter(x=>!isShop(x)).length,s=B.length-n;return n+" borne"+(n>1?"s":"")+(s?" · "+s+" boutique"+(s>1?"s":""):"");})()}</span><b>Touchez une borne</b><small>pour voir son adresse et son emplacement exact.</small></div>`;
+ if(k>-1)setTimeout(()=>pick(k),300);else home();
  info.addEventListener("click",e=>{if(e.target.classList.contains("bphoto")){const l=$("#lb");l.firstElementChild.src=e.target.src;l.hidden=false;}});
  $("#lb").addEventListener("click",()=>{$("#lb").hidden=true;});
 }
