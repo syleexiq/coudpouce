@@ -5,7 +5,7 @@
 /* Adresses propres sur GitHub Pages : charge la page index.html la plus proche sans changer l’adresse. */
 (function(){
  var s=location.pathname.split("/").filter(Boolean),c=[];
- for(var n=s.length-1;n>=0;n--)c.push("/"+s.slice(0,n).join("/")+(n?"/":"")+"index.html");
+ for(var n=s.length-1;n>=0;n--){var d="/"+s.slice(0,n).join("/")+(n?"/":"");if(s[n])c.push(d+s[n]+".html");c.push(d+"index.html");}
  (function essai(i){
   if(i>=c.length){location.replace("/");return;}
   fetch(c[i],{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.text();})
