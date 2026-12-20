@@ -294,7 +294,7 @@ async function mapView(){
  const resize=()=>B.forEach((b,i)=>{if(isShop(b))mk[i].setIcon(ic(b,i===cur));});map.on("zoomend",resize);resize();
  const home=()=>{info.innerHTML=`<div class="tx"><span class="kick">${(()=>{const n=B.filter(x=>!isShop(x)).length,s=B.length-n;return n+" borne"+(n>1?"s":"")+(s?" · "+s+" boutique"+(s>1?"s":""):"");})()}</span><b>Touchez une borne</b><small>pour voir son adresse et son emplacement exact.</small></div>`;};
  /* Toucher un endroit vide de la carte referme la fiche */
- function unpick(){if(cur<0)return;mk[cur].setIcon(ic(B[cur],false));mk[cur].setZIndexOffset(isShop(B[cur])?500:0);cur=-1;home();map.invalidateSize();setUrl("");}
+ function unpick(){if(cur<0)return;mk[cur].setIcon(ic(B[cur],false));mk[cur].setZIndexOffset(isShop(B[cur])?500:0);cur=-1;home();map.invalidateSize();setUrl("");map.flyToBounds(B.map(b=>[b.lat,b.lng]),{padding:[30,30],maxZoom:15,duration:.8});}
  map.on("click",unpick);
  const sel=selected(),k=sel?B.findIndex(b=>b.id===sel):-1;
  if(k>-1)setTimeout(()=>pick(k),300);else home();
