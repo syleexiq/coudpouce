@@ -221,7 +221,8 @@ body.bw{background:#fff}
 
 
 .tabs button{position:relative}
-.tabs .nb{display:inline-block;min-width:20px;height:20px;padding:0 6px;margin-left:7px;border-radius:99px;background:#d33a2c;color:#fff;font-size:.72rem;font-weight:800;line-height:20px;text-align:center;vertical-align:1px;box-sizing:border-box}
+.tabs .nb{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;margin-left:6px;border-radius:50%;background:#d33a2c;color:#fff;font-size:10px;font-weight:700;line-height:1;vertical-align:1px;font-variant-numeric:tabular-nums}
+.tabs .nb.l{width:auto;padding:0 4px;border-radius:9px}
 .tabs .nb[hidden]{display:none}
 details.ctl.new{border-left:5px solid #d33a2c}
 details.ctl.new .cdate b::after{content:"Nouveau";display:inline-block;margin-left:8px;padding:1px 7px;border-radius:99px;background:#d33a2c;color:#fff;font-size:.66rem;font-weight:800;vertical-align:2px}
@@ -716,7 +717,7 @@ function vuLe(k){const s=Number(LS.get("vu_"+k)||0);return s;}
 function neuf(k,c){const s=AD.seen&&AD.seen[k]!=null?AD.seen[k]:vuLe(k);return s>0&&tsr(c)>s;}
 function nbMaj(){const R=AD.R||{},w=x=>({recu:x});[["ctl",AD.C||(R.ctl&&R.ctl.map(w))],["inc",AD.I||(R.inc&&R.inc.map(w))]].forEach(([k,L])=>{if(!L)return;
   if(!vuLe(k)){LS.set("vu_"+k,String(Math.max(Date.now(),...L.map(tsr))));}   /* première visite : rien n’est « nouveau » */
-  const n=AD.tab===k?0:L.filter(c=>tsr(c)>vuLe(k)).length,b=$("#nb-"+k);if(b){b.textContent=n>99?"99+":n;b.hidden=!n;}});}
+  const n=AD.tab===k?0:L.filter(c=>tsr(c)>vuLe(k)).length,b=$("#nb-"+k);if(b){b.textContent=n>99?"99+":n;b.hidden=!n;b.classList.toggle("l",n>9);}});}
 function vu(k,L){AD.seen=AD.seen||{};if(AD.seen[k]==null)AD.seen[k]=vuLe(k);
  const mx=Math.max(vuLe(k),...L.map(tsr));if(mx)LS.set("vu_"+k,String(mx));nbMaj();}
 
