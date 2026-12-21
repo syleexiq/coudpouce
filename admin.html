@@ -838,8 +838,8 @@ const DEMO_A=[{id:"foyer-les-tilleuls",nom:"Foyer Les Tilleuls",adr:"12 rue des 
  {id:"association-solidarite-malo",nom:"Association Solidarité Malo",adr:"5 avenue Faidherbe, 59240 Malo-les-Bains",contact:"M. Durand",tel:"03 28 00 00 02",consignes:""},
  {id:"residence-le-phare",nom:"Résidence Le Phare",adr:"8 digue de Mer, 59240 Malo-les-Bains",contact:"Accueil",tel:"03 28 00 00 03",consignes:""}];
 const demoA=()=>LS.get("demo_a")||DEMO_A;
-const demoT=()=>LS.get("demo_t")||[{tournee:1,veh:"renault-trafic",chauffeur:"Paul",copilote:"",matin:["b:place-jean-bart","b:gare-de-dunkerque","a:foyer-les-tilleuls"],am:["b:malo-les-bains-front-de-mer","a:association-solidarite-malo","b:rosendael"]},
- {tournee:2,veh:"fiat-ducato",chauffeur:"",copilote:"",matin:["b:port-de-plaisance","b:petite-synthe"],am:["b:grande-synthe","b:saint-pol-sur-mer"]}];
+const demoT=()=>LS.get("demo_t")||[{jour:1,tournee:1,veh:"renault-trafic",chauffeur:"Paul",copilote:"",matin:["b:place-jean-bart","b:gare-de-dunkerque","a:foyer-les-tilleuls"],am:["b:malo-les-bains-front-de-mer","a:association-solidarite-malo","b:rosendael"]},
+ {jour:1,tournee:2,veh:"fiat-ducato",chauffeur:"",copilote:"",matin:["b:port-de-plaisance","b:petite-synthe"],am:["b:grande-synthe","b:saint-pol-sur-mer"]}];
 
 /* ---- dates : on choisit un jour de la semaine, la date est la prochaine occurrence ---- */
 const d2s=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
@@ -851,8 +851,9 @@ function initTour(){if(!AD.tt)AD.tt=1;if(!AD.tj){const j=new Date().getDay();AD.
 function lieu(ref){const [k,id]=String(ref).split(":");
  if(k==="b"){const b=AD.B.find(x=>x.id===id&&x.type!=="boutique");return b?{k,ref,nom:b.nom,adr:b.adr}:null;}
  const a=(AD.A||[]).find(x=>x.id===id);return a?{k,ref,nom:a.nom,adr:a.adr}:null;}
-function base(t){let b=AD.T.find(x=>Number(x.tournee)===t);
- if(!b){const v=AD.V[t-1]||AD.V[0];b={tournee:t,veh:v?v.id:"",chauffeur:"",copilote:"",matin:[],am:[]};AD.T.push(b);}return b;}
+function base(j,t){let b=AD.T.find(x=>Number(x.jour)===j&&Number(x.tournee)===t);
+ if(!b){const v=AD.V[t-1]||AD.V[0];b={jour:j,tournee:t,veh:v?v.id:"",chauffeur:"",copilote:"",matin:[],am:[]};AD.T.push(b);}return b;}
+const tousLes=()=>"Tous les "+JOURS[AD.tj].toLowerCase()+"s";
 function ponc(date,t){let p=AD.P.find(x=>x.date===date&&Number(x.tournee)===t);if(!p){p={date,tournee:t,ajouts:[],retraits:[]};AD.P.push(p);}return p;}
 const etat=txt=>{const s=$("#tsave");if(s)s.textContent=txt;};
 let BT=null,PT=null;
@@ -864,7 +865,7 @@ function saveP(p){clearTimeout(PT);etat("…");PT=setTimeout(async()=>{
 
 /* ---- la feuille : même rendu à l’écran (edit) et à l’impression ---- */
 function feuilleHTML(edit){
- const date=prochain(AD.tj),ds=d2s(date),b=base(AD.tt),p=ponc(ds,AD.tt),v=AD.V.find(x=>x.id===b.veh)||{nom:"",plaque:""};let n=0;
+ const date=prochain(AD.tj),ds=d2s(date),b=base(AD.tj,AD.tt),p=ponc(ds,AD.tt),v=AD.V.find(x=>x.id===b.veh)||{nom:"",plaque:""};let n=0;
  const BX=["0 %","25 %","50 %","75 %","Plein"].map(l=>`<span class="pbx"><em></em>${l}</span>`).join("");
  const ctl=h=>edit?`<div class="pctl">${h}</div>`:"";
  const ligne=(ref,mo,o)=>{const L=lieu(ref);if(!L)return "";const pon=o.pon;
@@ -873,7 +874,7 @@ function feuilleHTML(edit){
   const btn=pon?`<button class="px" data-a="pdel" data-i="${o.i}" title="Retirer" type="button">✕</button>`
    :`<button data-a="up" data-m="${mo}" data-i="${o.i}" ${o.i===0?"disabled":""} title="Monter" type="button">↑</button><button data-a="dn" data-m="${mo}" data-i="${o.i}" ${o.last?"disabled":""} title="Descendre" type="button">↓</button><button class="px" data-a="rm" data-m="${mo}" data-r="${esc(ref)}" title="Retirer" type="button">✕</button>`;
   return `<tr class="pm${c}${conf?" pconf":""}"><td class="pn" rowspan="2">${n}</td><td class="pb"><b><span class="pi">${L.k==="b"?BIN:ASSO_IC}</span>${esc(L.nom)}${pon?'<span class="ptag">Ponctuel</span>':""}</b><small>${L.k==="a"?"Association · ":""}${esc(L.adr)}</small>${pon&&pon.motif?`<div class="pcom">Motif : ${esc(pon.motif)}</div>`:""}
-  ${conf?`<div class="prm">Retirer :<button data-a="rmday" data-r="${esc(ref)}" type="button">Seulement ce jour</button><button data-a="rmall" data-m="${mo}" data-r="${esc(ref)}" type="button">Tous les jours</button><button class="plk" data-a="rmno" type="button">Annuler</button></div>`:""}</td>
+  ${conf?`<div class="prm">Retirer :<button data-a="rmday" data-r="${esc(ref)}" type="button">Seulement ce jour</button><button data-a="rmall" data-m="${mo}" data-r="${esc(ref)}" type="button">${tousLes()}</button><button class="plk" data-a="rmno" type="button">Annuler</button></div>`:""}</td>
   <td class="pt"><span class="phh"></span></td><td class="pt"><span class="phh"></span></td><td class="pf">${L.k==="b"?BX:'<span class="psacs">Nombre de sacs<span class="psb"></span></span>'}${conf?"":ctl(btn)}</td></tr>
   <tr class="po${c}"><td colspan="4"><span class="pol">Observations</span><span class="pli"></span><span class="pli l2"></span></td></tr>`;};
  const ajout=mo=>{if(!edit)return "";
@@ -881,7 +882,7 @@ function feuilleHTML(edit){
   const k=AD.addk||"b",opts=k==="b"?AD.B.filter(x=>x.type!=="boutique"):(AD.A||[]);
   return `<tr class="padd"><td></td><td colspan="4"><div class="ppop"><div class="pseg"><button data-a="addk" data-k="b" class="${k==="b"?"on":""}" type="button">Borne</button><button data-a="addk" data-k="a" class="${k==="a"?"on":""}" type="button">Association</button></div>
   ${opts.length?`<select id="tlieu">${opts.map(x=>`<option value="${k}:${esc(x.id)}">${esc(x.nom)}</option>`).join("")}</select><input id="tmotif" maxlength="200" placeholder="Motif (pour un arrêt ponctuel) : borne signalée pleine…">
-  <div class="ppb"><button class="po1" data-a="addday" type="button">Seulement ce jour</button><button class="po2" data-a="addall" type="button">Tous les jours</button><button class="plk" data-a="addno" type="button">Annuler</button></div>`
+  <div class="ppb"><button class="po1" data-a="addday" type="button">Seulement ce jour</button><button class="po2" data-a="addall" type="button">${tousLes()}</button><button class="plk" data-a="addno" type="button">Annuler</button></div>`
   :`<p class="hint">${k==="a"?"Aucune association : ajoutez-en dans l’onglet Associations.":"Aucune borne."}</p><button class="plk" data-a="addno" type="button">Annuler</button>`}</div></td></tr>`;};
  const sec=(mo,t)=>{const L=(mo==="m"?b.matin:b.am).filter(r=>lieu(r));
   const rows=L.map((r,i)=>ligne(r,mo,{off:p.retraits.includes(r),i,last:i===L.length-1})).join("")+p.ajouts.map((a,i)=>a.moment===mo?ligne(a.ref,mo,{pon:a,i}):"").join("");
@@ -900,7 +901,7 @@ function feuilleHTML(edit){
 
 /* ---- onglet Tournées ---- */
 function tabTour(m){initTour();AD.P=AD.P||[];
- const ds=d2s(prochain(AD.tj)),b=base(AD.tt),p=ponc(ds,AD.tt);
+ const ds=d2s(prochain(AD.tj)),b=base(AD.tj,AD.tt),p=ponc(ds,AD.tt);
  m.innerHTML=`<div class="tbar"><div class="tdj"><button data-a="j" data-d="-1" title="Jour précédent" type="button">‹</button><span>${JOURS[AD.tj]}</span><button data-a="j" data-d="1" title="Jour suivant" type="button">›</button></div>
  <div class="ttg">${[1,2].map(t=>`<button data-a="t" data-t="${t}" class="${AD.tt===t?"on":""}" type="button">Tournée ${t}</button>`).join("")}</div><button class="tpr" data-a="print" type="button">Imprimer</button></div>
  <p class="thint">Modifiez directement la feuille : cases en pointillés, boutons au survol d’un arrêt, « + Ajouter un arrêt ». <span id="tsave"></span></p>
