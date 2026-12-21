@@ -303,6 +303,37 @@ details.ctl.new .cdate b::after{content:"Nouveau";display:inline-block;margin-le
 .pft{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-top:12px;font-size:9.5px}
 .psig{border:1.5px solid #111;border-radius:9px;width:68mm;height:18mm;padding:5px 9px;font-size:8.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:#666}.pconf{font-weight:700}
 
+.tbar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:16px 12px 8px}
+.tdj{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #111;border-radius:99px;padding:5px 6px}.tdj button{width:32px;height:32px;border-radius:50%;border:0;background:#f1eee8;font-weight:900;font-size:16px;cursor:pointer}.tdj span{font-weight:800;font-size:15px;min-width:96px;text-align:center}
+.ttg{display:flex;gap:6px}.ttg button{border:1.5px solid #111;border-radius:99px;padding:9px 16px;font:inherit;font-weight:800;font-size:14px;background:#fff;cursor:pointer}.ttg .on{background:#111;color:#fff}
+.tpr{background:var(--ko);color:#fff;border:0;border-radius:99px;padding:11px 22px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;margin-left:8px}
+.thint{text-align:center;color:#777;font-size:.8rem;margin:2px 12px 14px}.thint span{color:#1f7a4d;font-weight:700;margin-left:6px}
+.tsheet{overflow-x:auto;padding:0 12px 40px}
+.tsheet .ppage{margin:0 auto;box-shadow:0 10px 40px rgba(0,0,0,.14);position:relative}
+.pedit{margin-right:auto}
+.pmeta{grid-template-columns:.7fr .6fr 1.5fr 1.1fr 1.1fr}
+.ptnw{margin-left:auto;text-align:right}.ptnw .ptn{margin-left:0}.pcad{margin:5px 4px 0 0;font-size:10px;color:#555;font-weight:600}
+.ped{border-style:dashed;border-color:#ff5a36;background:#fffaf7}
+.ped input,.ped select{display:block;width:100%;border:0;background:transparent;font:inherit;font-size:13.5px;font-weight:700;color:#111;padding:2px 0 0;margin:0;outline:none}
+.ped input::placeholder{color:#bbb;font-weight:600}
+.pm td.pf,.pm td.pb{position:relative}
+.pctl{position:absolute;right:-62px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:3px;opacity:0;transition:opacity .15s}
+.pm:hover .pctl,.poff .pctl{opacity:1}
+@media(hover:none){.pctl{opacity:1}}
+.pctl button{width:28px;height:23px;border:1px solid #d8d3ca;background:#fff;border-radius:6px;font-weight:800;font-size:11px;color:#666;cursor:pointer;padding:0}.pctl button:disabled{opacity:.3;cursor:default}.pctl .px{color:#c0392b}
+.pedit .pm:hover>td{background:#fbfaf7}.pedit .pm.pon:hover>td{background:#ebe8e1}
+.plk{border:0!important;background:none!important;text-decoration:underline;font:inherit;font-weight:800;font-size:11px;color:#111;cursor:pointer;width:auto!important;padding:0 4px}
+.poff td{border-bottom:1px solid #cfcac0;padding:6px 5px}.poff b{text-decoration:line-through;color:#999;font-size:12px}.poff small{color:#c0392b!important;font-style:italic}.poff .pctl{right:-62px}
+.prm{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:5px 0 0 21px;font-size:10.5px;font-weight:800}
+.prm button:not(.plk){border:1.5px solid #111;background:#fff;border-radius:99px;padding:4px 10px;font:inherit;font-size:10.5px;cursor:pointer}
+.padd td{padding:6px 5px 4px}
+.paddb{border:1.5px dashed #aaa;background:none;border-radius:99px;padding:6px 14px;font:inherit;font-weight:700;font-size:11.5px;color:#555;cursor:pointer}
+.ppop{border:1.5px solid #111;border-radius:12px;padding:10px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.12);max-width:470px}
+.pseg{display:flex;gap:5px;margin-bottom:6px}.pseg button{flex:1;border:1.5px solid #111;background:#fff;border-radius:99px;padding:5px;font:inherit;font-weight:700;font-size:11.5px;cursor:pointer}.pseg .on{background:#111;color:#fff}
+.ppop select,.ppop input{display:block;width:100%;box-sizing:border-box;border:1.5px solid #d8d3ca;border-radius:8px;padding:7px 9px;font:inherit;font-size:12px;margin-bottom:6px;background:#fff}
+.ppb{display:flex;gap:5px;align-items:center}.ppb button{border-radius:99px;padding:7px 12px;font:inherit;font-weight:800;font-size:11.5px;cursor:pointer}.ppb .po1{background:#ff5a36;color:#fff;border:0}.ppb .po2{background:#fff;border:1.5px solid #111}
+.pplq{display:block;font-style:normal;font-size:10px;font-weight:700;color:#555}
+
 </style>
 <script>(function(){var p=location.pathname,i=p.search(/\/admin(\/|$)/);var r=i>-1?p.slice(0,i+1):p.replace(/[^/]*$/,"");window.ROOT=r;document.write('<script src="'+r+'config.js"><\/script>');})();</script>
 </head>
@@ -534,7 +565,7 @@ async function adm(action,extra){
  return j;
 }
 const ADM={
- async load(){if(DEMO)return {ok:true,bornes:demoB(),vehicules:demoV(),associations:demoA(),tournees:demoT(),feuilles:LS.get("demo_f")||[],cadenas:LS.get("demo_cad")||"",recus:{ctl:demoC().map(c=>c.recu),inc:(LS.get("demo_i")||[]).map(c=>c.recu)}};return adm("admin");},
+ async load(){if(DEMO)return {ok:true,bornes:demoB(),vehicules:demoV(),associations:demoA(),tournees:demoT(),ponctuels:LS.get("demo_p")||[],cadenas:LS.get("demo_cad")||"",recus:{ctl:demoC().map(c=>c.recu),inc:(LS.get("demo_i")||[]).map(c=>c.recu)}};return adm("admin");},
  async save(kind,list){
   if(DEMO){if(kind==="vehicules")list.forEach(v=>{if(!v.cle)v.cle=Math.random().toString(36).slice(2,12);});LS.set({bornes:"demo_b",vehicules:"demo_v",associations:"demo_a",tournees:"demo_t"}[kind],list);return {ok:true,vehicules:kind==="vehicules"?list:undefined};}
   return adm("save",{[kind]:list});},
@@ -548,7 +579,7 @@ async function adminView(){
  let D;try{D=await ADM.load();}catch(e){if(e.message!=="session")APP.innerHTML=topbar("Administration")+'<p class="pad">Impossible de charger les données. Vérifiez la connexion.</p>';return;}
  if(!D.ok){APP.innerHTML=topbar("Administration")+'<p class="pad">Le serveur a refusé la demande.</p>';return;}
  AD.B=D.bornes||[];AD.V=D.vehicules||[];AD.C=null;AD.I=null;AD.R=D.recus||null;
- AD.A=D.associations||[];AD.T=D.tournees||[];AD.F=D.feuilles||[];AD.cad=D.cadenas||"";
+ AD.A=D.associations||[];AD.T=D.tournees||[];AD.P=D.ponctuels||[];AD.cad=D.cadenas||"";
  APP.innerHTML=topbar("Administration",DEMO?"Mode démonstration · enregistré sur cet appareil":"Coud’pouce · bornes et véhicules",DEMO?"":`<button class="lo noprint" id="logout" type="button">Se déconnecter</button>`)
   +`<nav class="tabs noprint">${[["bornes","Bornes"],["asso","Associations"],["veh","Véhicules"],["tour","Tournées"],["ctl","Contrôles"],["inc","Incidents"],["qr","QR codes"],["set","Réglages"]].map(([k,t])=>`<button data-tab="${k}" class="${AD.tab===k?"on":""}">${t}${k==="ctl"||k==="inc"?`<span class="nb" id="nb-${k}" hidden></span>`:""}</button>`).join("")}</nav><main id="ad"></main>`;
  const lo=$("#logout");if(lo)lo.onclick=async()=>{try{await post({action:"logout",token:TOK()})}catch(e){}SS.del("tok");loginView();};
@@ -800,121 +831,113 @@ function nbMaj(){const R=AD.R||{},w=x=>({recu:x});[["ctl",AD.C||(R.ctl&&R.ctl.ma
 function vu(k,L){AD.seen=AD.seen||{};if(AD.seen[k]==null)AD.seen[k]=vuLe(k);
  const mx=Math.max(vuLe(k),...L.map(tsr));if(mx)LS.set("vu_"+k,String(mx));nbMaj();}
 
-/* ===== Tournées et associations (administration) ===== */
+/* ===== Tournées : on travaille directement sur la feuille ===== */
 const ASSO_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
-const JOURS=["","Lundi","Mardi","Mercredi","Jeudi","Vendredi"];
+const JOURS=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
 const DEMO_A=[{id:"foyer-les-tilleuls",nom:"Foyer Les Tilleuls",adr:"12 rue des Tilleuls, 59140 Dunkerque",contact:"Mme Martin",tel:"03 28 00 00 01",consignes:"Sonner à l’accueil"},
  {id:"association-solidarite-malo",nom:"Association Solidarité Malo",adr:"5 avenue Faidherbe, 59240 Malo-les-Bains",contact:"M. Durand",tel:"03 28 00 00 02",consignes:""},
  {id:"residence-le-phare",nom:"Résidence Le Phare",adr:"8 digue de Mer, 59240 Malo-les-Bains",contact:"Accueil",tel:"03 28 00 00 03",consignes:""}];
 const demoA=()=>LS.get("demo_a")||DEMO_A;
-const demoT=()=>LS.get("demo_t")||[{jour:1,tournee:1,matin:["b:place-jean-bart","b:gare-de-dunkerque","a:foyer-les-tilleuls"],am:["b:malo-les-bains-front-de-mer","a:association-solidarite-malo","b:rosendael"]},
- {jour:1,tournee:2,matin:["b:port-de-plaisance","b:petite-synthe"],am:["b:grande-synthe","b:saint-pol-sur-mer"]}];
+const demoT=()=>LS.get("demo_t")||[{tournee:1,veh:"renault-trafic",chauffeur:"Paul",copilote:"",matin:["b:place-jean-bart","b:gare-de-dunkerque","a:foyer-les-tilleuls"],am:["b:malo-les-bains-front-de-mer","a:association-solidarite-malo","b:rosendael"]},
+ {tournee:2,veh:"fiat-ducato",chauffeur:"",copilote:"",matin:["b:port-de-plaisance","b:petite-synthe"],am:["b:grande-synthe","b:saint-pol-sur-mer"]}];
 
-/* ---- dates ---- */
+/* ---- dates : on choisit un jour de la semaine, la date est la prochaine occurrence ---- */
 const d2s=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-function lundi(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const j=(x.getDay()+6)%7;x.setDate(x.getDate()-j);return x;}
 function semaineISO(d){const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const j=x.getUTCDay()||7;x.setUTCDate(x.getUTCDate()+4-j);const y=new Date(Date.UTC(x.getUTCFullYear(),0,1));return Math.ceil(((x-y)/864e5+1)/7);}
-function initTour(){if(!AD.tt)AD.tt=1;if(AD.tj&&AD.wk)return;const t=new Date(),j=t.getDay();
- if(j===0||j===6){AD.wk=lundi(new Date(t.getTime()+3*864e5));AD.tj=1;}else{AD.wk=lundi(t);AD.tj=j;}}
-const jourDate=()=>{const d=new Date(AD.wk);d.setDate(d.getDate()+AD.tj-1);return d;};
+function prochain(j){const t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate());d.setDate(d.getDate()+((j-d.getDay()+7)%7));return d;}
+function initTour(){if(!AD.tt)AD.tt=1;if(!AD.tj){const j=new Date().getDay();AD.tj=j===0||j===6?1:j;}}
 
 /* ---- données ---- */
 function lieu(ref){const [k,id]=String(ref).split(":");
  if(k==="b"){const b=AD.B.find(x=>x.id===id&&x.type!=="boutique");return b?{k,ref,nom:b.nom,adr:b.adr}:null;}
  const a=(AD.A||[]).find(x=>x.id===id);return a?{k,ref,nom:a.nom,adr:a.adr}:null;}
-function base(j,t){let b=AD.T.find(x=>x.jour===j&&x.tournee===t);if(!b){b={jour:j,tournee:t,matin:[],am:[]};AD.T.push(b);}return b;}
-function feuilleDu(date,t){let f=AD.F.find(x=>x.date===date&&Number(x.tournee)===t);
- if(!f){const prev=AD.F.filter(x=>Number(x.tournee)===t&&x.date<date).sort((a,b)=>a.date<b.date?1:-1)[0];
-  const v=AD.V[t-1]||AD.V[0];f={date,tournee:t,veh:prev?prev.veh:(v?v.id:""),chauffeur:prev?prev.chauffeur:"",copilote:prev?prev.copilote:"",ajouts:[],retraits:[],neuf:true};AD.F.push(f);}
- return f;}
-async function saveBase(){const st=$("#tsave");if(st)st.textContent="Enregistrement…";
- try{const j=await ADM.save("tournees",AD.T);if(!j.ok)throw 0;if(j.tournees)AD.T=j.tournees;if(st)st.textContent="Enregistré";}catch(e){if(e&&e.message==="session")return;if(st)st.textContent="Échec de l’enregistrement";}}
-let FT=null;
-async function saveF(f,delai){clearTimeout(FT);const st=$("#tsave");if(st)st.textContent="…";
- FT=setTimeout(async()=>{delete f.neuf;if(!AD.F.includes(f))AD.F.push(f);
-  try{if(DEMO){LS.set("demo_f",AD.F.filter(x=>!x.neuf));}else{const j=await adm("feuille",{f});if(!j.ok)throw 0;}const s=$("#tsave");if(s)s.textContent="Enregistré";}
-  catch(e){if(e&&e.message==="session")return;const s=$("#tsave");if(s)s.textContent="Échec de l’enregistrement";}},delai||0);}
+function base(t){let b=AD.T.find(x=>Number(x.tournee)===t);
+ if(!b){const v=AD.V[t-1]||AD.V[0];b={tournee:t,veh:v?v.id:"",chauffeur:"",copilote:"",matin:[],am:[]};AD.T.push(b);}return b;}
+function ponc(date,t){let p=AD.P.find(x=>x.date===date&&Number(x.tournee)===t);if(!p){p={date,tournee:t,ajouts:[],retraits:[]};AD.P.push(p);}return p;}
+const etat=txt=>{const s=$("#tsave");if(s)s.textContent=txt;};
+let BT=null,PT=null;
+function saveBase(delai){clearTimeout(BT);etat("…");BT=setTimeout(async()=>{
+ try{const j=await ADM.save("tournees",AD.T);if(!j.ok)throw 0;etat("Enregistré");}catch(e){if(e&&e.message==="session")return;etat("Échec de l’enregistrement");}},delai||0);}
+function saveP(p){clearTimeout(PT);etat("…");PT=setTimeout(async()=>{
+ try{if(DEMO)LS.set("demo_p",AD.P.filter(x=>x.ajouts.length||x.retraits.length));else{const j=await adm("ponctuel",{p});if(!j.ok)throw 0;}etat("Enregistré");}
+ catch(e){if(e&&e.message==="session")return;etat("Échec de l’enregistrement");}},0);}
 
-/* ---- onglet Tournées : un seul écran ---- */
-function tabTour(m){initTour();
- const date=jourDate(),ds=d2s(date),f=feuilleDu(ds,AD.tt),b=base(AD.tj,AD.tt);
- const lib=date.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
- const ic=k=>k==="b"?`<span class="tic">${BIN}</span>`:`<span class="tic a">${ASSO_IC}</span>`;
- const row=(it,mo,i,n)=>{const L=lieu(it.ref);if(!L)return "";
-  if(it.pon)return `<div class="tst pon"><span class="tic-w">${ic(L.k)}</span><div class="tnm"><b>${esc(L.nom)}</b><span class="tpt">Ponctuel</span>${it.motif?`<p class="tmo">${esc(it.motif)}</p>`:""}</div><button class="tx" data-a="pdel" data-i="${it.i}" title="Retirer de cette feuille" type="button">✕</button></div>`;
-  if(it.off)return `<div class="tst off"><span class="tic-w">${ic(L.k)}</span><div class="tnm"><b>${esc(L.nom)}</b><small>Retiré pour ce jour</small></div><button class="tlk" data-a="back" data-r="${esc(it.ref)}" type="button">Rétablir</button></div>`;
-  const conf=AD.rm===mo+"|"+it.ref;
-  return `<div class="tst${conf?" conf":""}"><span class="tic-w">${ic(L.k)}</span><div class="tnm"><b>${esc(L.nom)}</b><small>${esc(L.adr)}</small></div>
-  ${conf?`<div class="trm"><span>Retirer :</span><button data-a="rmday" data-r="${esc(it.ref)}" type="button">Seulement ce jour</button><button data-a="rmall" data-m="${mo}" data-r="${esc(it.ref)}" type="button">Toutes les semaines</button><button class="tlk" data-a="rmno" type="button">Annuler</button></div>`
-  :`<div class="tmv"><button data-a="up" data-m="${mo}" data-i="${i}" ${i===0?"disabled":""} title="Monter" type="button">↑</button><button data-a="dn" data-m="${mo}" data-i="${i}" ${i===n-1?"disabled":""} title="Descendre" type="button">↓</button><button class="tx" data-a="rm" data-m="${mo}" data-r="${esc(it.ref)}" title="Retirer" type="button">✕</button></div>`}</div>`;};
- const col=(mo,titre)=>{const L=(mo==="m"?b.matin:b.am).filter(r=>lieu(r));
-  const items=L.map(r=>({ref:r,off:f.retraits.includes(r)})).concat(f.ajouts.map((a,i)=>Object.assign({pon:true,i},a)).filter(a=>a.moment===mo));
-  let h=`<div class="tcol"><h3 class="tsec">${titre}</h3>${items.length?items.map((it,i)=>row(it,mo,i,L.length)).join(""):'<p class="tvide">Aucun arrêt.</p>'}`;
-  if(AD.add===mo){const k=AD.addk||"b",opts=k==="b"?AD.B.filter(x=>x.type!=="boutique"):(AD.A||[]);
-   h+=`<div class="tpp"><p class="tpq">Ajouter ${mo==="m"?"au matin":"à l’après-midi"}</p><div class="tseg"><button data-a="addk" data-k="b" class="${k==="b"?"on":""}" type="button">Borne</button><button data-a="addk" data-k="a" class="${k==="a"?"on":""}" type="button">Association</button></div>
-   ${opts.length?`<select id="tlieu">${opts.map(x=>`<option value="${k}:${esc(x.id)}">${esc(x.nom)}</option>`).join("")}</select><input id="tmotif" maxlength="200" placeholder="Motif (pour une tâche ponctuelle) : borne signalée pleine…">
-   <div class="tpb"><button class="to" data-a="addday" type="button">Seulement ce jour</button><button class="tk2" data-a="addall" type="button">Toutes les semaines</button></div>`
-   :`<p class="hint">${k==="a"?"Aucune association. Ajoutez-en dans l’onglet Associations.":"Aucune borne."}</p>`}<button class="tlk tcl" data-a="addno" type="button">Annuler</button></div>`;}
-  else h+=`<button class="tadd" data-a="add" data-m="${mo}" type="button">+ Ajouter</button>`;
-  return h+"</div>";};
- m.innerHTML=`<div class="wrap tour"><div class="tpick"><div class="tdays">${[1,2,3,4,5].map(j=>`<button data-a="j" data-j="${j}" class="${AD.tj===j?"on":""}" type="button">${JOURS[j].slice(0,3)}</button>`).join("")}</div>
- <div class="tdays">${[1,2].map(t=>`<button data-a="t" data-t="${t}" class="${AD.tt===t?"on":""}" type="button">Tournée ${t}</button>`).join("")}</div></div>
- <div class="tv"><div class="tvh"><div><p class="tdt"><button class="tw" data-a="wk" data-d="-7" title="Semaine précédente" type="button">‹</button><span>${esc(lib)} · semaine ${semaineISO(date)}</span><button class="tw" data-a="wk" data-d="7" title="Semaine suivante" type="button">›</button></p><h2>Tournée ${AD.tt}</h2></div>
- <div class="twho"><label>Véhicule<select id="tveh">${AD.V.map(v=>`<option value="${esc(v.id)}" ${v.id===f.veh?"selected":""}>${esc(v.nom)}</option>`).join("")}</select></label>
- <label>Chauffeur<input id="tch" value="${esc(f.chauffeur)}" maxlength="60"></label><label>Copilote<input id="tco" value="${esc(f.copilote)}" maxlength="60"></label></div></div>
- <div class="tv2">${col("m","Matin")}${col("am","Après-midi")}</div>
- <div class="tvf"><span class="tleg"><span class="tpt">Ponctuel</span> seulement sur la feuille de ce jour</span><span class="tsv" id="tsave"></span><button class="tprint" data-a="print" type="button">Imprimer la feuille</button></div></div></div>`;
+/* ---- la feuille : même rendu à l’écran (edit) et à l’impression ---- */
+function feuilleHTML(edit){
+ const date=prochain(AD.tj),ds=d2s(date),b=base(AD.tt),p=ponc(ds,AD.tt),v=AD.V.find(x=>x.id===b.veh)||{nom:"",plaque:""};let n=0;
+ const BX=["0 %","25 %","50 %","75 %","Plein"].map(l=>`<span class="pbx"><em></em>${l}</span>`).join("");
+ const ctl=h=>edit?`<div class="pctl">${h}</div>`:"";
+ const ligne=(ref,mo,o)=>{const L=lieu(ref);if(!L)return "";const pon=o.pon;
+  if(o.off)return edit?`<tr class="pm poff"><td class="pn"></td><td class="pb" colspan="4"><b><span class="pi">${L.k==="b"?BIN:ASSO_IC}</span>${esc(L.nom)}</b><small>Retiré pour ce jour : n’apparaîtra pas à l’impression</small>${ctl(`<button class="plk" data-a="back" data-r="${esc(ref)}" type="button">Rétablir</button>`)}</td></tr>`:"";
+  n++;const c=pon?" pon":"",conf=edit&&AD.rm===mo+"|"+ref;
+  const btn=pon?`<button class="px" data-a="pdel" data-i="${o.i}" title="Retirer" type="button">✕</button>`
+   :`<button data-a="up" data-m="${mo}" data-i="${o.i}" ${o.i===0?"disabled":""} title="Monter" type="button">↑</button><button data-a="dn" data-m="${mo}" data-i="${o.i}" ${o.last?"disabled":""} title="Descendre" type="button">↓</button><button class="px" data-a="rm" data-m="${mo}" data-r="${esc(ref)}" title="Retirer" type="button">✕</button>`;
+  return `<tr class="pm${c}${conf?" pconf":""}"><td class="pn" rowspan="2">${n}</td><td class="pb"><b><span class="pi">${L.k==="b"?BIN:ASSO_IC}</span>${esc(L.nom)}${pon?'<span class="ptag">Ponctuel</span>':""}</b><small>${L.k==="a"?"Association · ":""}${esc(L.adr)}</small>${pon&&pon.motif?`<div class="pcom">Motif : ${esc(pon.motif)}</div>`:""}
+  ${conf?`<div class="prm">Retirer :<button data-a="rmday" data-r="${esc(ref)}" type="button">Seulement ce jour</button><button data-a="rmall" data-m="${mo}" data-r="${esc(ref)}" type="button">Tous les jours</button><button class="plk" data-a="rmno" type="button">Annuler</button></div>`:""}</td>
+  <td class="pt"><span class="phh"></span></td><td class="pt"><span class="phh"></span></td><td class="pf">${L.k==="b"?BX:'<span class="psacs">Nombre de sacs<span class="psb"></span></span>'}${conf?"":ctl(btn)}</td></tr>
+  <tr class="po${c}"><td colspan="4"><span class="pol">Observations</span><span class="pli"></span><span class="pli l2"></span></td></tr>`;};
+ const ajout=mo=>{if(!edit)return "";
+  if(AD.add!==mo)return `<tr class="padd"><td></td><td colspan="4"><button class="paddb" data-a="add" data-m="${mo}" type="button">+ Ajouter un arrêt ${mo==="m"?"le matin":"l’après-midi"}</button></td></tr>`;
+  const k=AD.addk||"b",opts=k==="b"?AD.B.filter(x=>x.type!=="boutique"):(AD.A||[]);
+  return `<tr class="padd"><td></td><td colspan="4"><div class="ppop"><div class="pseg"><button data-a="addk" data-k="b" class="${k==="b"?"on":""}" type="button">Borne</button><button data-a="addk" data-k="a" class="${k==="a"?"on":""}" type="button">Association</button></div>
+  ${opts.length?`<select id="tlieu">${opts.map(x=>`<option value="${k}:${esc(x.id)}">${esc(x.nom)}</option>`).join("")}</select><input id="tmotif" maxlength="200" placeholder="Motif (pour un arrêt ponctuel) : borne signalée pleine…">
+  <div class="ppb"><button class="po1" data-a="addday" type="button">Seulement ce jour</button><button class="po2" data-a="addall" type="button">Tous les jours</button><button class="plk" data-a="addno" type="button">Annuler</button></div>`
+  :`<p class="hint">${k==="a"?"Aucune association : ajoutez-en dans l’onglet Associations.":"Aucune borne."}</p><button class="plk" data-a="addno" type="button">Annuler</button>`}</div></td></tr>`;};
+ const sec=(mo,t)=>{const L=(mo==="m"?b.matin:b.am).filter(r=>lieu(r));
+  const rows=L.map((r,i)=>ligne(r,mo,{off:p.retraits.includes(r),i,last:i===L.length-1})).join("")+p.ajouts.map((a,i)=>a.moment===mo?ligne(a.ref,mo,{pon:a,i}):"").join("");
+  if(!edit&&!rows.replace(/\s/g,""))return "";
+  return `<tr class="psec"><td colspan="5"><span>${t}</span></td></tr>${rows}${ajout(mo)}`;};
+ const fd=(lab,val,ed)=>`<div class="pfd${ed&&edit?" ped":""}"><small>${lab}</small>${val}</div>`;
+ return `<div class="ppage${edit?" pedit":""}"><div class="phd"><img src="${LOGO}" alt="Coud’pouce"><div><h1>Feuille de tournée</h1><p>Collecte des bornes et des associations · à rendre au retour au dépôt</p></div>
+ <div class="ptnw"><div class="ptn"><span class="${AD.tt===1?"on":""}">Tournée 1</span><span class="${AD.tt===2?"on":""}">Tournée 2</span></div><p class="pcad">Cadenas : ${esc(AD.cad||"—")}</p></div></div>
+ <div class="pmeta">${fd("Jour",`<b>${JOURS[AD.tj]}</b>`)}${fd("Semaine",`<b>n° ${semaineISO(date)}</b>`)}
+ ${fd("Véhicule",edit?`<select id="tveh">${AD.V.map(x=>`<option value="${esc(x.id)}" ${x.id===b.veh?"selected":""}>${esc(x.nom)}</option>`).join("")}</select><i class="pplq">${esc(v.plaque)}</i>`:`<b>${esc(v.nom)}<i>${esc(v.plaque)}</i></b>`,1)}
+ ${fd("Chauffeur",edit?`<input id="tch" value="${esc(b.chauffeur)}" maxlength="60" placeholder="Saisir…">`:`<b>${esc(b.chauffeur)}</b>`,1)}
+ ${fd("Copilote",edit?`<input id="tco" value="${esc(b.copilote)}" maxlength="60" placeholder="Saisir…">`:`<b>${esc(b.copilote)}</b>`,1)}</div>
+ <table class="ptab"><thead><tr><th>N°</th><th>Arrêt</th><th>Arrivée</th><th>Départ</th><th>Remplissage · sacs</th></tr></thead><tbody>${sec("m","Matin")}${sec("am","Après-midi")}</tbody></table>
+ <div class="pft"><div class="psig">Signature du chauffeur</div><div class="pconf">Document confidentiel</div></div></div>`;
+}
+
+/* ---- onglet Tournées ---- */
+function tabTour(m){initTour();AD.P=AD.P||[];
+ const ds=d2s(prochain(AD.tj)),b=base(AD.tt),p=ponc(ds,AD.tt);
+ m.innerHTML=`<div class="tbar"><div class="tdj"><button data-a="j" data-d="-1" title="Jour précédent" type="button">‹</button><span>${JOURS[AD.tj]}</span><button data-a="j" data-d="1" title="Jour suivant" type="button">›</button></div>
+ <div class="ttg">${[1,2].map(t=>`<button data-a="t" data-t="${t}" class="${AD.tt===t?"on":""}" type="button">Tournée ${t}</button>`).join("")}</div><button class="tpr" data-a="print" type="button">Imprimer</button></div>
+ <p class="thint">Modifiez directement la feuille : cases en pointillés, boutons au survol d’un arrêt, « + Ajouter un arrêt ». <span id="tsave"></span></p>
+ <div class="tsheet">${feuilleHTML(true)}</div>`;
  const re=()=>tabTour(m);
- $("#tveh").onchange=e=>{f.veh=e.target.value;saveF(f);};
- $("#tch").oninput=e=>{f.chauffeur=e.target.value;saveF(f,800);};
- $("#tco").oninput=e=>{f.copilote=e.target.value;saveF(f,800);};
+ $("#tveh").onchange=e=>{b.veh=e.target.value;saveBase();};
+ $("#tch").oninput=e=>{b.chauffeur=e.target.value;saveBase(800);};
+ $("#tco").oninput=e=>{b.copilote=e.target.value;saveBase(800);};
  m.onclick=e=>{const t=e.target.closest("[data-a]");if(!t||!m.contains(t))return;const a=t.dataset.a,mo=t.dataset.m,L=mo?(mo==="m"?b.matin:b.am):null;
-  if(a==="j"){AD.tj=+t.dataset.j;AD.add=AD.rm=null;return re();}
+  if(a==="j"){let j=AD.tj+(+t.dataset.d);if(j>5)j=1;if(j<1)j=5;AD.tj=j;AD.add=AD.rm=null;return re();}
   if(a==="t"){AD.tt=+t.dataset.t;AD.add=AD.rm=null;return re();}
-  if(a==="wk"){AD.wk=new Date(AD.wk.getTime());AD.wk.setDate(AD.wk.getDate()+(+t.dataset.d));AD.add=AD.rm=null;return re();}
   if(a==="add"){AD.add=mo;AD.rm=null;return re();}
   if(a==="addno"){AD.add=null;return re();}
   if(a==="addk"){AD.addk=t.dataset.k;return re();}
   if(a==="addday"||a==="addall"){const ref=$("#tlieu").value,mot=$("#tmotif").value.trim(),M=AD.add;
-   if(a==="addday"){f.ajouts.push({ref,moment:M,motif:mot});saveF(f);}
+   if(a==="addday"){p.ajouts.push({ref,moment:M,motif:mot});saveP(p);}
    else{const LL=M==="m"?b.matin:b.am;if(!LL.includes(ref))LL.push(ref);saveBase();}
    AD.add=null;return re();}
-  if(a==="pdel"){f.ajouts.splice(+t.dataset.i,1);saveF(f);return re();}
+  if(a==="pdel"){p.ajouts.splice(+t.dataset.i,1);saveP(p);return re();}
   if(a==="rm"){AD.rm=mo+"|"+t.dataset.r;AD.add=null;return re();}
   if(a==="rmno"){AD.rm=null;return re();}
-  if(a==="rmday"){if(!f.retraits.includes(t.dataset.r))f.retraits.push(t.dataset.r);AD.rm=null;saveF(f);return re();}
+  if(a==="rmday"){if(!p.retraits.includes(t.dataset.r))p.retraits.push(t.dataset.r);AD.rm=null;saveP(p);return re();}
   if(a==="rmall"){const i=L.indexOf(t.dataset.r);if(i>-1)L.splice(i,1);AD.rm=null;saveBase();return re();}
-  if(a==="back"){f.retraits=f.retraits.filter(r=>r!==t.dataset.r);saveF(f);return re();}
+  if(a==="back"){p.retraits=p.retraits.filter(r=>r!==t.dataset.r);saveP(p);return re();}
   if(a==="up"||a==="dn"){const LL=L.filter(r=>lieu(r)),i=+t.dataset.i,j=a==="up"?i-1:i+1;if(j<0||j>=LL.length)return;
    [LL[i],LL[j]]=[LL[j],LL[i]];if(mo==="m")b.matin=LL;else b.am=LL;saveBase();return re();}
-  if(a==="print")return imprimerFeuille(f,b,date);
+  if(a==="print")return imprimer();
  };
 }
-
-/* ---- feuille imprimée ---- */
-function imprimerFeuille(f,b,date){
- const v=AD.V.find(x=>x.id===f.veh)||{nom:"",plaque:""};let n=0;
- const BX=["0 %","25 %","50 %","75 %","Plein"].map(l=>`<span class="pbx"><em></em>${l}</span>`).join("");
- const ligne=(ref,pon)=>{const L=lieu(ref);if(!L)return "";n++;const c=pon?" pon":"";
-  return `<tr class="pm${c}"><td class="pn" rowspan="2">${n}</td><td class="pb"><b><span class="pi">${L.k==="b"?BIN:ASSO_IC}</span>${esc(L.nom)}${pon?'<span class="ptag">Ponctuel</span>':""}</b><small>${L.k==="a"?"Association · ":""}${esc(L.adr)}</small>${pon&&pon.motif?`<div class="pcom">Motif : ${esc(pon.motif)}</div>`:""}</td>
-  <td class="pt"><span class="phh"></span></td><td class="pt"><span class="phh"></span></td><td class="pf">${L.k==="b"?BX:'<span class="psacs">Nombre de sacs<span class="psb"></span></span>'}</td></tr>
-  <tr class="po${c}"><td colspan="4"><span class="pol">Observations</span><span class="pli"></span><span class="pli l2"></span></td></tr>`;};
- const sec=(mo,t)=>{const L=(mo==="m"?b.matin:b.am).filter(r=>!f.retraits.includes(r)).map(r=>ligne(r,null)).join("")+f.ajouts.filter(a=>a.moment===mo).map(a=>ligne(a.ref,a)).join("");
-  return L?`<tr class="psec"><td colspan="5"><span>${t}</span></td></tr>${L}`:"";};
- let z=$("#pz");if(!z){z=document.createElement("div");z.id="pz";document.body.appendChild(z);}
- z.innerHTML=`<div class="ppage"><div class="phd"><img src="${LOGO}" alt="Coud’pouce"><div><h1>Feuille de tournée</h1><p>Collecte des bornes et des associations · à rendre au retour au dépôt</p></div><div class="ptn"><span class="${f.tournee==1?"on":""}">Tournée 1</span><span class="${f.tournee==2?"on":""}">Tournée 2</span></div></div>
- <div class="pmeta"><div class="pfd"><small>Jour</small><b>${JOURS[AD.tj]}</b></div><div class="pfd"><small>Semaine</small><b>n° ${semaineISO(date)}</b></div><div class="pfd"><small>Véhicule</small><b>${esc(v.nom)}<i>${esc(v.plaque)}</i></b></div>
- <div class="pfd"><small>Chauffeur</small><b>${esc(f.chauffeur)}</b></div><div class="pfd"><small>Copilote</small><b>${esc(f.copilote)}</b></div><div class="pfd pcode"><small>Code cadenas</small><b>${esc(AD.cad||"")}</b></div></div>
- <table class="ptab"><thead><tr><th>N°</th><th>Arrêt</th><th>Arrivée</th><th>Départ</th><th>Remplissage · sacs</th></tr></thead><tbody>${sec("m","Matin")}${sec("am","Après-midi")}</tbody></table>
- <div class="pft"><div class="psig">Signature du chauffeur</div><div class="pconf">Document confidentiel : code des cadenas</div></div></div>`;
- document.body.classList.add("tprinting");
+function imprimer(){let z=$("#pz");if(!z){z=document.createElement("div");z.id="pz";document.body.appendChild(z);}
+ z.innerHTML=feuilleHTML(false);document.body.classList.add("tprinting");
  const fin=()=>{document.body.classList.remove("tprinting");window.removeEventListener("afterprint",fin);};
- window.addEventListener("afterprint",fin);setTimeout(()=>window.print(),60);
-}
+ window.addEventListener("afterprint",fin);setTimeout(()=>window.print(),60);}
 
 /* ---- onglet Associations (jamais sur la carte publique) ---- */
 function tabAsso(m){
- const ed=AD.aedit,uses=id=>AD.T.filter(t=>t.matin.concat(t.am).includes("a:"+id)).length;
+ const ed=AD.aedit,uses=id=>AD.T.filter(t=>(t.matin||[]).concat(t.am||[]).includes("a:"+id)).length;
  const F=ed||{};
  m.innerHTML=`<div class="wrap"><div class="asg"><div><div class="ashd"><h2>${AD.A.length} association${AD.A.length>1?"s":""}</h2><button class="btn pri inl" data-a="anew" type="button">+ Ajouter une association</button></div>
  <p class="hint">Lieux de collecte réservés aux tournées : ils n’apparaissent pas sur la carte publique.</p>
