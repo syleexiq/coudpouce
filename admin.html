@@ -219,6 +219,15 @@ body.bw{background:#fff}
 .sheet .hor{font-size:.8rem}
 .sheet .depot b{font-size:.9rem;margin-top:3px}.depot small{font-size:.78rem}.depot em{font-size:.68rem}
 
+
+.tabs button{position:relative}
+.tabs .nb{display:inline-block;min-width:20px;height:20px;padding:0 6px;margin-left:7px;border-radius:99px;background:#d33a2c;color:#fff;font-size:.72rem;font-weight:800;line-height:20px;text-align:center;vertical-align:1px;box-sizing:border-box}
+.tabs .nb[hidden]{display:none}
+details.ctl.new{border-left:5px solid #d33a2c}
+details.ctl.new .cdate b::after{content:"Nouveau";display:inline-block;margin-left:8px;padding:1px 7px;border-radius:99px;background:#d33a2c;color:#fff;font-size:.66rem;font-weight:800;vertical-align:2px}
+.chip.rep{border-color:#1f7a4d;color:#1f7a4d}
+.chip.rep.conf{background:#1f7a4d;color:#fff}
+
 </style>
 <script>(function(){var p=location.pathname,i=p.search(/\/admin(\/|$)/);var r=i>-1?p.slice(0,i+1):p.replace(/[^/]*$/,"");window.ROOT=r;document.write('<script src="'+r+'config.js"><\/script>');})();</script>
 </head>
@@ -326,7 +335,7 @@ function sideBox(d,right){
  return `<path d="M${X(.3)} ${Y(.72)}L${X(.3)} ${Y(.255)}L${X(.247)} ${Y(.255)}C${X(.236)} ${Y(.255)} ${X(.233)} ${Y(.24)} ${X(.236)} ${Y(.225)}L${X(.268)} ${Y(.07)}C${X(.273)} ${Y(.04)} ${X(.29)} ${Y(.03)} ${X(.31)} ${Y(.03)}L${X(.99)} ${Y(.03)}C${X(.997)} ${Y(.03)} ${X(.999)} ${Y(.04)} ${X(.999)} ${Y(.05)}L${X(.999)} ${Y(.72)}Z" ${OL}/>
  <path d="M${X(.31)} ${Y(.065)}L${X(.99)} ${Y(.065)}M${X(.3)} ${Y(.69)}L${X(.999)} ${Y(.69)}M${X(.316)} ${Y(.07)}L${X(.316)} ${Y(.69)}M${X(.978)} ${Y(.07)}L${X(.978)} ${Y(.69)}M${X(.248)} ${Y(.235)}L${X(.279)} ${Y(.085)}" ${TH}/>
  <rect x="${X(.33)}" y="${Y(.042)}" width="5" height="2" rx="1" ${OL}/><rect x="${X(.955)}" y="${Y(.042)}" width="5" height="2" rx="1" ${OL}/>
- ${right?`<rect x="${X(.33)}" y="${Y(.11)}" width="${X(.07)}" height="${Y(.56)}" rx="2" ${NO}/><rect x="${X(.385)}" y="${Y(.38)}" width="2" height="${Y(.07)}" rx="1" ${OL}/>`:""}
+ 
  <rect x="${X(.27)}" y="${Y(.72)}" width="${X(.7)}" height="${Y(.035)}" ${OL}/><rect x="${X(.43)}" y="${Y(.755)}" width="${X(.15)}" height="${Y(.075)}" rx="2" ${OL}/><path d="M${X(.445)} ${Y(.79)}L${X(.565)} ${Y(.79)}" ${TH}/>
  <path d="M${X(.905)} ${Y(.755)}L${X(.99)} ${Y(.755)}L${X(.99)} ${Y(.845)}L${X(.925)} ${Y(.845)}Z" ${OL}/><rect x="${X(.955)}" y="${Y(.85)}" width="${X(.044)}" height="${Y(.04)}" rx="1" ${OL}/>
  <path d="M${X(.03)} ${Y(.86)}C${X(.012)} ${Y(.85)} ${X(.004)} ${Y(.8)} ${X(.004)} ${Y(.72)}C${X(.004)} ${Y(.64)} ${X(.012)} ${Y(.6)} ${X(.05)} ${Y(.585)}C${X(.085)} ${Y(.535)} ${X(.13)} ${Y(.512)} ${X(.162)} ${Y(.505)}C${X(.18)} ${Y(.45)} ${X(.205)} ${Y(.34)} ${X(.225)} ${Y(.285)}C${X(.23)} ${Y(.27)} ${X(.24)} ${Y(.262)} ${X(.255)} ${Y(.262)}L${X(.305)} ${Y(.262)}L${X(.305)} ${Y(.86)}Z" ${OL}/>
@@ -389,7 +398,6 @@ function sideZone(fx,y,d,right){const t=fx/d.L,u=y/d.H,b=d.box,wy=b?.85:.8,rr=b?
  if(Math.hypot(fx-d.L*rr,y-d.H*wy)<d.H*.17)return "Roue arrière";
  if(b){
   if(t>=.3&&u>.72)return t>.9?"Hayon (mécanisme)":"Châssis / coffre";
-  if(right&&t>=.33&&t<.4&&u>.1&&u<.68)return "Porte latérale du caisson";
   if(t>=.27&&u<.08)return "Toit du caisson";
   if(t<.31&&u<.26)return "Carénage avant du caisson";
   if(t>.965)return "Angle arrière du caisson";
@@ -456,7 +464,8 @@ const ADM={
   if(DEMO){if(kind==="vehicules")list.forEach(v=>{if(!v.cle)v.cle=Math.random().toString(36).slice(2,12);});LS.set(kind==="bornes"?"demo_b":"demo_v",list);return {ok:true,vehicules:kind==="vehicules"?list:undefined};}
   return adm("save",{[kind]:list});},
  async controles(){if(DEMO)return {ok:true,list:demoC()};return adm("controles");},
- async incidents(){if(DEMO)return {ok:true,list:LS.get("demo_i")||[]};return adm("incidents");}
+ async incidents(){if(DEMO)return {ok:true,list:LS.get("demo_i")||[]};return adm("incidents");},
+ async remise(plaque){if(DEMO){const now=new Date().toISOString();LS.set("demo_i",(LS.get("demo_i")||[]).map(c=>c.plaque===plaque&&c.roulant==="Non"&&!c.remis?Object.assign({},c,{remis:now}):c));return {ok:true};}return adm("remiseservice",{plaque});}
 };
 async function adminView(){
  if(!DEMO&&!TOK())return loginView();
@@ -465,10 +474,11 @@ async function adminView(){
  if(!D.ok){APP.innerHTML=topbar("Administration")+'<p class="pad">Le serveur a refusé la demande.</p>';return;}
  AD.B=D.bornes||[];AD.V=D.vehicules||[];AD.C=null;AD.I=null;
  APP.innerHTML=topbar("Administration",DEMO?"Mode démonstration · enregistré sur cet appareil":"Coud’pouce · bornes et véhicules",DEMO?"":`<button class="lo noprint" id="logout" type="button">Se déconnecter</button>`)
-  +`<nav class="tabs noprint">${[["bornes","Bornes"],["veh","Véhicules"],["ctl","Contrôles"],["inc","Incidents"],["qr","QR codes"],["set","Réglages"]].map(([k,t])=>`<button data-tab="${k}" class="${AD.tab===k?"on":""}">${t}</button>`).join("")}</nav><main id="ad"></main>`;
+  +`<nav class="tabs noprint">${[["bornes","Bornes"],["veh","Véhicules"],["ctl","Contrôles"],["inc","Incidents"],["qr","QR codes"],["set","Réglages"]].map(([k,t])=>`<button data-tab="${k}" class="${AD.tab===k?"on":""}">${t}${k==="ctl"||k==="inc"?`<span class="nb" id="nb-${k}" hidden></span>`:""}</button>`).join("")}</nav><main id="ad"></main>`;
  const lo=$("#logout");if(lo)lo.onclick=async()=>{try{await post({action:"logout",token:TOK()})}catch(e){}SS.del("tok");loginView();};
  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{AD.tab=b.dataset.tab;document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));tab();});
  tab();
+ Promise.all([loadCtl(),loadInc()]).then(nbMaj);
 }
 function loginView(note){
  cleanup();
@@ -480,7 +490,7 @@ function loginView(note){
    $("#lerr").textContent=j.error==="nocode"?"Aucun code n’est encore défini. Ouvrez le Google Sheets, menu Coud’pouce > Définir ou changer le code d’accès.":j.error==="locked"?"Trop d’essais incorrects. Réessayez dans 15 minutes.":"Code incorrect.";
   }catch(x){$("#lerr").textContent="Serveur injoignable.";}};
 }
-function tab(){cleanup();const m=$("#ad");
+function tab(){cleanup();const m=$("#ad");if(AD.seen)Object.keys(AD.seen).forEach(k=>{if(k!==AD.tab)delete AD.seen[k];});
  if(AD.tab==="bornes")return tabBornes(m);if(AD.tab==="veh")return tabVeh(m);if(AD.tab==="ctl")return tabCtl(m);if(AD.tab==="inc")return tabInc(m);if(AD.tab==="qr")return tabQR(m);return tabSet(m);}
 async function persist(kind,msgEl){
  try{const j=await ADM.save(kind,kind==="bornes"?AD.B:AD.V);if(!j.ok)throw new Error(j.error||"refus");if(j.vehicules)AD.V=j.vehicules;if(msgEl)msgEl.textContent="Enregistré.";return true;}
@@ -565,10 +575,10 @@ async function tabVeh(m){
  m.innerHTML='<div class="wrap"><p class="mut">Chargement…</p></div>';const C=await loadCtl(),I=await loadInc();
  const vc=v=>C.filter(c=>c.plaque===v.plaque),vi=v=>I.filter(c=>c.plaque===v.plaque);
  m.innerHTML=`<div class="wrap"><div class="row2"><b class="big">${AD.V.length} véhicule${AD.V.length>1?"s":""}</b><button class="btn pri inl" data-a="vnew" type="button">+ Ajouter un véhicule</button></div>
- <div id="vlist">${AD.V.map(v=>{const d=DIMS[v.type]||DIMS.fourgon,l=vc(v)[0],an=l?(Number(l.nbAnomalies)||0):0,ni=vi(v).length,imm=ni&&vi(v)[0].roulant==="Non";
+ <div id="vlist">${AD.V.map(v=>{const d=DIMS[v.type]||DIMS.fourgon,l=vc(v)[0],an=l?(Number(l.nbAnomalies)||0):0,ni=vi(v).length,imm=vi(v).some(c=>c.roulant==="Non"&&!c.remis);
   return `<div class="vadm"><div class="vsil sm"><svg viewBox="-2 -2 ${d.L+4} ${d.H+4}">${side(d,false,false)}</svg></div><div class="vat"><div class="vn"><div><b>${esc(v.nom)}${imm?' <span class="tag hot">Immobilisé</span>':""}</b><small>${esc(TYPES[v.type]||"")}</small></div>${plate(v.plaque,"",32)}</div>
   <div class="kpis"><div><small>Dernier contrôle</small><b>${l?fmtD(l.dateControle):"—"}</b>${l?`<small class="${an?"hot":""}">${an?an+" anomalie"+(an>1?"s":""):"RAS"}</small>`:""}</div><div><small>Kilométrage</small><b>${(l&&l.km)||v.kmInitial?Number((l&&l.km)||v.kmInitial).toLocaleString("fr-FR")+" km":"—"}</b></div><div><small>Incidents</small><b class="${ni?"hot":""}">${ni}</b>${ni?`<small>dernier : ${esc(fmtDT(vi(v)[0].dateHeure,false))}</small>`:""}</div></div>
-  <div class="row"><a class="chip" href="${ROOT}vehicule/${encodeURIComponent(v.id)}?k=${encodeURIComponent(v.cle||"")}" target="_blank" rel="noopener">Ouvrir le formulaire</a><button class="chip" data-a="vhist" data-id="${esc(v.id)}" type="button">Contrôles (${vc(v).length})</button><button class="chip" data-a="vinc" data-id="${esc(v.id)}" type="button">Incidents (${ni})</button><button class="chip" data-a="vedit" data-id="${esc(v.id)}" type="button">Modifier</button><button class="chip dg" data-a="vdel" data-id="${esc(v.id)}" type="button">Supprimer</button></div><div class="keyrow">Clé du QR code : <code>${esc(v.cle?v.cle.slice(0,4)+"••••":"en attente")}</code><button class="chip" data-a="vkey" data-id="${esc(v.id)}" type="button">Nouvelle clé</button></div></div></div>`}).join("")||'<p class="mut">Aucun véhicule.</p>'}</div>
+  <div class="row"><a class="chip" href="${ROOT}vehicule/${encodeURIComponent(v.id)}?k=${encodeURIComponent(v.cle||"")}" target="_blank" rel="noopener">Ouvrir le formulaire</a><button class="chip" data-a="vhist" data-id="${esc(v.id)}" type="button">Contrôles (${vc(v).length})</button><button class="chip" data-a="vinc" data-id="${esc(v.id)}" type="button">Incidents (${ni})</button>${imm?`<button class="chip rep" data-a="vrep" data-id="${esc(v.id)}" type="button">Remettre en service</button>`:""}<button class="chip" data-a="vedit" data-id="${esc(v.id)}" type="button">Modifier</button><button class="chip dg" data-a="vdel" data-id="${esc(v.id)}" type="button">Supprimer</button></div><div class="keyrow">Clé du QR code : <code>${esc(v.cle?v.cle.slice(0,4)+"••••":"en attente")}</code><button class="chip" data-a="vkey" data-id="${esc(v.id)}" type="button">Nouvelle clé</button></div></div></div>`}).join("")||'<p class="mut">Aucun véhicule.</p>'}</div>
  <div id="vform" class="card" hidden><h2 id="vft">Ajouter un véhicule</h2>
  <label class="f">Nom</label><input type="text" id="v-nom" placeholder="Renault Trafic">
  <label class="f">Plaque</label><input type="text" id="v-pl" placeholder="AA-123-AA" maxlength="9" style="text-transform:uppercase">
@@ -581,8 +591,13 @@ async function tabVeh(m){
  ["#v-pl","#v-ty"].forEach(s=>$(s).addEventListener("input",prev));
  const open=v=>{AD.vedit=v?v.id:"new";$("#vft").textContent=v?"Modifier le véhicule":"Ajouter un véhicule";$("#v-nom").value=v?v.nom:"";$("#v-pl").value=v?v.plaque:"";$("#v-ty").value=v?v.type:"fourgon";$("#v-km").value=v&&v.kmInitial!=null?v.kmInitial:"";$("#vmsg").textContent="";$("#vform").hidden=false;$("#vlist").hidden=true;prev();window.scrollTo(0,0);};
  let delId=null;
- m.onclick=e=>{const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a,id=t.dataset.id,v=AD.V.find(x=>x.id===id);
+ m.onclick=async e=>{const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a,id=t.dataset.id,v=AD.V.find(x=>x.id===id);
   if(a==="vnew")open();else if(a==="vedit")open(v);else if(a==="vcancel")tabVeh(m);
+  else if(a==="vrep"){
+   if(!t.dataset.ok){t.dataset.ok=1;t.textContent="Confirmer : véhicule réparé ?";t.classList.add("conf");return;}
+   t.disabled=true;t.textContent="Enregistrement…";
+   try{const j=await ADM.remise(v.plaque);if(!j.ok)throw 0;AD.I=null;await loadInc();tabVeh(m);}catch(x){if(x&&x.message==="session")return;t.disabled=false;t.textContent="Échec, réessayer";delete t.dataset.ok;}
+  }
   else if(a==="vhist"||a==="vinc"){AD.tab=a==="vhist"?"ctl":"inc";AD.cf=v.plaque;document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x.dataset.tab===AD.tab));tab();}
   else if(a==="vkey"){if(!confirmSoft("Générer une nouvelle clé ? L’ancien QR code de « "+v.nom+" » ne fonctionnera plus : il faudra réimprimer son autocollant."))return;v.cle="";persist("vehicules",msg).then(()=>tabVeh(m));}
   else if(a==="vdel"){if(delId===id){AD.V=AD.V.filter(x=>x.id!==id);persist("vehicules",msg).then(()=>tabVeh(m));}else{delId=id;t.textContent="Confirmer ?";}}
@@ -612,9 +627,9 @@ async function tabInc(m){
  m.innerHTML=`<div class="wrap"><div class="row2"><b class="big">Incidents déclarés</b>${vSelect()}</div>
  ${DEMO?'<div class="note">Démonstration : seuls les incidents déclarés depuis cet appareil apparaissent.</div>':""}
  ${list.length?list.map(c=>{const dm=Number(c.nbDommages)||(c.dommages?c.dommages.length:0);
-  return `<details class="ctl"><summary><div class="cdate"><b>${esc(dfr(c.dateHeure))}</b><small>${esc(c.conducteur||"")}</small></div><div class="cmid"><b class="vnom">${esc(vNom(c))}</b><small>${esc(c.lieu||"")}</small></div><span class="badge hot">${esc(c.type||"Incident")}</span>${c.roulant==="Non"?'<span class="badge imm">Immobilisé</span>':""}${c.tiers==="Oui"?'<span class="badge neu">Tiers impliqué</span>':""}</summary>
+  return `<details class="ctl${neuf("inc",c)?" new":""}"><summary><div class="cdate"><b>${esc(dfr(c.dateHeure))}</b><small>${esc(c.conducteur||"")}</small></div><div class="cmid"><b class="vnom">${esc(vNom(c))}</b><small>${esc(c.lieu||"")}</small></div><span class="badge hot">${esc(c.type||"Incident")}</span>${c.roulant==="Non"?(c.remis?`<span class="badge neu">Remis en service le ${esc(fmtDT(c.remis,false))}</span>`:'<span class="badge imm">Immobilisé</span>'):""}${c.tiers==="Oui"?'<span class="badge neu">Tiers impliqué</span>':""}</summary>
   <pre>${esc(c.resume||"")}</pre>${phHTML(c)}</details>`}).join(""):'<p class="mut">Aucun incident déclaré.</p>'}</div>`;
- $("#cf").onchange=e=>{AD.cf=e.target.value;tabInc(m);};bindPhotos(m);
+ $("#cf").onchange=e=>{AD.cf=e.target.value;tabInc(m);};bindPhotos(m);vu("inc",I);
 }
 async function tabCtl(m){
  m.innerHTML='<div class="wrap"><p class="mut">Chargement…</p></div>';const C=await loadCtl();
@@ -622,9 +637,9 @@ async function tabCtl(m){
  m.innerHTML=`<div class="wrap"><div class="row2"><b class="big">Contrôles reçus</b>${vSelect()}</div>
  ${DEMO?'<div class="note">Démonstration : seuls les contrôles envoyés depuis cet appareil apparaissent.</div>':""}
  ${list.length?list.map((c,i)=>{const an=Number(c.nbAnomalies)||0,dm=Number(c.nbDommages)||(c.dommages?c.dommages.length:0);const v=AD.V.find(x=>x.plaque===c.plaque);
-  return `<details class="ctl"><summary><div class="cdate"><b>${fmtD(c.dateControle)}</b><small>${esc(c.conducteur||"")}</small></div><div class="cmid"><b class="vnom">${esc(vNom(c))}</b><small>${c.km?Number(c.km).toLocaleString("fr-FR")+" km":""}</small></div><span class="badge ${an||dm?"hot":"ok"}">${an||dm?(an?an+" anomalie"+(an>1?"s":""):"")+(an&&dm?" · ":"")+(dm?dm+" dommage"+(dm>1?"s":""):""):"RAS"}</span></summary>
+  return `<details class="ctl${neuf("ctl",c)?" new":""}"><summary><div class="cdate"><b>${fmtD(c.dateControle)}</b><small>${esc(c.conducteur||"")}</small></div><div class="cmid"><b class="vnom">${esc(vNom(c))}</b><small>${c.km?Number(c.km).toLocaleString("fr-FR")+" km":""}</small></div><span class="badge ${an||dm?"hot":"ok"}">${an||dm?(an?an+" anomalie"+(an>1?"s":""):"")+(an&&dm?" · ":"")+(dm?dm+" dommage"+(dm>1?"s":""):""):"RAS"}</span></summary>
   <pre>${esc(c.resume||"")}</pre>${phHTML(c)}</details>`}).join(""):'<p class="mut">Aucun contrôle reçu pour l’instant.</p>'}</div>`;
- $("#cf").onchange=e=>{AD.cf=e.target.value;tabCtl(m);};
+ $("#cf").onchange=e=>{AD.cf=e.target.value;tabCtl(m);};vu("ctl",C);
  bindPhotos(m);
 }
 
@@ -692,6 +707,18 @@ function fmtDT(s,heure){
 function vNom(c){const n=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
  const v=(AD.V||[]).find(x=>n(x.plaque)===n(c.plaque)||(c.vehicule&&x.id===c.vehicule));
  return v?v.nom:(c.vehicule||c.plaque||"—");}
+
+/* ---- Pastilles « non vus » (mémorisées sur cet appareil) ----
+   AD.seen garde la date « vu jusqu’à » au moment où l’onglet a été ouvert,
+   pour que les éléments nouveaux restent marqués pendant la consultation. */
+const tsr=c=>{const t=Date.parse(c&&c.recu);return isNaN(t)?0:t;};
+function vuLe(k){const s=Number(LS.get("vu_"+k)||0);return s;}
+function neuf(k,c){const s=AD.seen&&AD.seen[k]!=null?AD.seen[k]:vuLe(k);return s>0&&tsr(c)>s;}
+function nbMaj(){[["ctl",AD.C],["inc",AD.I]].forEach(([k,L])=>{if(!L)return;
+  if(!vuLe(k)){LS.set("vu_"+k,String(Math.max(Date.now(),...L.map(tsr))));}   /* première visite : rien n’est « nouveau » */
+  const n=AD.tab===k?0:L.filter(c=>tsr(c)>vuLe(k)).length,b=$("#nb-"+k);if(b){b.textContent=n>99?"99+":n;b.hidden=!n;}});}
+function vu(k,L){AD.seen=AD.seen||{};if(AD.seen[k]==null)AD.seen[k]=vuLe(k);
+ const mx=Math.max(vuLe(k),...L.map(tsr));if(mx)LS.set("vu_"+k,String(mx));nbMaj();}
 
 adminView();
 </script>
