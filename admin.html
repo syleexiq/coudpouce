@@ -459,7 +459,7 @@ async function adm(action,extra){
  return j;
 }
 const ADM={
- async load(){if(DEMO)return {ok:true,bornes:demoB(),vehicules:demoV()};return adm("admin");},
+ async load(){if(DEMO)return {ok:true,bornes:demoB(),vehicules:demoV(),recus:{ctl:demoC().map(c=>c.recu),inc:(LS.get("demo_i")||[]).map(c=>c.recu)}};return adm("admin");},
  async save(kind,list){
   if(DEMO){if(kind==="vehicules")list.forEach(v=>{if(!v.cle)v.cle=Math.random().toString(36).slice(2,12);});LS.set(kind==="bornes"?"demo_b":"demo_v",list);return {ok:true,vehicules:kind==="vehicules"?list:undefined};}
   return adm("save",{[kind]:list});},
@@ -472,12 +472,12 @@ async function adminView(){
  APP.innerHTML=topbar("Administration","Chargement…")+'<div class="pad">Chargement…</div>';
  let D;try{D=await ADM.load();}catch(e){if(e.message!=="session")APP.innerHTML=topbar("Administration")+'<p class="pad">Impossible de charger les données. Vérifiez la connexion.</p>';return;}
  if(!D.ok){APP.innerHTML=topbar("Administration")+'<p class="pad">Le serveur a refusé la demande.</p>';return;}
- AD.B=D.bornes||[];AD.V=D.vehicules||[];AD.C=null;AD.I=null;
+ AD.B=D.bornes||[];AD.V=D.vehicules||[];AD.C=null;AD.I=null;AD.R=D.recus||null;
  APP.innerHTML=topbar("Administration",DEMO?"Mode démonstration · enregistré sur cet appareil":"Coud’pouce · bornes et véhicules",DEMO?"":`<button class="lo noprint" id="logout" type="button">Se déconnecter</button>`)
   +`<nav class="tabs noprint">${[["bornes","Bornes"],["veh","Véhicules"],["ctl","Contrôles"],["inc","Incidents"],["qr","QR codes"],["set","Réglages"]].map(([k,t])=>`<button data-tab="${k}" class="${AD.tab===k?"on":""}">${t}${k==="ctl"||k==="inc"?`<span class="nb" id="nb-${k}" hidden></span>`:""}</button>`).join("")}</nav><main id="ad"></main>`;
  const lo=$("#logout");if(lo)lo.onclick=async()=>{try{await post({action:"logout",token:TOK()})}catch(e){}SS.del("tok");loginView();};
- document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{AD.tab=b.dataset.tab;document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));tab();});
- tab();
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{AD.tab=b.dataset.tab;document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));tab();nbMaj();});
+ nbMaj();tab();
  Promise.all([loadCtl(),loadInc()]).then(nbMaj);
 }
 function loginView(note){
@@ -714,7 +714,7 @@ function vNom(c){const n=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"")
 const tsr=c=>{const t=Date.parse(c&&c.recu);return isNaN(t)?0:t;};
 function vuLe(k){const s=Number(LS.get("vu_"+k)||0);return s;}
 function neuf(k,c){const s=AD.seen&&AD.seen[k]!=null?AD.seen[k]:vuLe(k);return s>0&&tsr(c)>s;}
-function nbMaj(){[["ctl",AD.C],["inc",AD.I]].forEach(([k,L])=>{if(!L)return;
+function nbMaj(){const R=AD.R||{},w=x=>({recu:x});[["ctl",AD.C||(R.ctl&&R.ctl.map(w))],["inc",AD.I||(R.inc&&R.inc.map(w))]].forEach(([k,L])=>{if(!L)return;
   if(!vuLe(k)){LS.set("vu_"+k,String(Math.max(Date.now(),...L.map(tsr))));}   /* première visite : rien n’est « nouveau » */
   const n=AD.tab===k?0:L.filter(c=>tsr(c)>vuLe(k)).length,b=$("#nb-"+k);if(b){b.textContent=n>99?"99+":n;b.hidden=!n;}});}
 function vu(k,L){AD.seen=AD.seen||{};if(AD.seen[k]==null)AD.seen[k]=vuLe(k);
