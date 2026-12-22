@@ -334,6 +334,12 @@ details.ctl.new .cdate b::after{content:"Nouveau";display:inline-block;margin-le
 .ppb{display:flex;gap:5px;align-items:center}.ppb button{border-radius:99px;padding:7px 12px;font:inherit;font-weight:800;font-size:11.5px;cursor:pointer}.ppb .po1{background:#ff5a36;color:#fff;border:0}.ppb .po2{background:#fff;border:1.5px solid #111}
 .pplq{display:block;font-style:normal;font-size:10px;font-weight:700;color:#555}
 
+.ptit .pkick{margin:0 0 2px;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#666}
+.ptit h1{margin:0;font-size:34px;line-height:1;letter-spacing:-.01em;display:flex;align-items:baseline;gap:12px}
+.ptit h1 span{font-size:18px;font-weight:800;border:2px solid #111;border-radius:99px;padding:3px 12px;letter-spacing:0;position:relative;top:-4px}
+.phd img{height:50px}
+.pmeta{grid-template-columns:1.4fr 1fr 1fr}
+
 </style>
 <script>(function(){var p=location.pathname,i=p.search(/\/admin(\/|$)/);var r=i>-1?p.slice(0,i+1):p.replace(/[^/]*$/,"");window.ROOT=r;document.write('<script src="'+r+'config.js"><\/script>');})();</script>
 </head>
@@ -889,9 +895,9 @@ function feuilleHTML(edit){
   if(!edit&&!rows.replace(/\s/g,""))return "";
   return `<tr class="psec"><td colspan="5"><span>${t}</span></td></tr>${rows}${ajout(mo)}`;};
  const fd=(lab,val,ed)=>`<div class="pfd${ed&&edit?" ped":""}"><small>${lab}</small>${val}</div>`;
- return `<div class="ppage${edit?" pedit":""}"><div class="phd"><img src="${LOGO}" alt="Coud’pouce"><div><h1>Feuille de tournée</h1><p>Collecte des bornes et des associations · à rendre au retour au dépôt</p></div>
+ return `<div class="ppage${edit?" pedit":""}"><div class="phd"><img src="${LOGO}" alt="Coud’pouce"><div class="ptit"><p class="pkick">Feuille de tournée · à rendre au retour au dépôt</p><h1>${JOURS[AD.tj]}<span>Semaine ${semaineISO(date)}</span></h1></div>
  <div class="ptnw"><div class="ptn"><span class="${AD.tt===1?"on":""}">Tournée 1</span><span class="${AD.tt===2?"on":""}">Tournée 2</span></div><p class="pcad">Cadenas : ${esc(AD.cad||"—")}</p></div></div>
- <div class="pmeta">${fd("Jour",`<b>${JOURS[AD.tj]}</b>`)}${fd("Semaine",`<b>n° ${semaineISO(date)}</b>`)}
+ <div class="pmeta">
  ${fd("Véhicule",edit?`<select id="tveh">${AD.V.map(x=>`<option value="${esc(x.id)}" ${x.id===b.veh?"selected":""}>${esc(x.nom)}</option>`).join("")}</select><i class="pplq">${esc(v.plaque)}</i>`:`<b>${esc(v.nom)}<i>${esc(v.plaque)}</i></b>`,1)}
  ${fd("Chauffeur",edit?`<input id="tch" value="${esc(b.chauffeur)}" maxlength="60" placeholder="Saisir…">`:`<b>${esc(b.chauffeur)}</b>`,1)}
  ${fd("Copilote",edit?`<input id="tco" value="${esc(b.copilote)}" maxlength="60" placeholder="Saisir…">`:`<b>${esc(b.copilote)}</b>`,1)}</div>
