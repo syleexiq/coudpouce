@@ -365,6 +365,26 @@ details.ctl.new .cdate b::after{content:"Nouveau";display:inline-block;margin-le
 .pbx{font-size:9px}.psacs{font-size:9.5px}
 .pol{font-size:8.5px}
 
+.phd{gap:12px;padding-bottom:6px}
+.phd img{height:44px}
+.ptit .pkick{font-size:8.5px;margin-bottom:2px}
+.ptit h1{font-size:22px;gap:8px}
+.ptit h1 span{font-size:11px;padding:2px 9px;top:-2px;border-width:1.5px}
+.ptn{gap:4px}.ptn span{font-size:10px;padding:3px 9px;border-width:1.5px}
+.pcad{font-size:9px;margin-top:3px}
+.pmeta{gap:6px;margin-top:7px}
+.pfd{padding:4px 8px;min-height:36px;border-radius:8px}.pfd small{font-size:7.5px}.pfd b,.ped input,.ped select{font-size:12px}.pfd b i,.pplq{font-size:9px}
+.ppage{height:297mm;min-height:0;overflow:hidden}
+.pedit.ppage,.tsheet .ppage{height:auto;min-height:297mm;overflow:visible}
+.pbody{display:flex;flex-direction:column;flex:1;min-height:0}
+.pbody .pft{margin-top:auto}
+#pz.pmesure{display:block!important;position:absolute;left:-10000px;top:0}
+
+.pc1 .pli.l2{display:none}
+.pc1 .pm td{padding-top:3px}.pc1 .po td{padding-bottom:3px}.pc1 .psec td{padding:5px 0 2px}
+.pc1 .phh{height:22px}.pc1 .psb{height:22px}
+.pc1 .psig{height:14mm}
+
 </style>
 <script>(function(){var p=location.pathname,i=p.search(/\/admin(\/|$)/);var r=i>-1?p.slice(0,i+1):p.replace(/[^/]*$/,"");window.ROOT=r;document.write('<script src="'+r+'config.js"><\/script>');})();</script>
 </head>
@@ -875,7 +895,9 @@ const demoT=()=>LS.get("demo_t")||[{jour:1,tournee:1,veh:"renault-trafic",chauff
 /* ---- dates : on choisit un jour de la semaine, la date est la prochaine occurrence ---- */
 const d2s=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 function semaineISO(d){const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const j=x.getUTCDay()||7;x.setUTCDate(x.getUTCDate()+4-j);const y=new Date(Date.UTC(x.getUTCFullYear(),0,1));return Math.ceil(((x-y)/864e5+1)/7);}
-function prochain(j){const t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate());d.setDate(d.getDate()+((j-d.getDay()+7)%7));return d;}
+/* La semaine affichée est la semaine en cours (la suivante à partir du samedi) ; le jour choisi est pris dans cette semaine */
+function prochain(j){const t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate()),w=d.getDay();
+ d.setDate(d.getDate()-((w+6)%7)+(w===0||w===6?7:0)+(j-1));return d;}
 function initTour(){if(!AD.tt)AD.tt=1;if(!AD.tj){const j=new Date().getDay();AD.tj=j===0||j===6?1:j;}}
 
 /* ---- données ---- */
@@ -933,8 +955,8 @@ function feuilleHTML(edit){
  ${fd("Véhicule",edit?`<select id="tveh">${AD.V.map(x=>`<option value="${esc(x.id)}" ${x.id===b.veh?"selected":""}>${esc(x.nom)}</option>`).join("")}</select><i class="pplq">${esc(v.plaque)}</i>`:`<b>${esc(v.nom)}<i>${esc(v.plaque)}</i></b>`,1)}
  ${fd("Chauffeur",edit?`<input id="tch" value="${esc(b.chauffeur)}" maxlength="60" placeholder="Saisir…">`:`<b>${esc(b.chauffeur)}</b>`,1)}
  ${fd("Copilote",edit?`<input id="tco" value="${esc(b.copilote)}" maxlength="60" placeholder="Saisir…">`:`<b>${esc(b.copilote)}</b>`,1)}</div>
- <table class="ptab"><thead><tr><th>N°</th><th>Arrêt</th><th>Arrivée</th><th>Départ</th><th>Remplissage · sacs</th></tr></thead><tbody>${sec("m","Matin")}${sec("am","Après-midi")}</tbody></table>
- <div class="pft"><div class="psig">Signature du chauffeur</div><div class="pconf">Document confidentiel</div></div></div>`;
+ <div class="pbody"><table class="ptab"><thead><tr><th>N°</th><th>Arrêt</th><th>Arrivée</th><th>Départ</th><th>Remplissage · sacs</th></tr></thead><tbody>${sec("m","Matin")}${sec("am","Après-midi")}</tbody></table>
+ <div class="pft"><div class="psig">Signature du chauffeur</div><div class="pconf">Document confidentiel</div></div></div></div>`;
 }
 
 /* ---- onglet Tournées ---- */
@@ -973,8 +995,18 @@ function tabTour(m){initTour();AD.P=AD.P||[];
   if(a==="print")return imprimer();
  };
 }
+/* Une seule page : l’en-tête garde sa taille, le corps est réduit juste ce qu’il faut */
+function ajuster(z){const pg=z.querySelector(".ppage"),bd=z.querySelector(".pbody");if(!pg||!bd)return 1;
+ z.classList.add("pmesure");pg.classList.remove("pc1");bd.style.zoom=1;
+ /* rapport place disponible / place nécessaire pour le corps de la feuille */
+ const ratio=()=>{const P=pg.getBoundingClientRect(),B=bd.getBoundingClientRect(),T=bd.querySelector(".ptab").getBoundingClientRect(),F=bd.querySelector(".pft").getBoundingClientRect();
+  return (P.bottom-parseFloat(getComputedStyle(pg).paddingBottom)-B.top)/((T.bottom-B.top)+F.height+12);};
+ let r=ratio();
+ if(r<0.85){pg.classList.add("pc1");r=ratio();}   /* très chargée : une seule ligne d’observations, marges réduites */
+ let k=1;for(let i=0;i<8&&r<1;i++){k=Math.max(.4,k*r*0.995);bd.style.zoom=k;r=ratio();}
+ z.classList.remove("pmesure");return k;}
 function imprimer(){let z=$("#pz");if(!z){z=document.createElement("div");z.id="pz";document.body.appendChild(z);}
- z.innerHTML=feuilleHTML(false);document.body.classList.add("tprinting");
+ z.innerHTML=feuilleHTML(false);ajuster(z);document.body.classList.add("tprinting");
  const fin=()=>{document.body.classList.remove("tprinting");window.removeEventListener("afterprint",fin);};
  window.addEventListener("afterprint",fin);setTimeout(()=>window.print(),60);}
 
