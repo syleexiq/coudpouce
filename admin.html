@@ -403,6 +403,18 @@ body.adm #app{position:relative;z-index:1}
 .pedit.ppage{overflow:visible}
 .ptit h1{font-size:26px}.ptit .pkick{font-size:9px}
 
+.apin{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#fff;border:2px solid #111;border-radius:8px;box-sizing:border-box;box-shadow:0 2px 6px rgba(0,0,0,.3);color:#111}
+.apin svg{width:66%;height:66%}
+.apin.sm{width:20px;height:20px;border-width:1.5px;border-radius:5px}
+.admw{position:relative}.aleg{position:absolute;left:12px;top:auto;bottom:22px;z-index:500}
+.apop .leaflet-popup-content{margin:10px 14px;font-size:.85rem;line-height:1.35}.apop .leaflet-popup-content b{font-size:.95rem}
+
+.apin.on{background:#ff5a36;border-color:#ff5a36;color:#fff;transform:scale(1.25)}
+.lsec{margin:22px 0 8px;font-size:1rem;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.lsec span{font-size:.8rem;font-weight:500;color:var(--mut)}
+.lc.asso .lci{display:flex;align-items:center;justify-content:center}
+.lc.asso .lci .apin{position:static;transform:none}
+.lc.asso .lci .apin{width:34px;height:34px}
+
 </style>
 <script>(function(){var p=location.pathname,i=p.search(/\/admin(\/|$)/);var r=i>-1?p.slice(0,i+1):p.replace(/[^/]*$/,"");window.ROOT=r;document.write('<script src="'+r+'config.js"><\/script>');})();</script>
 </head>
@@ -650,7 +662,7 @@ async function adminView(){
  AD.B=D.bornes||[];AD.V=D.vehicules||[];AD.C=null;AD.I=null;AD.R=D.recus||null;
  AD.A=D.associations||[];AD.T=D.tournees||[];AD.P=D.ponctuels||[];AD.cad=D.cadenas||"";
  APP.innerHTML=topbar("Panneau d’administration",DEMO?"Mode démonstration · enregistré sur cet appareil":"",DEMO?"":`<button class="lo noprint" id="logout" type="button">Se déconnecter</button>`)
-  +`<nav class="tabs noprint">${[["bornes","Bornes"],["asso","Associations"],["veh","Véhicules"],["ctl","Contrôles"],["inc","Incidents"],["qr","QR codes"],["tour","Tournées"],["set","Réglages"]].map(([k,t])=>`<button data-tab="${k}" class="${AD.tab===k?"on":""}">${t}${k==="ctl"||k==="inc"?`<span class="nb" id="nb-${k}" hidden></span>`:""}</button>`).join("")}</nav><main id="ad"></main>`;
+  +`<nav class="tabs noprint">${[["bornes","Bornes"],["veh","Véhicules"],["ctl","Contrôles"],["inc","Incidents"],["qr","QR codes"],["tour","Tournées"],["set","Réglages"]].map(([k,t])=>`<button data-tab="${k}" class="${AD.tab===k?"on":""}">${t}${k==="ctl"||k==="inc"?`<span class="nb" id="nb-${k}" hidden></span>`:""}</button>`).join("")}</nav><main id="ad"></main>`;
  const lo=$("#logout");if(lo)lo.onclick=async()=>{try{await post({action:"logout",token:TOK()})}catch(e){}SS.del("tok");loginView();};
  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{AD.tab=b.dataset.tab;document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));tab();nbMaj();});
  nbMaj();tab();
@@ -674,32 +686,42 @@ async function persist(kind,msgEl){
 }
 /* ---- Bornes ---- */
 function tabBornes(m){
- m.innerHTML=`<div id="admap"></div><div class="wrap">
- <div id="bl"><div class="row2"><div><b class="big" id="cnt"></b></div><button class="btn pri inl" data-a="new" type="button">+ Ajouter une borne</button></div>
+ m.innerHTML=`<div class="admw"><div id="admap"></div>${(AD.A||[]).some(x=>x.lat!=null&&x.lat!=="")?`<div class="mlegend aleg"><span><span class="pin"><svg viewBox="0 0 24 24">${BIN.replace(/^<svg[^>]*>|<\/svg>$/g,"")}</svg></span>Borne</span><span><span class="apin sm">${ASSO_IC}</span>Association</span></div>`:""}</div><div class="wrap">
+ <div id="bl"><div class="row2"><div><b class="big" id="cnt"></b></div><div class="row" style="margin:0"><button class="btn pri inl" data-a="new" type="button">+ Ajouter une borne</button><button class="btn sec inl" data-a="anew" type="button">+ Ajouter une association</button></div></div>
  <input type="search" id="q" placeholder="Rechercher un lieu ou une adresse"><div id="list"></div>
  <div class="row"><button class="chip" data-a="exp" type="button">Exporter (CSV)</button><label class="chip">Importer (CSV)<input type="file" id="imp" accept=".csv,text/csv" hidden></label><a class="chip" href="${ROOT}" target="_blank" rel="noopener">Voir la carte publique</a></div><p class="msg" id="msg"></p></div>
  <div id="bf" hidden><h2 id="ft">Ajouter une borne</h2><div class="note">Touchez la carte pour placer la borne, ou utilisez votre position devant la borne.</div>
- <label class="f">Nom du lieu</label><input type="text" id="f-nom"><label class="f">Adresse</label><input type="text" id="f-adr"><label class="f">Commentaire d’emplacement</label><input type="text" id="f-com">
+ <label class="f">Nom du lieu</label><input type="text" id="f-nom"><label class="f">Adresse</label><input type="text" id="f-adr"><label class="f" id="f-coml">Commentaire d’emplacement</label><input type="text" id="f-com"><div id="f-asso" hidden><div class="g2"><div><label class="f">Contact</label><input type="text" id="f-contact" maxlength="80"></div><div><label class="f">Téléphone</label><input type="text" id="f-tel" maxlength="30" inputmode="tel"></div></div></div>
  <div class="g2"><div><label class="f">Latitude</label><input type="text" id="f-lat" inputmode="decimal"></div><div><label class="f">Longitude</label><input type="text" id="f-lng" inputmode="decimal"></div></div>
  <div class="row"><button class="chip" data-a="geo" type="button">Utiliser ma position</button></div>
- <label class="f">Photo de la borne (facultatif)</label><input type="hidden" id="f-photo">
+ <div id="f-bonly"><label class="f">Photo de la borne (facultatif)</label><input type="hidden" id="f-photo">
  <div class="bph"><img id="f-phimg" alt="Photo de la borne" hidden><div><div class="row" style="margin-top:0"><label class="chip">Choisir une photo<input type="file" id="f-phfile" accept="image/*" hidden></label><button class="chip dg" data-a="phrm" id="f-phrm" type="button" hidden>Retirer</button></div><p class="hint" id="f-phst" style="margin:8px 0 0">Prise de préférence en format vertical, avec la borne bien visible dans son décor.</p></div></div>
- <label class="chk"><input type="checkbox" id="f-actif" checked> Borne active (visible sur la carte)</label><p class="err" id="fmsg"></p>
+ <label class="chk"><input type="checkbox" id="f-actif" checked> Borne active (visible sur la carte)</label></div><p class="err" id="fmsg"></p>
  <div class="row"><button class="btn pri inl" data-a="save" type="button">Enregistrer</button><button class="btn sec inl" data-a="cancel" type="button">Annuler</button></div></div></div>`;
  if(typeof L==="undefined"){$("#admap").innerHTML='<p class="pad">La carte ne peut pas se charger (connexion).</p>';}
  else{const map=window.__map=L.map("admap");tiles(map);AD.layer=L.layerGroup().addTo(map);map.on("click",e=>{if(!$("#bf").hidden)setC(e.latlng.lat,e.latlng.lng);});}
  const msg=$("#msg");
  const draw=fit=>{const map=window.__map;
-  if(map){AD.layer.clearLayers();AD.B.forEach(b=>{if(!isFinite(b.lat))return;const on=b.id===AD.sel;L.marker([b.lat,b.lng],{icon:isShop(b)?shopIcon(on,!b.actif):icon(on?"on":(b.actif?"":"off"),on?40:28),zIndexOffset:on?1000:(isShop(b)?500:0)}).addTo(AD.layer).on("click",()=>{if(!$("#bf").hidden)return;AD.sel=b.id;draw();const c=document.getElementById("c-"+b.id);c&&c.scrollIntoView({behavior:"smooth",block:"center"});});});
+  if(map){AD.layer.clearLayers();
+   /* associations : seulement sur cette carte (jamais sur la carte publique), nom et adresse au clic */
+   (AD.A||[]).forEach(x=>{if(!isFinite(x.lat)||x.lat==null||x.lat==="")return;L.marker([+x.lat,+x.lng],{icon:L.divIcon({className:"",html:`<div class="apin${("a:"+x.id)===AD.sel?" on":""}">${ASSO_IC}</div>`,iconSize:[28,28],iconAnchor:[14,14]}),zIndexOffset:-100})
+    .addTo(AD.layer).bindPopup(`<b>${esc(x.nom)}</b><br>${esc(x.adr)}`,{closeButton:false,className:"apop"});});AD.B.forEach(b=>{if(!isFinite(b.lat))return;const on=b.id===AD.sel;L.marker([b.lat,b.lng],{icon:isShop(b)?shopIcon(on,!b.actif):icon(on?"on":(b.actif?"":"off"),on?40:28),zIndexOffset:on?1000:(isShop(b)?500:0)}).addTo(AD.layer).on("click",()=>{if(!$("#bf").hidden)return;AD.sel=b.id;draw();const c=document.getElementById("c-"+b.id);c&&c.scrollIntoView({behavior:"smooth",block:"center"});});});
    if(fit&&AD.B.length)map.fitBounds(AD.B.map(b=>[b.lat,b.lng]),{padding:[30,30],maxZoom:15});else if(!AD.B.length)map.setView([51.0343,2.3768],12);}
-  const a=AD.B.filter(b=>b.actif&&!isShop(b)).length,s=AD.B.filter(isShop).length,h=AD.B.filter(b=>!b.actif).length;$("#cnt").textContent=a+" borne"+(a>1?"s":"")+" active"+(a>1?"s":"")+(s?" · "+s+" boutique"+(s>1?"s":""):"")+(h?" · "+h+" masquée"+(h>1?"s":""):"");
+  const a=AD.B.filter(b=>b.actif&&!isShop(b)).length,s=AD.B.filter(isShop).length,h=AD.B.filter(b=>!b.actif).length;$("#cnt").textContent=a+" borne"+(a>1?"s":"")+" active"+(a>1?"s":"")+(s?" · "+s+" boutique"+(s>1?"s":""):"")+(h?" · "+h+" masquée"+(h>1?"s":""):"")+((AD.A||[]).length?" · "+AD.A.length+" association"+(AD.A.length>1?"s":""):"");
   const q=$("#q").value.trim().toLowerCase(),it=AD.B.filter(b=>!q||(b.nom+" "+b.adr).toLowerCase().includes(q));
   $("#list").innerHTML=it.length?it.map(b=>`<div class="lc ${b.id===AD.sel?"sel":""} ${b.actif?"":"off"}" id="c-${esc(b.id)}"><div class="lci">${BIN}</div><div class="lct"><b>${esc(b.nom)}</b>${isShop(b)?'<span class="tag shop">Boutique</span>':""}${b.actif?"":'<span class="tag">Masquée</span>'}<small>${esc(b.adr)}</small><small class="mut">${esc(b.com)}</small><div class="row"><button class="chip" data-a="see" data-id="${esc(b.id)}" type="button">Voir</button><button class="chip" data-a="edit" data-id="${esc(b.id)}" type="button">Modifier</button><button class="chip" data-a="tog" data-id="${esc(b.id)}" type="button">${b.actif?"Masquer":"Réactiver"}</button><button class="chip dg" data-a="del" data-id="${esc(b.id)}" type="button">Supprimer</button></div></div></div>`).join(""):'<p class="mut">Aucune borne.</p>';
+  const ia=(AD.A||[]).filter(x=>!q||(x.nom+" "+x.adr).toLowerCase().includes(q));
+  $("#list").innerHTML+=ia.length?`<h3 class="lsec">Associations <span>${ia.length} · réservées aux tournées, absentes de la carte publique</span></h3>`+ia.map(x=>`<div class="lc asso ${("a:"+x.id)===AD.sel?"sel":""}" id="c-a-${esc(x.id)}"><div class="lci"><span class="apin">${ASSO_IC}</span></div><div class="lct"><b>${esc(x.nom)}</b><span class="tag">Association</span><small>${esc(x.adr)}</small>${x.contact||x.tel?`<small class="mut">${esc([x.contact,x.tel].filter(Boolean).join(" · "))}</small>`:""}${x.consignes?`<small class="mut">${esc(x.consignes)}</small>`:""}<div class="row">${isFinite(x.lat)&&x.lat!==""&&x.lat!=null?`<button class="chip" data-a="asee" data-id="${esc(x.id)}" type="button">Voir</button>`:""}<button class="chip" data-a="aedit" data-id="${esc(x.id)}" type="button">Modifier</button><button class="chip dg" data-a="adel" data-id="${esc(x.id)}" type="button">Supprimer</button></div></div></div>`).join(""):"";
  };
- const setT=(la,ln)=>{const map=window.__map;if(!map||isNaN(la)||isNaN(ln))return;if(AD.tmp)AD.tmp.setLatLng([la,ln]);else AD.tmp=L.marker([la,ln],{icon:icon("on",40)}).addTo(map);};
+ const setT=(la,ln)=>{const map=window.__map;if(!map||isNaN(la)||isNaN(ln))return;if(AD.tmp)AD.tmp.setLatLng([la,ln]);else AD.tmp=L.marker([la,ln],{icon:AD.fk==="a"?L.divIcon({className:"",html:`<div class="apin on">${ASSO_IC}</div>`,iconSize:[30,30],iconAnchor:[15,15]}):icon("on",40)}).addTo(map);};
  const setC=(la,ln)=>{$("#f-lat").value=(+la).toFixed(6);$("#f-lng").value=(+ln).toFixed(6);setT(+la,+ln);};
- const open=b=>{AD.edit=b?b.id:"new";$("#ft").textContent=b?"Modifier la borne":"Ajouter une borne";
-  [["nom","nom"],["adr","adr"],["com","com"],["lat","lat"],["lng","lng"],["photo","photo"]].forEach(([i,k])=>$("#f-"+i).value=b?(b[k]??""):"");
+ const open=(b,k)=>{k=k||"b";if(AD.tmp&&window.__map){window.__map.removeLayer(AD.tmp);AD.tmp=null;}AD.fk=k;AD.edit=b?b.id:"new";const as=k==="a";
+  $("#ft").textContent=as?(b?"Modifier l’association":"Ajouter une association"):(b?"Modifier la borne":"Ajouter une borne");
+  $("#bf .note").textContent=as?"Touchez la carte pour placer l’association. Elle sert aux tournées et n’apparaît jamais sur la carte publique.":"Touchez la carte pour placer la borne, ou utilisez votre position devant la borne.";
+  $("#f-coml").textContent=as?"Consignes (accès, horaires, interphone…)":"Commentaire d’emplacement";$("#f-asso").hidden=!as;$("#f-bonly").hidden=as;
+  if(as){[["nom","nom"],["adr","adr"],["com","consignes"],["lat","lat"],["lng","lng"],["contact","contact"],["tel","tel"]].forEach(([i,kk])=>$("#f-"+i).value=b?(b[kk]??""):"");$("#f-photo").value="";$("#fmsg").textContent="";$("#bl").hidden=true;$("#bf").hidden=false;
+   if(b&&isFinite(b.lat)&&b.lat!==""&&window.__map){setT(+b.lat,+b.lng);window.__map.flyTo([+b.lat,+b.lng],17);}window.scrollTo(0,0);return;}
+  AD.fk="b";[["nom","nom"],["adr","adr"],["com","com"],["lat","lat"],["lng","lng"],["photo","photo"]].forEach(([i,k])=>$("#f-"+i).value=b?(b[k]??""):"");
   $("#f-actif").checked=b?b.actif:true;$("#fmsg").textContent="";$("#bl").hidden=true;$("#bf").hidden=false;showPh();$("#f-phst").textContent="Prise de préférence en format vertical, avec la borne bien visible dans son décor.";
   if(b&&window.__map){setT(b.lat,b.lng);window.__map.flyTo([b.lat,b.lng],17);}window.scrollTo(0,0);};
  const close=()=>{AD.edit=null;if(AD.tmp&&window.__map){window.__map.removeLayer(AD.tmp);}AD.tmp=null;$("#bf").hidden=true;$("#bl").hidden=false;draw();};
@@ -714,12 +736,24 @@ function tabBornes(m){
   catch(x){if(x.message!=="session")st.textContent="La photo n’a pas pu être envoyée. Réessayez.";}};
  m.onclick=async e=>{const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a,id=t.dataset.id,b=AD.B.find(x=>x.id===id);
   if(a==="phrm"){$("#f-photo").value="";showPh();$("#f-phst").textContent="Photo retirée. Pensez à enregistrer la borne.";return;}
+  const ax=(AD.A||[]).find(x=>x.id===id);
+  if(a==="anew")return open(null,"a");if(a==="aedit")return open(ax,"a");
+  if(a==="asee"){AD.sel="a:"+id;draw();window.__map&&window.__map.flyTo([+ax.lat,+ax.lng],17);window.scrollTo({top:0,behavior:"smooth"});return;}
+  if(a==="adel"){if(delId===id&&Date.now()-delT<4000){const L=AD.A.filter(x=>x.id!==id);delId=null;try{const j=await ADM.save("associations",L);if(!j.ok)throw 0;AD.A=j.associations||L;msg.textContent="Association supprimée.";}catch(x){if(x&&x.message==="session")return;msg.textContent="Échec de la suppression.";}draw();}
+   else{delId=id;delT=Date.now();t.textContent="Confirmer ?";setTimeout(()=>{if(t.isConnected&&delId===id)t.textContent="Supprimer"},4000);}return;}
   if(a==="new")open();else if(a==="edit")open(b);
   else if(a==="see"){AD.sel=id;draw();window.__map&&window.__map.flyTo([b.lat,b.lng],17);window.scrollTo({top:0,behavior:"smooth"});}
   else if(a==="tog"){b.actif=!b.actif;draw();persist("bornes",msg);}
   else if(a==="del"){if(delId===id&&Date.now()-delT<4000){AD.B=AD.B.filter(x=>x.id!==id);delId=null;draw();persist("bornes",msg);}else{delId=id;delT=Date.now();t.textContent="Confirmer ?";setTimeout(()=>{if(t.isConnected&&delId===id)t.textContent="Supprimer"},4000);}}
   else if(a==="cancel")close();
   else if(a==="geo"){if(!navigator.geolocation){$("#fmsg").textContent="Position indisponible sur cet appareil.";return;}navigator.geolocation.getCurrentPosition(p=>{setC(p.coords.latitude,p.coords.longitude);window.__map&&window.__map.flyTo([p.coords.latitude,p.coords.longitude],18);$("#fmsg").textContent="";},()=>{$("#fmsg").textContent="Position refusée ou indisponible (la page doit être en https).";},{enableHighAccuracy:true});}
+  else if(a==="save"&&AD.fk==="a"){const la=parseFloat($("#f-lat").value.replace(",",".")),ln=parseFloat($("#f-lng").value.replace(",",".")),nom=$("#f-nom").value.trim();
+   if(!nom){$("#fmsg").textContent="Le nom de l’association est obligatoire.";return;}
+   if(isNaN(la)||isNaN(ln)||Math.abs(la)>90||Math.abs(ln)>180){$("#fmsg").textContent="Placez l’association sur la carte ou saisissez des coordonnées valides.";return;}
+   const L=(AD.A||[]).slice(),o={nom,adr:$("#f-adr").value.trim(),consignes:$("#f-com").value.trim(),contact:$("#f-contact").value.trim(),tel:$("#f-tel").value.trim(),lat:la,lng:ln};
+   if(AD.edit==="new"){let s=slug(nom)||"asso",k=2;while(L.some(x=>x.id===s))s=(slug(nom)||"asso")+"-"+k++;o.id=s;L.push(o);}else{o.id=AD.edit;const i=L.findIndex(x=>x.id===AD.edit);if(i>-1)L[i]=o;else L.push(o);}
+   t.disabled=true;try{const j=await ADM.save("associations",L);if(!j.ok)throw 0;AD.A=j.associations||L;AD.sel="a:"+o.id;t.disabled=false;close();window.__map&&window.__map.flyTo([la,ln],16);msg.textContent="Association enregistrée.";}
+   catch(x){t.disabled=false;if(x&&x.message==="session")return;$("#fmsg").textContent="Échec de l’enregistrement.";}}
   else if(a==="save"){const la=parseFloat($("#f-lat").value.replace(",",".")),ln=parseFloat($("#f-lng").value.replace(",",".")),nom=$("#f-nom").value.trim();
    if(!nom){$("#fmsg").textContent="Le nom du lieu est obligatoire.";return;}
    if(isNaN(la)||isNaN(ln)||Math.abs(la)>90||Math.abs(ln)>180){$("#fmsg").textContent="Placez la borne sur la carte ou saisissez des coordonnées valides.";return;}
@@ -907,9 +941,9 @@ const LOGO_SVG='<svg viewBox="0 0 160 129" aria-hidden="true"><path fill-rule="e
 /* ===== Tournées : on travaille directement sur la feuille ===== */
 const ASSO_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
 const JOURS=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
-const DEMO_A=[{id:"foyer-les-tilleuls",nom:"Foyer Les Tilleuls",adr:"12 rue des Tilleuls, 59140 Dunkerque",contact:"Mme Martin",tel:"03 28 00 00 01",consignes:"Sonner à l’accueil"},
- {id:"association-solidarite-malo",nom:"Association Solidarité Malo",adr:"5 avenue Faidherbe, 59240 Malo-les-Bains",contact:"M. Durand",tel:"03 28 00 00 02",consignes:""},
- {id:"residence-le-phare",nom:"Résidence Le Phare",adr:"8 digue de Mer, 59240 Malo-les-Bains",contact:"Accueil",tel:"03 28 00 00 03",consignes:""}];
+const DEMO_A=[{id:"foyer-les-tilleuls",nom:"Foyer Les Tilleuls",adr:"12 rue des Tilleuls, 59140 Dunkerque",contact:"Mme Martin",tel:"03 28 00 00 01",consignes:"Sonner à l’accueil",lat:51.0302,lng:2.3655},
+ {id:"association-solidarite-malo",nom:"Association Solidarité Malo",adr:"5 avenue Faidherbe, 59240 Malo-les-Bains",contact:"M. Durand",tel:"03 28 00 00 02",consignes:"",lat:51.0466,lng:2.3988},
+ {id:"residence-le-phare",nom:"Résidence Le Phare",adr:"8 digue de Mer, 59240 Malo-les-Bains",contact:"Accueil",tel:"03 28 00 00 03",consignes:"",lat:51.0523,lng:2.4129}];
 const demoA=()=>LS.get("demo_a")||DEMO_A;
 const demoT=()=>LS.get("demo_t")||[{jour:1,tournee:1,veh:"renault-trafic",chauffeur:"Paul",copilote:"",matin:["b:place-jean-bart","b:gare-de-dunkerque","a:foyer-les-tilleuls"],am:["b:malo-les-bains-front-de-mer","a:association-solidarite-malo","b:rosendael"]},
  {jour:1,tournee:2,veh:"fiat-ducato",chauffeur:"",copilote:"",matin:["b:port-de-plaisance","b:petite-synthe"],am:["b:grande-synthe","b:saint-pol-sur-mer"]}];
@@ -961,7 +995,7 @@ function feuilleHTML(edit){
   const k=AD.addk||"b",opts=k==="b"?AD.B.filter(x=>x.type!=="boutique"):k==="a"?(AD.A||[]):null,pc=!!AD.addpon;
   const champ=k==="o"?`<input id="tautre" maxlength="120" placeholder="Intitulé : récupération chez un particulier, dépôt en déchetterie…"><input id="tadr" maxlength="160" placeholder="Lieu ou adresse (facultatif)">`
    :opts.length?`<select id="tlieu">${opts.map(x=>`<option value="${k}:${esc(x.id)}">${esc(x.nom)}</option>`).join("")}</select>`
-   :`<p class="hint">${k==="a"?"Aucune association : ajoutez-en dans l’onglet Associations.":"Aucune borne."}</p>`;
+   :`<p class="hint">${k==="a"?"Aucune association : ajoutez-en dans l’onglet Bornes.":"Aucune borne."}</p>`;
   return `<tr class="padd"><td></td><td colspan="4"><div class="ppop"><div class="pseg">${[["b","Borne"],["a","Association"],["o","Autre"]].map(([x,l])=>`<button data-a="addk" data-k="${x}" class="${k===x?"on":""}" type="button">${l}</button>`).join("")}</div>
   ${champ}<label class="ppc"><input type="checkbox" id="tpon" ${pc?"checked":""}> Ponctuel : seulement ce ${JOURS[AD.tj].toLowerCase()}</label>
   <input id="tmotif" maxlength="200" placeholder="Motif du ponctuel : borne signalée pleine…" ${pc?"":"hidden"}><p class="perr" id="taerr"></p>
