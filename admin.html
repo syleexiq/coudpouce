@@ -385,6 +385,8 @@ details.ctl.new .cdate b::after{content:"Nouveau";display:inline-block;margin-le
 .pc1 .phh{height:22px}.pc1 .psb{height:22px}
 .pc1 .psig{height:14mm}
 
+#tsub:empty{display:none}
+
 </style>
 <script>(function(){var p=location.pathname,i=p.search(/\/admin(\/|$)/);var r=i>-1?p.slice(0,i+1):p.replace(/[^/]*$/,"");window.ROOT=r;document.write('<script src="'+r+'config.js"><\/script>');})();</script>
 </head>
@@ -626,13 +628,13 @@ const ADM={
 };
 async function adminView(){
  if(!DEMO&&!TOK())return loginView();
- APP.innerHTML=topbar("Administration","Chargement…")+'<div class="pad">Chargement…</div>';
- let D;try{D=await ADM.load();}catch(e){if(e.message!=="session")APP.innerHTML=topbar("Administration")+'<p class="pad">Impossible de charger les données. Vérifiez la connexion.</p>';return;}
- if(!D.ok){APP.innerHTML=topbar("Administration")+'<p class="pad">Le serveur a refusé la demande.</p>';return;}
+ APP.innerHTML=topbar("Panneau d’administration","Chargement…")+'<div class="pad">Chargement…</div>';
+ let D;try{D=await ADM.load();}catch(e){if(e.message!=="session")APP.innerHTML=topbar("Panneau d’administration")+'<p class="pad">Impossible de charger les données. Vérifiez la connexion.</p>';return;}
+ if(!D.ok){APP.innerHTML=topbar("Panneau d’administration")+'<p class="pad">Le serveur a refusé la demande.</p>';return;}
  AD.B=D.bornes||[];AD.V=D.vehicules||[];AD.C=null;AD.I=null;AD.R=D.recus||null;
  AD.A=D.associations||[];AD.T=D.tournees||[];AD.P=D.ponctuels||[];AD.cad=D.cadenas||"";
- APP.innerHTML=topbar("Administration",DEMO?"Mode démonstration · enregistré sur cet appareil":"Coud’pouce · bornes et véhicules",DEMO?"":`<button class="lo noprint" id="logout" type="button">Se déconnecter</button>`)
-  +`<nav class="tabs noprint">${[["bornes","Bornes"],["asso","Associations"],["veh","Véhicules"],["tour","Tournées"],["ctl","Contrôles"],["inc","Incidents"],["qr","QR codes"],["set","Réglages"]].map(([k,t])=>`<button data-tab="${k}" class="${AD.tab===k?"on":""}">${t}${k==="ctl"||k==="inc"?`<span class="nb" id="nb-${k}" hidden></span>`:""}</button>`).join("")}</nav><main id="ad"></main>`;
+ APP.innerHTML=topbar("Panneau d’administration",DEMO?"Mode démonstration · enregistré sur cet appareil":"",DEMO?"":`<button class="lo noprint" id="logout" type="button">Se déconnecter</button>`)
+  +`<nav class="tabs noprint">${[["bornes","Bornes"],["asso","Associations"],["veh","Véhicules"],["ctl","Contrôles"],["inc","Incidents"],["qr","QR codes"],["tour","Tournées"],["set","Réglages"]].map(([k,t])=>`<button data-tab="${k}" class="${AD.tab===k?"on":""}">${t}${k==="ctl"||k==="inc"?`<span class="nb" id="nb-${k}" hidden></span>`:""}</button>`).join("")}</nav><main id="ad"></main>`;
  const lo=$("#logout");if(lo)lo.onclick=async()=>{try{await post({action:"logout",token:TOK()})}catch(e){}SS.del("tok");loginView();};
  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{AD.tab=b.dataset.tab;document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));tab();nbMaj();});
  nbMaj();tab();
@@ -640,7 +642,7 @@ async function adminView(){
 }
 function loginView(note){
  cleanup();
- APP.innerHTML=topbar("Administration")+`<form class="login" id="lg"><h2>Accès réservé</h2><p class="hint">${esc(note||"Saisissez le code d’accès de l’association.")}</p><input type="password" id="pin" autocomplete="current-password" placeholder="Code d’accès"><div class="err" id="lerr"></div><button class="btn" type="submit">Entrer</button></form>`;
+ APP.innerHTML=topbar("Panneau d’administration")+`<form class="login" id="lg"><h2>Accès réservé</h2><p class="hint">${esc(note||"Saisissez le code d’accès de l’association.")}</p><input type="password" id="pin" autocomplete="current-password" placeholder="Code d’accès"><div class="err" id="lerr"></div><button class="btn" type="submit">Entrer</button></form>`;
  $("#lg").onsubmit=async e=>{e.preventDefault();const p=$("#pin").value;if(!p){$("#lerr").textContent="Saisissez le code.";return;}
   $("#lerr").textContent="";
   try{const j=await post({action:"login",code:p});
