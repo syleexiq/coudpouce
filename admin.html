@@ -415,6 +415,27 @@ body.adm #app{position:relative;z-index:1}
 .lc.asso .lci .apin{position:static;transform:none}
 .lc.asso .lci .apin{width:34px;height:34px}
 
+.pedit .pn{position:relative}
+.pgrip{position:absolute;left:-34px;top:50%;transform:translateY(-50%);width:30px;height:44px;border:0;background:none;border-radius:8px;cursor:grab;touch-action:none;padding:0;display:flex;align-items:center;justify-content:center;opacity:.45}
+.pgrip i{width:10px;height:18px;background:radial-gradient(circle,#111 1.6px,transparent 2px) 0 0/5px 6px}
+.pm:hover .pgrip,.pgrip:focus-visible{opacity:1;background:#f1eee8}
+@media(hover:none){.pgrip{opacity:.8}}
+@media(hover:hover){.pedit tr[data-it]:not(.poff),.pedit tr[data-suite]{cursor:grab;user-select:none}}
+.pdrag>td{background:#fff3ee!important;opacity:.45}.pdrag.psup>td{background:#fbe3df!important;opacity:.25}
+body.tdragging,body.tdragging *{cursor:grabbing!important;user-select:none!important}
+body.tdragging .pctl{opacity:0!important}
+.tfant{position:fixed;left:0;top:0;z-index:2000;pointer-events:none;display:flex;align-items:center;gap:9px;max-width:300px;background:#fff;border:2px solid #111;border-radius:12px;padding:10px 16px 10px 12px;box-shadow:0 14px 34px rgba(0,0,0,.28);font-size:14px}
+.tfant.sup{border-color:#c0391b;color:#c0391b}
+.tzone{position:fixed;left:0;right:0;bottom:0;z-index:1500;display:flex;gap:10px;justify-content:center;padding:14px 14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(249,248,244,.96) 30%);pointer-events:none;animation:tzin .16s ease-out}
+.tzone>div{flex:1;max-width:330px;border:2px dashed #c0391b;border-radius:16px;background:#fff;color:#c0391b;text-align:center;padding:13px 10px}
+.tzone b{display:block;font-size:14.5px}
+.tzone .on{background:#c0391b;color:#fff;border-style:solid}
+@keyframes tzin{from{transform:translateY(100%)}to{transform:none}}
+#tundo{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);z-index:1400;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 28px);box-sizing:border-box;background:#111;color:#fff;border-radius:99px;padding:11px 12px 11px 20px;font-size:14px;font-weight:600;opacity:0;visibility:hidden;transition:transform .2s,opacity .2s,visibility .2s}
+#tundo.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+#tundo button{border:0;border-radius:99px;background:#fff;color:#111;font:inherit;font-weight:800;padding:7px 15px;cursor:pointer}
+@media(max-width:560px){.tzone>div{display:flex;align-items:center;justify-content:center;min-height:46px}}
+
 </style>
 <script>(function(){var p=location.pathname,i=p.search(/\/admin(\/|$)/);var r=i>-1?p.slice(0,i+1):p.replace(/[^/]*$/,"");window.ROOT=r;document.write('<script src="'+r+'config.js"><\/script>');})();</script>
 </head>
@@ -982,28 +1003,30 @@ function feuilleHTML(edit){
  const BX=["0 %","25 %","50 %","75 %","Plein"].map(l=>`<span class="pbx"><em></em>${l}</span>`).join("");
  const ctl=h=>edit?`<div class="pctl">${h}</div>`:"";
  const ligne=(ref,mo,o)=>{const L=lieu(ref);if(!L)return "";const pon=o.pon;
-  if(o.off)return edit?`<tr class="pm poff"><td class="pn"></td><td class="pb" colspan="4"><b><span class="pi">${icone(L.k)}</span>${esc(L.nom)}</b><small>Retiré pour ce jour : n’apparaîtra pas à l’impression</small>${ctl(`<button class="plk" data-a="back" data-r="${esc(ref)}" type="button">Rétablir</button>`)}</td></tr>`:"";
-  n++;const c=pon?" pon":"",conf=edit&&AD.rm===mo+"|"+ref;
+  if(o.off)return edit?`<tr class="pm poff" data-it="b|${esc(ref)}"><td class="pn"></td><td class="pb" colspan="4"><b><span class="pi">${icone(L.k)}</span>${esc(L.nom)}</b><small>Retiré pour ce jour : n’apparaîtra pas à l’impression</small>${ctl(`<button class="plk" data-a="back" data-r="${esc(ref)}" type="button">Rétablir</button>`)}</td></tr>`:"";
+  n++;const c=pon?" pon":"";
   const btn=pon?`<button class="px" data-a="pdel" data-i="${o.i}" title="Retirer" type="button">✕</button>`
-   :`<button data-a="up" data-m="${mo}" data-i="${o.i}" ${o.i===0?"disabled":""} title="Monter" type="button">↑</button><button data-a="dn" data-m="${mo}" data-i="${o.i}" ${o.last?"disabled":""} title="Descendre" type="button">↓</button><button class="px" data-a="rm" data-m="${mo}" data-r="${esc(ref)}" title="Retirer" type="button">✕</button>`;
-  return `<tr class="pm${c}${conf?" pconf":""}"><td class="pn" rowspan="2">${n}</td><td class="pb"><b><span class="pi">${icone(L.k)}</span>${esc(L.nom)}${pon?'<span class="ptag">Ponctuel</span>':""}</b>${L.adr||L.k!=="o"?`<small>${L.k==="a"?"Association · ":""}${esc(L.adr)}</small>`:""}${pon&&pon.motif?`<div class="pcom">Motif : ${esc(pon.motif)}</div>`:""}
-  ${conf?`<div class="prm"><label><input type="checkbox" id="trmpon"> Ponctuel : seulement ce ${JOURS[AD.tj].toLowerCase()}</label><button data-a="rmok" data-m="${mo}" data-r="${esc(ref)}" type="button">Retirer</button><button class="plk" data-a="rmno" type="button">Annuler</button></div>`:""}</td>
-  <td class="pt"><span class="phh"></span></td><td class="pt"><span class="phh"></span></td><td class="pf">${L.k==="b"?BX:L.k==="a"?'<span class="psacs">Nombre de sacs<span class="psb"></span></span>':'<span class="pbx pfait"><em></em>Fait</span>'}${conf?"":ctl(btn)}</td></tr>
-  <tr class="po${c}"><td colspan="4"><span class="pol">Observations</span><span class="pli"></span><span class="pli l2"></span></td></tr>`;};
+   :`<button class="px" data-a="rm" data-m="${mo}" data-r="${esc(ref)}" title="Retirer" type="button">✕</button>`;
+  const it=edit?` data-it="${pon?"p|"+o.i:"b|"+esc(ref)}"`:"",grip=edit?`<button class="pgrip" type="button" aria-label="Déplacer ${esc(L.nom)} (glisser, ou flèches haut et bas)" title="Glisser pour déplacer ou retirer"><i></i></button>`:"";
+  return `<tr class="pm${c}"${it}><td class="pn" rowspan="2">${grip}<span class="pnum">${n}</span></td><td class="pb"><b><span class="pi">${icone(L.k)}</span>${esc(L.nom)}${pon?'<span class="ptag">Ponctuel</span>':""}</b>${L.adr||L.k!=="o"?`<small>${L.k==="a"?"Association · ":""}${esc(L.adr)}</small>`:""}${pon&&pon.motif?`<div class="pcom">Motif : ${esc(pon.motif)}</div>`:""}</td>
+  <td class="pt"><span class="phh"></span></td><td class="pt"><span class="phh"></span></td><td class="pf">${L.k==="b"?BX:L.k==="a"?'<span class="psacs">Nombre de sacs<span class="psb"></span></span>':'<span class="pbx pfait"><em></em>Fait</span>'}${ctl(btn)}</td></tr>
+  <tr class="po${c}"${edit?" data-suite":""}><td colspan="4"><span class="pol">Observations</span><span class="pli"></span><span class="pli l2"></span></td></tr>`;};
  const ajout=mo=>{if(!edit)return "";
-  if(AD.add!==mo)return `<tr class="padd"><td></td><td colspan="4"><button class="paddb" data-a="add" data-m="${mo}" type="button">+ Ajouter ${mo==="m"?"le matin":"l’après-midi"}</button></td></tr>`;
+  if(AD.add!==mo)return `<tr class="padd" data-fin="${mo}"><td></td><td colspan="4"><button class="paddb" data-a="add" data-m="${mo}" type="button">+ Ajouter ${mo==="m"?"le matin":"l’après-midi"}</button></td></tr>`;
   const k=AD.addk||"b",opts=k==="b"?AD.B.filter(x=>x.type!=="boutique"):k==="a"?(AD.A||[]):null,pc=!!AD.addpon;
   const champ=k==="o"?`<input id="tautre" maxlength="120" placeholder="Intitulé : récupération chez un particulier, dépôt en déchetterie…"><input id="tadr" maxlength="160" placeholder="Lieu ou adresse (facultatif)">`
    :opts.length?`<select id="tlieu">${opts.map(x=>`<option value="${k}:${esc(x.id)}">${esc(x.nom)}</option>`).join("")}</select>`
    :`<p class="hint">${k==="a"?"Aucune association : ajoutez-en dans l’onglet Bornes.":"Aucune borne."}</p>`;
-  return `<tr class="padd"><td></td><td colspan="4"><div class="ppop"><div class="pseg">${[["b","Borne"],["a","Association"],["o","Autre"]].map(([x,l])=>`<button data-a="addk" data-k="${x}" class="${k===x?"on":""}" type="button">${l}</button>`).join("")}</div>
+  return `<tr class="padd" data-fin="${mo}"><td></td><td colspan="4"><div class="ppop"><div class="pseg">${[["b","Borne"],["a","Association"],["o","Autre"]].map(([x,l])=>`<button data-a="addk" data-k="${x}" class="${k===x?"on":""}" type="button">${l}</button>`).join("")}</div>
   ${champ}<label class="ppc"><input type="checkbox" id="tpon" ${pc?"checked":""}> Ponctuel : seulement ce ${JOURS[AD.tj].toLowerCase()}</label>
   <input id="tmotif" maxlength="200" placeholder="Motif du ponctuel : borne signalée pleine…" ${pc?"":"hidden"}><p class="perr" id="taerr"></p>
   <div class="ppb"><button class="po1" data-a="addok" type="button">Ajouter</button><button class="plk" data-a="addno" type="button">Annuler</button></div></div></td></tr>`;};
  const sec=(mo,t)=>{const L=(mo==="m"?b.matin:b.am).filter(r=>lieu(r));
-  const rows=L.map((r,i)=>ligne(r,mo,{off:p.retraits.includes(r),i,last:i===L.length-1})).join("")+p.ajouts.map((a,i)=>a.moment===mo?ligne(a.ref,mo,{pon:a,i}):"").join("");
+  /* les ponctuels se placent où l’on veut : pos = nombre d’arrêts habituels qui les précèdent (sans pos : à la fin) */
+  const A=p.ajouts.map((a,i)=>({a,i})).filter(x=>x.a.moment===mo),pl=x=>x.a.pos==null?L.length:Math.min(x.a.pos,L.length);let rows="";
+  for(let i=0;i<=L.length;i++){A.filter(x=>pl(x)===i).forEach(x=>rows+=ligne(x.a.ref,mo,{pon:x.a,i:x.i}));if(i<L.length)rows+=ligne(L[i],mo,{off:p.retraits.includes(L[i]),i});}
   if(!edit&&!rows.replace(/\s/g,""))return "";
-  return `<tr class="psec"><td colspan="5"><span>${t}</span></td></tr>${rows}${ajout(mo)}`;};
+  return `<tr class="psec" data-sec="${mo}"><td colspan="5"><span>${t}</span></td></tr>${rows}${ajout(mo)}`;};
  const fd=(lab,val,ed)=>`<div class="pfd${ed&&edit?" ped":""}"><small>${lab}</small>${val}</div>`;
  return `<div class="ppage${edit?" pedit":""}"><div class="pwmc"><div class="pwm">${LOGO_SVG}</div></div><div class="phd"><div class="ptit"><p class="pkick">Feuille de tournée · à rendre au retour au dépôt</p><h1>${JOURS[AD.tj]}<span>Semaine ${semaineISO(date)}</span></h1></div>
  <div class="ptnw"><div class="ptn"><span class="${AD.tt===1?"on":""}">Tournée 1</span><span class="${AD.tt===2?"on":""}">Tournée 2</span></div><p class="pcad">Cadenas : ${esc(AD.cad||"—")}</p></div></div>
@@ -1020,7 +1043,7 @@ function tabTour(m){initTour();AD.P=AD.P||[];
  const ds=d2s(prochain(AD.tj)),b=base(AD.tj,AD.tt),p=ponc(ds,AD.tt);
  m.innerHTML=`<div class="tbar"><div class="tdj"><button data-a="j" data-d="-1" title="Jour précédent" type="button">‹</button><span>${JOURS[AD.tj]}</span><button data-a="j" data-d="1" title="Jour suivant" type="button">›</button></div>
  <div class="ttg">${[1,2].map(t=>`<button data-a="t" data-t="${t}" class="${AD.tt===t?"on":""}" type="button">Tournée ${t}</button>`).join("")}</div><button class="tpr" data-a="print" type="button">Imprimer</button></div>
- <p class="thint">Modifiez directement la feuille : cases en pointillés, boutons au survol d’un arrêt, « + Ajouter un arrêt ». <span id="tsave"></span></p>
+ <p class="thint">Modifiez directement la feuille : glissez un arrêt pour changer l’ordre ou le retirer. <span id="tsave"></span></p>
  <div class="tsheet">${feuilleHTML(true)}</div>`;
  const re=()=>tabTour(m);
  $("#tveh").onchange=e=>{b.veh=e.target.value;saveBase();};
@@ -1028,9 +1051,9 @@ function tabTour(m){initTour();AD.P=AD.P||[];
  $("#tch").oninput=e=>{b.chauffeur=e.target.value;saveBase(800);};
  $("#tco").oninput=e=>{b.copilote=e.target.value;saveBase(800);};
  m.onclick=e=>{const t=e.target.closest("[data-a]");if(!t||!m.contains(t))return;const a=t.dataset.a,mo=t.dataset.m,L=mo?(mo==="m"?b.matin:b.am):null;
-  if(a==="j"){let j=AD.tj+(+t.dataset.d);if(j>5)j=1;if(j<1)j=5;AD.tj=j;AD.add=AD.rm=null;return re();}
-  if(a==="t"){AD.tt=+t.dataset.t;AD.add=AD.rm=null;return re();}
-  if(a==="add"){AD.add=mo;AD.rm=null;return re();}
+  if(a==="j"){let j=AD.tj+(+t.dataset.d);if(j>5)j=1;if(j<1)j=5;AD.tj=j;AD.add=null;return re();}
+  if(a==="t"){AD.tt=+t.dataset.t;AD.add=null;return re();}
+  if(a==="add"){AD.add=mo;return re();}
   if(a==="addno"){AD.add=null;return re();}
   if(a==="addk"){AD.addpon=$("#tpon").checked;AD.addk=t.dataset.k;return re();}
   if(a==="addok"){const M=AD.add,pon=$("#tpon").checked,mot=pon?$("#tmotif").value.trim():"";let ref;
@@ -1040,15 +1063,86 @@ function tabTour(m){initTour();AD.P=AD.P||[];
    if(pon){p.ajouts.push({ref,moment:M,motif:mot});saveP(p);}
    else{const LL=M==="m"?b.matin:b.am;if(!LL.includes(ref))LL.push(ref);saveBase();}
    AD.add=null;AD.addpon=false;return re();}
-  if(a==="pdel"){p.ajouts.splice(+t.dataset.i,1);saveP(p);return re();}
-  if(a==="rm"){AD.rm=mo+"|"+t.dataset.r;AD.add=null;return re();}
-  if(a==="rmno"){AD.rm=null;return re();}
-  if(a==="rmok"){if($("#trmpon").checked){if(!p.retraits.includes(t.dataset.r))p.retraits.push(t.dataset.r);saveP(p);}
-   else{const i=L.indexOf(t.dataset.r);if(i>-1)L.splice(i,1);saveBase();}AD.rm=null;return re();}
+  if(a==="pdel"){const av=photoTour(b,p),x=p.ajouts.splice(+t.dataset.i,1)[0];saveP(p);re();return annulable((lieu(x.ref)||{}).nom+" : retiré",av,b,p);}
+  if(a==="rm"){const av=photoTour(b,p);retirer(b,p,mo,t.dataset.r);re();return annulable((lieu(t.dataset.r)||{}).nom+" : retiré",av,b,p);}
   if(a==="back"){p.retraits=p.retraits.filter(r=>r!==t.dataset.r);saveP(p);return re();}
-  if(a==="up"||a==="dn"){const LL=L.filter(r=>lieu(r)),i=+t.dataset.i,j=a==="up"?i-1:i+1;if(j<0||j>=LL.length)return;
-   [LL[i],LL[j]]=[LL[j],LL[i]];if(mo==="m")b.matin=LL;else b.am=LL;saveBase();return re();}
   if(a==="print")return imprimer();
+ };
+ glisser(m,b,p,re);
+}
+function retirer(b,p,mo,ref){const L=mo==="m"?b.matin:b.am,i=L.indexOf(ref);if(i>-1)L.splice(i,1);saveBase();
+ if(p.retraits.includes(ref)&&!b.matin.includes(ref)&&!b.am.includes(ref)){p.retraits=p.retraits.filter(x=>x!==ref);saveP(p);}}
+
+/* ---- annuler la dernière action ---- */
+const photoTour=(b,p)=>JSON.stringify([b.matin,b.am,p.ajouts,p.retraits]);
+let TT=null;
+function annulable(txt,avant,b,p){let z=$("#tundo");if(!z){z=document.createElement("div");z.id="tundo";z.setAttribute("role","status");document.body.appendChild(z);}
+ z.innerHTML=`<span>${esc(txt)}</span><button type="button">Annuler</button>`;z.classList.add("on");clearTimeout(TT);TT=setTimeout(()=>z.classList.remove("on"),8000);
+ z.querySelector("button").onclick=()=>{[b.matin,b.am,p.ajouts,p.retraits]=JSON.parse(avant);z.classList.remove("on");saveBase();saveP(p);if(AD.tab==="tour")tabTour($("#ad"));};}
+
+/* ---- glisser-déposer : ordre, matin / après-midi, retrait ----
+   Souris : toute la ligne. Doigt : la poignée (le reste de la feuille continue de défiler). */
+function glisser(m,b,p,re){
+ const sheet=m.querySelector(".tsheet"),tb=m.querySelector(".ptab tbody");
+ const groupe=tr=>{const s=tr.nextElementSibling;return s&&s.hasAttribute("data-suite")?[tr,s]:[tr];};
+ const items=()=>[...tb.querySelectorAll("tr[data-it]")];
+ const haut=tr=>tb.parentElement.getBoundingClientRect().top+tr.offsetTop;   /* position réelle, sans l’animation */
+ const placer=(G,avant)=>{   /* déplace les lignes et fait coulisser les autres */
+  if(G[G.length-1].nextElementSibling===avant||avant===G[0])return;
+  const T=[...tb.children],o=T.map(x=>x.offsetTop);G.forEach(x=>tb.insertBefore(x,avant));
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)T.forEach((x,i)=>{const d=o[i]-x.offsetTop;if(d&&!G.includes(x))x.animate([{transform:`translateY(${d}px)`},{transform:"none"}],{duration:170,easing:"ease-out"});});
+  let n=0;tb.querySelectorAll(".pnum").forEach(x=>x.textContent=++n);};
+ /* relit l’ordre affiché ; refuse deux fois le même arrêt habituel dans la même demi-journée */
+ const valider=()=>{const N={m:[],am:[]},A=[];let mo="m";
+  for(const tr of tb.children){if(tr.dataset.sec)mo=tr.dataset.sec;if(!tr.dataset.it)continue;const v=tr.dataset.it,id=v.slice(2);
+   if(v[0]==="p")A.push(Object.assign({},p.ajouts[+id],{moment:mo,pos:N[mo].length}));
+   else{if(N[mo].includes(id)){etat("Cet arrêt est déjà prévu "+(mo==="m"?"le matin":"l’après-midi"));return false;}N[mo].push(id);}}
+  const c1=JSON.stringify([b.matin,b.am])!==JSON.stringify([N.m,N.am]),c2=JSON.stringify(p.ajouts)!==JSON.stringify(A);
+  b.matin=N.m;b.am=N.am;p.ajouts=A;if(c1)saveBase();if(c2)saveP(p);return true;};
+ const partie=tr=>{let x=tr;while(x&&!x.dataset.sec)x=x.previousElementSibling;return x?x.dataset.sec:"m";};
+
+ sheet.onkeydown=e=>{const g=e.target.closest(".pgrip");if(!g||(e.key!=="ArrowUp"&&e.key!=="ArrowDown"))return;e.preventDefault();
+  const tr=g.closest("tr"),G=groupe(tr),up=e.key==="ArrowUp";
+  let c=up?tr.previousElementSibling:G[G.length-1].nextElementSibling;
+  if(up){while(c&&!c.dataset.it&&!c.dataset.fin)c=c.previousElementSibling;if(!c)return;placer(G,c);}
+  else{while(c&&!c.dataset.it&&!c.dataset.sec)c=c.nextElementSibling;if(!c)return;const H=groupe(c);placer(G,H[H.length-1].nextElementSibling);}
+  const i=items().indexOf(tr),ok=valider();re();const n=$("#ad").querySelectorAll("tr[data-it]")[i];if(ok&&n&&n.querySelector(".pgrip"))n.querySelector(".pgrip").focus();};
+
+ sheet.onpointerdown=e=>{
+  if(e.button||!e.isPrimary)return;const poi=e.target.closest(".pgrip");
+  if(!poi&&(e.pointerType!=="mouse"||e.target.closest("button,input,select,label,a")))return;
+  let tr=e.target.closest("tr");if(tr&&tr.hasAttribute("data-suite"))tr=tr.previousElementSibling;
+  if(!tr||!tr.dataset.it||tr.classList.contains("poff"))return;
+  const G=groupe(tr),x0=e.clientX,y0=e.clientY,pid=e.pointerId,mo0=partie(tr),v=tr.dataset.it,pon=v[0]==="p";
+  const ref=pon?p.ajouts[+v.slice(2)].ref:v.slice(2),nom=(lieu(ref)||{}).nom||"";
+  let on=false,x=x0,y=y0,fant=null,zone=null,raf=0,cible=null;
+  const demarrer=()=>{on=true;try{sheet.setPointerCapture(pid);}catch(_){}
+   document.body.classList.add("tdragging");G.forEach(r=>r.classList.add("pdrag"));
+   fant=document.createElement("div");fant.className="tfant";fant.innerHTML=`<span class="pi">${icone(String(ref)[0])}</span><b>${esc(nom)}</b>`;document.body.appendChild(fant);
+   zone=document.createElement("div");zone.className="tzone";
+   zone.innerHTML='<div data-z="r"><b>Retirer</b></div>';
+   document.body.appendChild(zone);raf=requestAnimationFrame(boucle);};
+  const doigt=e.pointerType!=="mouse",suivre=()=>{
+   cible=null;zone.querySelectorAll("[data-z]").forEach(z=>{const r=z.getBoundingClientRect(),s=x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;z.classList.toggle("on",s);if(s)cible=z.dataset.z;});
+   /* l’étiquette ne cache jamais le texte de la zone de retrait */
+   const fy=cible?zone.querySelector("[data-z]").getBoundingClientRect().top-58:y-(doigt?66:20),fx=Math.max(8,Math.min(x+(doigt?-40:14),innerWidth-fant.offsetWidth-8));
+   fant.style.transform=`translate(${fx}px,${fy}px) rotate(-1.5deg)`;
+   fant.classList.toggle("sup",!!cible);G.forEach(r=>r.classList.toggle("psup",!!cible));if(cible)return;
+   const sa=tb.querySelector('[data-sec="am"]'),mo=sa&&y>=haut(sa)?"am":"m",fin=tb.querySelector(`[data-fin="${mo}"]`);
+   let av=fin;for(const t of items()){if(t===tr||partie(t)!==mo)continue;const H=groupe(t),h=H.reduce((a,r)=>a+r.offsetHeight,0);if(y<haut(t)+h/2){av=t;break;}}
+   if(av)placer(G,av);};
+  const boucle=()=>{if(!on)return;const H=innerHeight,zt=zone.getBoundingClientRect().top;
+   if(y<110)scrollBy(0,-Math.ceil((110-y)/7));else if(y>zt-70&&y<zt)scrollBy(0,Math.ceil((y-zt+70)/6));
+   suivre();raf=requestAnimationFrame(boucle);};
+  const bouge=ev=>{if(ev.pointerId!==pid)return;x=ev.clientX;y=ev.clientY;if(!on){if(Math.hypot(x-x0,y-y0)<5)return;demarrer();}ev.preventDefault();};
+  const finir=garder=>{removeEventListener("pointermove",bouge);removeEventListener("pointerup",lacher);removeEventListener("pointercancel",annule);removeEventListener("keydown",echap,true);
+   if(!on)return;if(garder)suivre();on=false;cancelAnimationFrame(raf);document.body.classList.remove("tdragging");fant.remove();zone.remove();
+   if(!garder)return re();
+   if(cible){const av=photoTour(b,p);if(pon){p.ajouts.splice(+v.slice(2),1);saveP(p);}else retirer(b,p,mo0,ref);
+    re();return annulable(nom+" : retiré",av,b,p);}
+   const ok=valider();const msg=ok?"":$("#tsave").textContent;re();if(!ok)etat(msg);};
+  const lacher=ev=>{if(ev.pointerId===pid){x=ev.clientX;y=ev.clientY;finir(true);}},annule=ev=>{if(ev.pointerId===pid)finir(false);},echap=ev=>{if(ev.key==="Escape"){ev.preventDefault();finir(false);}};
+  addEventListener("pointermove",bouge,{passive:false});addEventListener("pointerup",lacher);addEventListener("pointercancel",annule);addEventListener("keydown",echap,true);
  };
 }
 /* Une seule page : l’en-tête garde sa taille, le corps est réduit juste ce qu’il faut */
