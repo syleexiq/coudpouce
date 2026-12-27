@@ -157,7 +157,7 @@ nav.main a[aria-current=page]{background:var(--y)}
 .bpin.on{background:var(--y);border-color:var(--ink)}.bpin.on .s{fill:var(--y)}.bpin.on .b{fill:var(--ink)}
 .bpin.off{background:#b9bec6}.bpin.off .s{fill:#b9bec6}
 .bshop{width:100%;height:100%;display:grid;place-items:center}
-.bshop img{width:100%;height:100%;object-fit:contain}
+.bshop img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 1.4px #fff) drop-shadow(0 0 1.4px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 2px 4px rgba(0,0,0,.3))}
 .mleg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:8px 8px 0}
 .mleg i{display:inline-block;width:18px;height:18px;vertical-align:-4px;margin-right:6px}
 .pt.on{outline:3px solid var(--y)}
@@ -285,6 +285,7 @@ dialog.vp{max-width:min(1200px,96vw)}
 .vpbox{aspect-ratio:16/9;width:100%;max-height:78vh;background:#000;border-radius:14px;overflow:hidden;margin:12px 0 10px}
 .vpbox iframe,.vpbox video{width:100%;height:100%;border:0;display:block}
 .vplink{color:#fff;font-size:14px}
+.bshop{position:relative}
 </style>
 </head>
 <body>
@@ -751,9 +752,10 @@ const norm=v=>String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerC
 const commune=b=>{const n=String(b.nom||'');const i=n.lastIndexOf(' - ');return (i>-1?n.slice(i+3):n).replace(/\s+/g,' ').replace(/(Coudekerque|Petite|Grande) (Branche|Synthe|Village)/,'$1-$2').replace('Malo les Bains','Malo-les-Bains').trim()};
 const lieu=b=>{const n=String(b.nom||'');const i=n.lastIndexOf(' - ');return i>-1?n.slice(0,i):n};
 let B=[],sel='',cur=-1,lmap=null,mk=[];
+const shopW=()=>{const z=lmap?lmap.getZoom():14;return z>=17?58:z>=16?50:z>=15?44:z>=14?38:34};
 const q=$('q'),chips=$('chips');
 document.querySelector('.mleg .bpin').innerHTML=BIN;
-const ic=(b,st)=>b.type==='boutique'?L.divIcon({className:'',html:'<div class="bshop"><img src="'+U+'2023/04/Logo-noir-Coudpouce-svg.svg" alt=""></div>',iconSize:[58,46],iconAnchor:[7,44]}):L.divIcon({className:'',html:'<div class="bpin '+st+'">'+BIN+'</div>',iconSize:st==='on'?[44,44]:[30,30],iconAnchor:st==='on'?[22,22]:[15,15]});
+const ic=(b,st)=>b.type==='boutique'?L.divIcon({className:'',html:'<div class="bshop"><img src="'+U+'2023/04/Logo-noir-Coudpouce-svg.svg" alt=""></div>',iconSize:[shopW(),Math.round(shopW()*.81)],iconAnchor:[shopW()/2,Math.round(shopW()*.81)/2]}):L.divIcon({className:'',html:'<div class="bpin '+st+'">'+BIN+'</div>',iconSize:st==='on'?[44,44]:[30,30],iconAnchor:st==='on'?[22,22]:[15,15]});
 const match=b=>{const t=norm(q.value.trim());return(!sel||b.commune===sel)&&(!t||norm(b.nom+' '+b.adr+' '+b.com+' '+b.commune).includes(t))};
 const drawPts=()=>{const r=B.map((b,i)=>[b,i]).filter(([b])=>match(b));const n=r.filter(([b])=>b.type!=='boutique').length;
  $('count').textContent=r.length?`${n} borne${n>1?'s':''} de collecte`+(r.length>n?' et le dépôt au local':''):'Aucune borne trouvée : essayez une commune voisine ou déposez au local.';
@@ -769,7 +771,7 @@ const initBornes=(list,live)=>{
  const cs=[...new Set(B.map(b=>b.commune))].sort((a,b)=>a.localeCompare(b,'fr'));
  chips.innerHTML=`<button type="button" aria-pressed="true" data-c="">Toutes</button>`+cs.map(c=>`<button type="button" aria-pressed="false" data-c="${esc(c)}">${esc(c)}</button>`).join('');
  if(typeof L!=='undefined'){
-  if(!lmap){lmap=L.map('lmap',{scrollWheelZoom:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(lmap);lmap.on('click',()=>{cur=-1;drawPts()})}
+  if(!lmap){lmap=L.map('lmap',{scrollWheelZoom:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(lmap);lmap.on('click',()=>{cur=-1;drawPts()});lmap.on('zoomend',()=>drawPts())}
   mk.forEach(m=>m.remove());
   mk=B.map((b,i)=>L.marker([b.lat,b.lng],{icon:ic(b,''),keyboard:true,title:b.nom,alt:b.nom}).addTo(lmap).on('click',()=>pickB(i,false)));
   lmap.fitBounds(B.map(b=>[b.lat,b.lng]),{padding:[30,30],maxZoom:14});
