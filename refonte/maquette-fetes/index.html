@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coud'Pouce – Noël solidaire à Dunkerque</title>
+<title>Coud'Pouce – Recyclage textile et insertion à Dunkerque</title>
 <meta name="description" id="mdesc" content="Association d'insertion par le recyclage textile depuis 2008 à Coudekerque-Branche : des bornes de collecte dans tout le Dunkerquois, 4 boutiques solidaires, des emplois pour les personnes éloignées de l'emploi.">
 <link rel="canonical" href="https://coud-pouce.org/">
 <meta property="og:locale" content="fr_FR">
@@ -26,7 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--y:#ffd02a;--y2:#ffe680;--ink:#1f2733;--soft:#55606e;--bg:#fffdf7;--panel:#f4f1e8;--line:#e6e1d4;--ok:#1f8a4c;
---de:#3b5b8c;--de2:#a9bedd;--co:#ef6f4c;--sb:#f3e3c3;
+--de:#3b5b8c;--de2:#a9bedd;--co:#c8323c;--sb:#f3e3c3;
 --fc:#ef6f4c;--ok2:#a9bedd;--ba:#ffe680;--ca:#3b5b8c;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -63,7 +63,7 @@ nav.main{display:flex;gap:4px;margin-left:auto}
 nav.main a{text-decoration:none;padding:10px 11px;border-radius:10px;font-weight:600;font-size:15px;white-space:nowrap}
 .hd .btn{white-space:nowrap}
 nav.main a:hover{background:var(--panel)}
-nav.main a[aria-current=page]{background:var(--y)}
+nav.main a[aria-current=page]{background:var(--co);color:#fff}
 .hd .cta{display:flex;gap:8px}
 .mfind{display:none!important}
 .burger{display:none;margin-left:auto;background:none;border:2px solid var(--ink);border-radius:12px;min-height:46px;padding:0 14px;font:inherit;font-weight:600}
@@ -81,7 +81,7 @@ nav.main a[aria-current=page]{background:var(--y)}
 .hero .in{width:100%;padding:clamp(32px,6vw,80px) max(5vw,16px) 0}
 .hero h1{max-width:20ch}
 .hero p{font-size:19px;max-width:52ch}
-.scene{height:clamp(220px,33.2vw,620px);background:url("https://coud-pouce.org/wp-content/uploads/2023/04/Illustration_accueil_finale.png") center bottom/cover no-repeat;margin-top:-10px}
+.scene{height:clamp(220px,33.2vw,620px);background:url("visuels-noel/illustration-noel.svg") center bottom/cover no-repeat,url("https://coud-pouce.org/wp-content/uploads/2023/04/Illustration_accueil_finale.png") center bottom/cover no-repeat;margin-top:-10px}
 .acts{max-width:1240px;margin:-70px auto 0;padding:0 max(5vw,16px);position:relative;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 .act{background:#fff;border-radius:18px;padding:22px 22px 18px;box-shadow:0 14px 40px rgba(31,39,51,.14);text-decoration:none;display:grid;grid-template-columns:80px 1fr;gap:16px;align-items:center;border-top:6px solid var(--y);outline:2px dashed var(--line);outline-offset:-10px}
 .act img{width:80px;height:80px;object-fit:contain}
@@ -289,57 +289,45 @@ dialog.vp{max-width:min(1200px,96vw)}
 .new .fbtag{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#1877F2;color:#fff;font:700 12px/1 Arial,sans-serif;margin-right:6px;vertical-align:-3px}
 .new .newlink{display:inline-block;margin-top:12px;font-weight:600;font-size:14px}
 
-/* ====== Édition fêtes ====== */
-@font-face{font-family:hos;src:url("polices/hand-of-sean.woff2") format("woff2");font-display:swap}
-:root{--nuit:#14223a;--nuit2:#1f3354;--sapin:#1f6b4f;--houx:#c8323c;--neige:#f6f8fc}
-.xmas-bar{background:var(--houx);color:#fff;font-weight:600;letter-spacing:.01em}
-.xmas-bar span{color:var(--y)}
-header{border-bottom:0}
-.garland{height:26px;margin-bottom:-26px;position:relative;z-index:1;pointer-events:none;background:
- url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='26' viewBox='0 0 240 26'%3E%3Cpath d='M0 2 Q60 12 120 2 T240 2' fill='none' stroke='%231f2733' stroke-width='1.6'/%3E%3Cpath d='M14 4.6 L34 6.6 L23 22Z' fill='%23c8323c'/%3E%3Cpath d='M46 7.4 L66 7.6 L56 23Z' fill='%23ffd02a'/%3E%3Cpath d='M78 7 L98 5.2 L88 21Z' fill='%231f6b4f'/%3E%3Cpath d='M134 4.6 L154 6.6 L143 22Z' fill='%23ffd02a'/%3E%3Cpath d='M166 7.4 L186 7.6 L176 23Z' fill='%23c8323c'/%3E%3Cpath d='M198 7 L218 5.2 L208 21Z' fill='%23a9bedd'/%3E%3C/svg%3E") repeat-x 0 0/240px 26px}
-.hero{background:radial-gradient(1200px 500px at 75% 10%,var(--nuit2),var(--nuit));color:#fff;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.8;background:
- radial-gradient(1.6px 1.6px at 12% 18%,#fff 98%,transparent),radial-gradient(1.2px 1.2px at 28% 40%,#fff 98%,transparent),radial-gradient(2px 2px at 44% 12%,#ffe680 98%,transparent),radial-gradient(1.2px 1.2px at 58% 30%,#fff 98%,transparent),radial-gradient(1.8px 1.8px at 70% 8%,#fff 98%,transparent),radial-gradient(1.2px 1.2px at 86% 26%,#fff 98%,transparent),radial-gradient(2px 2px at 93% 10%,#ffe680 98%,transparent),radial-gradient(1.4px 1.4px at 6% 44%,#fff 98%,transparent),radial-gradient(1.2px 1.2px at 36% 22%,#fff 98%,transparent),radial-gradient(1.6px 1.6px at 80% 46%,#fff 98%,transparent)}
-.hero:after{content:"";position:absolute;right:7vw;top:clamp(30px,5vw,70px);width:clamp(70px,9vw,130px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fff6cf,#ffd02a 70%);box-shadow:0 0 60px 18px rgba(255,208,42,.28);pointer-events:none}
-.hero .in{position:relative;z-index:1}
-.hero h1{color:#fff;max-width:18ch}
-.hero p{color:#dfe6f3}
-.xkick{font-family:hos,"Caveat",cursive;font-size:clamp(28px,3vw,40px);line-height:1;color:var(--y);margin:0 0 8px}
-.xcount{display:inline-block;margin-top:6px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.1);border:1px dashed rgba(255,255,255,.45);font-size:15px!important;color:#fff!important}
-.xcount:empty{display:none}
-.scene{position:relative;z-index:1;filter:saturate(.92)}
-.scene:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:22%;background:linear-gradient(to bottom,transparent,rgba(255,255,255,.55) 55%,#fff);pointer-events:none}
-.acts{z-index:2}
-.act{border-top:5px solid var(--houx)}
+/* ====== Touche des fêtes ====== */
+:root{--sapin:#1f6b4f;--givre:#dbe7f2}
+.xbar{background:var(--co);color:#fff;font-weight:600}
+.btn{position:relative}
+.btn:before{content:"";position:absolute;left:12%;right:12%;top:-7px;height:13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 22' preserveAspectRatio='none'%3E%3Cpath d='M4 9 C4 3 10 1 18 2 C28 0 34 4 44 2 C56 0 62 3 74 2 C86 0 94 3 104 2 C112 1 117 4 116 9 C116 12 112 12 110 13 C109 17 106 19 104 15 C102 12 96 13 92 13 C88 13 86 14 84 18 C82 21 78 20 78 16 C78 13 72 13 66 13 C58 13 52 12 48 15 C46 19 42 19 41 15 C40 12 32 13 26 13 C20 13 16 12 14 16 C12 19 9 18 9 14 C6 13 4 12 4 9Z' fill='%23fff'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 0 .6px #8fa6bd) drop-shadow(0 2px 2px rgba(31,39,51,.22));pointer-events:none}
+.act{position:relative;border-top-color:var(--co)}
 .act:nth-child(2){border-top-color:var(--sapin)}
-.act:nth-child(3){border-top-color:var(--y)}
-h2:after{border-bottom:3px dashed transparent;border-image:repeating-linear-gradient(90deg,var(--houx) 0 10px,transparent 10px 14px,var(--sapin) 14px 24px,transparent 24px 28px) 1}
-.xmas{background:linear-gradient(#fff,var(--neige))}
-.xgrid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:26px}
-.xcard{position:relative;background:#fff;border-radius:20px;padding:30px 24px 24px;box-shadow:0 14px 40px rgba(20,34,58,.12);display:flex;flex-direction:column;gap:6px}
-.xcard img{width:84px;height:84px}
-.xcard h3{margin:6px 0 0}
-.xcard p{margin:0 0 12px}
-.xcard .btn{margin-top:auto;align-self:flex-start}
-.xtape{position:absolute;top:-11px;left:50%;width:92px;height:22px;transform:translateX(-50%) rotate(-3deg);opacity:.9;border-radius:2px}
-.xhours ul{list-style:none;margin:10px 0 0;padding:0}
-.xhours li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
-.xhours li b{color:var(--houx)}
-.ph-head{background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23fff' opacity='.5'%3E%3Ccircle cx='12' cy='20' r='2.4'/%3E%3Ccircle cx='70' cy='12' r='1.6'/%3E%3Ccircle cx='100' cy='60' r='2.6'/%3E%3Ccircle cx='40' cy='78' r='1.8'/%3E%3Ccircle cx='84' cy='104' r='2'/%3E%3Ccircle cx='18' cy='108' r='1.4'/%3E%3C/g%3E%3C/svg%3E")}
-footer{border-top:10px solid var(--houx);position:relative}
-footer:before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;background:repeating-linear-gradient(90deg,var(--houx) 0 24px,#fff 24px 32px,var(--sapin) 32px 56px,#fff 56px 64px)}
-.snow{position:fixed;inset:0;pointer-events:none;z-index:30;background-image:
- radial-gradient(3px 3px at 20px 30px,#fff 98%,transparent),radial-gradient(2px 2px at 90px 120px,#fff 98%,transparent),radial-gradient(2.5px 2.5px at 160px 60px,#fff 98%,transparent),radial-gradient(2px 2px at 230px 170px,#fff 98%,transparent),radial-gradient(3px 3px at 280px 20px,#fff 98%,transparent);
- background-size:300px 220px;opacity:.75;animation:neige 18s linear infinite;mix-blend-mode:screen}
-@keyframes neige{to{background-position:60px 220px,-40px 220px,30px 220px,-20px 220px,50px 220px}}
-@media(prefers-reduced-motion:reduce){.snow{display:none}}
-@media(max-width:700px){.hero:after{width:46px;right:6vw;top:auto;bottom:62vw}.garland{background-size:180px 20px;height:20px;margin-bottom:-20px}}
+.act:nth-child(3){border-top-color:var(--co)}
+.act:before{content:"";position:absolute;left:8px;right:8px;top:-12px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 22' preserveAspectRatio='none'%3E%3Cpath d='M4 9 C4 3 10 1 18 2 C28 0 34 4 44 2 C56 0 62 3 74 2 C86 0 94 3 104 2 C112 1 117 4 116 9 C116 12 112 12 110 13 C109 17 106 19 104 15 C102 12 96 13 92 13 C88 13 86 14 84 18 C82 21 78 20 78 16 C78 13 72 13 66 13 C58 13 52 12 48 15 C46 19 42 19 41 15 C40 12 32 13 26 13 C20 13 16 12 14 16 C12 19 9 18 9 14 C6 13 4 12 4 9Z' fill='%23fff'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 0 .6px #8fa6bd) drop-shadow(0 2px 2px rgba(31,39,51,.18));pointer-events:none}
+.hd .logo{position:relative}
+.hd .logo img.xlogo{height:66px;width:auto;mix-blend-mode:multiply;margin:-6px 0}
+
+.ph-head{background:var(--co) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg stroke='%23fff' stroke-width='2' stroke-linecap='round' opacity='.14'%3E%3Cpath d='M30 18v24M19.6 24l20.8 12M19.6 36l20.8-12'/%3E%3Cpath d='M120 92v20M111.3 97l17.4 10M111.3 107l17.4-10'/%3E%3Cpath d='M70 130v14M64 133.5l12 7M64 140.5l12-7'/%3E%3C/g%3E%3C/svg%3E");color:#fff}
+.ph-head h1{color:#fff}.ph-head p,.crumbs,.crumbs a{color:#fde8e8}
+.ph-head h1:after{display:none}
+:root{--panel:#fbeeee;--line:#f0dcdc}
+footer{border-top-color:var(--co)}
+
+header{position:sticky}
+.ph-head{position:relative;padding-top:calc(clamp(28px,4vw,52px) + 40px)}
+footer{position:relative;padding-top:calc(clamp(40px,6vw,88px) + 30px)}
+footer:after{content:"";position:absolute;left:0;right:0;top:-12px;height:58px;background:url("visuels-noel/guirlande.svg") repeat-x 0 0/270px 58px;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+.hero .in{padding-top:calc(clamp(32px,6vw,80px) + 30px)}
+@media(max-width:700px){.xgarl,footer:after{background-size:200px 43px;height:43px}.xgarl{margin-bottom:-34px}}
+.xgarl{position:relative;z-index:5;height:58px;margin-bottom:-46px;background:url("visuels-noel/guirlande.svg") repeat-x 0 0/270px 58px;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.18))}
+.shopnav a{color:var(--ink)}
+.stats{background:var(--co) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg stroke='%23fff' stroke-width='2' stroke-linecap='round' opacity='.12'%3E%3Cpath d='M30 18v24M19.6 24l20.8 12M19.6 36l20.8-12'/%3E%3Cpath d='M120 92v20M111.3 97l17.4 10M111.3 107l17.4-10'/%3E%3Cpath d='M70 130v14M64 133.5l12 7M64 140.5l12-7'/%3E%3C/g%3E%3C/svg%3E");color:#fff}
+.stats h2{color:#fff}.stats h2:after{border-bottom-color:#fff}
+.stats .stat b{color:var(--y)}
+.stats .stat img{background:#fff;border-radius:50%;padding:12px;box-sizing:border-box;width:100px;height:100px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.stats .small{color:#fde8e8}
+.snowfall{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+@media(prefers-reduced-motion:reduce){.snowfall{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-<div class="proto xmas-bar"><span aria-hidden="true">✦</span> Maquette « édition fêtes » · Le 24 décembre, nos boutiques ferment à 17 h <span aria-hidden="true">✦</span></div>
-<div class="snow" aria-hidden="true"></div>
+<div class="proto xbar">Joyeuses fêtes ! Le 24 décembre, nos boutiques ferment à 17 h</div>
+<canvas class="snowfall" id="snowfall" aria-hidden="true"></canvas>
 
 <!-- dessins réutilisables -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -351,7 +339,7 @@ footer:before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;
 
 <header>
 <div class="hd">
-<a class="logo" href="#accueil" aria-label="Coud'Pouce, accueil"><img src="https://coud-pouce.org/wp-content/uploads/2023/04/Logo-noir-Coudpouce-svg.svg" alt="Coud'Pouce" width="68" height="54"></a>
+<a class="logo" href="#accueil" aria-label="Coud'Pouce, accueil"><img class="xlogo" src="images/logo-noel.png" alt="Coud'Pouce" width="73" height="66"></a>
 <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
 <nav class="main" id="menu" aria-label="Navigation principale">
 <a href="#donner">Donner</a>
@@ -364,8 +352,8 @@ footer:before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;
 </nav>
 <div class="cta"><a class="btn" href="#donner" data-find>Trouver une borne</a></div>
 </div>
-<div class="garland" aria-hidden="true"></div>
 </header>
+<div class="xgarl" aria-hidden="true"></div>
 
 <main id="contenu">
 
@@ -373,38 +361,26 @@ footer:before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;
 <section data-page="accueil" data-title="Coud'Pouce – Recyclage textile et insertion à Dunkerque" data-desc="Association d'insertion par le recyclage textile depuis 2008 à Coudekerque-Branche : des bornes de collecte dans tout le Dunkerquois, 4 boutiques solidaires, 35 postes en insertion.">
 <div class="hero">
 <div class="in">
-<p class="xkick">Noël solidaire <span id="xyear"></span></p>
-<h1>Offrez une seconde vie, offrez du travail</h1>
-<p>Cette année, glissez sous le sapin des vêtements chinés dans nos boutiques solidaires : chaque achat finance l'emploi et l'accompagnement de personnes éloignées du travail à Dunkerque.</p>
-<p class="xcount" id="xcount"></p>
+<h1>Vos vêtements donnent du travail à Dunkerque</h1>
+<p>Depuis 2008, la collecte, le tri et la vente de vos textiles financent l'emploi et l'accompagnement de personnes éloignées du travail.</p>
 </div>
 <div class="scene" role="img" aria-label="Illustration du Dunkerquois : le phare, un camion Coud'Pouce et des box de collecte"></div>
 </div>
 <div class="acts">
-<a class="act" href="#donner" data-find><img src="../visuels/generes/04-parcours-1-don.svg" alt=""><div><b>Je donne des vêtements</b><span>Des bornes près de chez vous et un dépôt au local</span></div></a>
-<a class="act" href="#boutiques"><img src="../visuels/generes/04-parcours-4-revente.svg" alt=""><div><b>J'achète solidaire</b><span>4 boutiques à Coudekerque et Dunkerque</span></div></a>
-<a class="act" href="#emploi"><img src="../visuels/generes/04-parcours-5-emploi.svg" alt=""><div><b>Je cherche un emploi</b><span>35 postes en insertion</span></div></a>
+<a class="act" href="#donner" data-find><img src="visuels-noel/04-parcours-1-don.svg" alt=""><div><b>Je donne des vêtements</b><span>Des bornes près de chez vous et un dépôt au local</span></div></a>
+<a class="act" href="#boutiques"><img src="visuels-noel/04-parcours-4-revente.svg" alt=""><div><b>J'achète solidaire</b><span>4 boutiques à Coudekerque et Dunkerque</span></div></a>
+<a class="act" href="#emploi"><img src="visuels-noel/04-parcours-5-emploi.svg" alt=""><div><b>Je cherche un emploi</b><span>35 postes en insertion</span></div></a>
 </div>
-
-<div class="band xmas"><div class="in">
-<p class="xkick" style="color:var(--houx)">La hotte solidaire</p>
-<h2>Nos idées pour des fêtes qui ont du sens</h2>
-<div class="xgrid">
-<article class="xcard"><span class="xtape" style="background:var(--houx)"></span><img src="../visuels/generes/04-parcours-4-revente.svg" alt=""><h3>Des cadeaux chinés</h3><p>Pulls bien chauds, sacs, accessoires et pièces vintage : des cadeaux uniques à prix solidaires chez FripesChic, Beauaime, Chez Auguste et O'Kilo &amp; Co.</p><a class="btn" href="#boutiques">Voir les boutiques</a></article>
-<article class="xcard"><span class="xtape" style="background:var(--sapin)"></span><img src="../visuels/generes/04-parcours-1-don.svg" alt=""><h3>Le grand tri de janvier</h3><p>Après les fêtes, faites de la place : vos vêtements, linge de maison et chaussures trouvent une seconde vie et créent de l'emploi. Sacs bien fermés, dans une borne ou au dépôt.</p><a class="btn o" href="#donner">Trouver une borne</a></article>
-<article class="xcard"><span class="xtape" style="background:var(--y)"></span><div class="xhours"><b>Horaires des fêtes</b><ul><li><span>Mer. 24 déc.</span><b>fermeture à 17 h</b></li><li><span>Jeu. 25 déc.</span><b>fermé</b></li><li><span>Mer. 31 déc.</span><b>à confirmer</b></li><li><span>Jeu. 1<sup>er</sup> janv.</span><b>fermé</b></li></ul></div><p class="small muted" style="margin:10px 0 0">Les horaires du 31 décembre restent à confirmer.</p><a class="btn o" href="#contact">Nous contacter</a></article>
-</div>
-</div></div>
 
 <div class="band"><div class="in">
 <h2>Le parcours de vos vêtements</h2>
 <p class="muted">De votre armoire à un emploi : chaque étape est réalisée par nos salariés en insertion.</p>
 <ol class="journey">
-<li><img class="flowimg" src="../visuels/generes/04-parcours-1-don.svg" alt=""><b>Vous donnez</b><span>Dans une borne ou au local, en sacs fermés</span></li>
-<li><img class="flowimg" src="../visuels/generes/04-parcours-2-collecte.svg" alt=""><b>Nous collectons</b><span>Nos chauffeurs vident les bornes du territoire</span></li>
-<li><img class="flowimg" src="../visuels/generes/04-parcours-3-tri.svg" alt=""><b>Nous trions</b><span>Pièce par pièce, par genre, type et taille</span></li>
-<li><img class="flowimg" src="../visuels/generes/04-parcours-4-revente.svg" alt=""><b>Nous revendons</b><span>À prix solidaire dans nos boutiques, ou transformés à l'atelier</span></li>
-<li><img class="flowimg" src="../visuels/generes/04-parcours-5-emploi.svg" alt=""><b>Ils retrouvent un emploi</b><span>46 personnes accompagnées en 2025</span></li>
+<li><img class="flowimg" src="visuels-noel/04-parcours-1-don.svg" alt=""><b>Vous donnez</b><span>Dans une borne ou au local, en sacs fermés</span></li>
+<li><img class="flowimg" src="visuels-noel/04-parcours-2-collecte.svg" alt=""><b>Nous collectons</b><span>Nos chauffeurs vident les bornes du territoire</span></li>
+<li><img class="flowimg" src="visuels-noel/04-parcours-3-tri.svg" alt=""><b>Nous trions</b><span>Pièce par pièce, par genre, type et taille</span></li>
+<li><img class="flowimg" src="visuels-noel/04-parcours-4-revente.svg" alt=""><b>Nous revendons</b><span>À prix solidaire dans nos boutiques, ou transformés à l'atelier</span></li>
+<li><img class="flowimg" src="visuels-noel/04-parcours-5-emploi.svg" alt=""><b>Ils retrouvent un emploi</b><span>46 personnes accompagnées en 2025</span></li>
 </ol>
 </div></div>
 
@@ -447,19 +423,19 @@ footer:before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;
 <section data-page="donner" hidden data-title="Donner vos vêtements – bornes de collecte | Coud'Pouce" data-desc="Où donner vos vêtements dans le Dunkerquois : la carte des bornes Coud'Pouce et un dépôt au 28 rue Blanqui à Coudekerque-Branche. Ce que nous acceptons.">
 <div class="ph-head"><div class="in">
 <div><div class="crumbs"><a href="#accueil">Accueil</a> › Donner</div><h1>Donner vos vêtements</h1><p>Un geste solidaire, local et bon pour l'environnement : nous collectons tous les textiles.</p></div>
-<img class="phimg" src="../visuels/generes/03-entete-donner.svg" alt="Dessin d'une box de collecte Coud'Pouce">
+<img class="phimg" src="visuels-noel/03-entete-donner.svg" alt="Dessin d'une box de collecte Coud'Pouce">
 </div></div>
 
 <div class="band"><div class="in">
 <h2>Ce que nous collectons</h2>
 <p>Dans des sacs fermés, pour qu'ils restent propres et secs.</p>
 <div class="accept" style="margin:24px 0">
-<div><img src="../visuels/generes/05-accepte-tshirt.svg" alt="">Vêtements propres</div>
-<div><img src="../visuels/generes/05-accepte-linge.svg" alt="">Linge de maison</div>
-<div><img src="../visuels/generes/05-accepte-maroquinerie.svg" alt="">Maroquinerie</div>
-<div><img src="../visuels/generes/05-accepte-chaussures.svg" alt="">Chaussures attachées par paire</div>
+<div><img src="visuels-noel/05-accepte-tshirt.svg" alt="">Vêtements propres</div>
+<div><img src="visuels-noel/05-accepte-linge.svg" alt="">Linge de maison</div>
+<div><img src="visuels-noel/05-accepte-maroquinerie.svg" alt="">Maroquinerie</div>
+<div><img src="visuels-noel/05-accepte-chaussures.svg" alt="">Chaussures attachées par paire</div>
 </div>
-<div class="no"><div class="noimgs"><img src="../visuels/generes/05-refuse-mouille.svg" alt=""><img src="../visuels/generes/05-refuse-tache.svg" alt=""><img src="../visuels/generes/05-refuse-vrac.svg" alt=""><img src="../visuels/generes/05-refuse-non-textile.svg" alt=""></div><div><b>Nous ne prenons pas</b> (liste à valider par l'équipe) : textiles mouillés ou souillés, vêtements en vrac hors sac, objets non textiles. Une borne pleine ? Merci de ne pas laisser vos sacs au pied : utilisez une borne voisine ou le dépôt au local.</div></div>
+<div class="no"><div class="noimgs"><img src="visuels-noel/05-refuse-mouille.svg" alt=""><img src="visuels-noel/05-refuse-tache.svg" alt=""><img src="visuels-noel/05-refuse-vrac.svg" alt=""><img src="visuels-noel/05-refuse-non-textile.svg" alt=""></div><div><b>Nous ne prenons pas</b> (liste à valider par l'équipe) : textiles mouillés ou souillés, vêtements en vrac hors sac, objets non textiles. Une borne pleine ? Merci de ne pas laisser vos sacs au pied : utilisez une borne voisine ou le dépôt au local.</div></div>
 </div></div>
 
 <div class="band" style="padding-top:0" id="trouver"><div class="in finder">
@@ -503,7 +479,7 @@ footer:before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;
 <section data-page="boutiques" hidden data-title="Nos boutiques solidaires : FripesChic, O'Kilo, Beauaime, Chez Auguste | Coud'Pouce" data-desc="Horaires, adresses et téléphones des boutiques solidaires Coud'Pouce à Coudekerque-Branche et Dunkerque : friperie, vente au poids, créations et salon de thé.">
 <div class="ph-head"><div class="in">
 <div><div class="crumbs"><a href="#accueil">Accueil</a> › Nos boutiques</div><h1>Nos boutiques solidaires</h1><p>Des vêtements collectés et triés par nos équipes, à prix juste et accessible pour tous.</p><div class="shopnav" id="shopnav"></div></div>
-<img class="phimg" src="../visuels/generes/03-entete-boutiques.svg" alt="Dessin d'une devanture de boutique solidaire">
+<img class="phimg" src="visuels-noel/03-entete-boutiques.svg" alt="Dessin d'une devanture de boutique solidaire">
 </div></div>
 <div class="band" style="padding-top:8px"><div class="in" id="shops"></div></div>
 </section>
@@ -512,7 +488,7 @@ footer:before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;
 <section data-page="emploi" hidden data-title="Travailler chez nous : 35 postes en insertion | Coud'Pouce" data-desc="Coud'Pouce recrute des salariés en insertion (CDDI de 6 à 24 mois) : chauffeur, manutentionnaire, couturier, vendeur. Conditions et démarche pour postuler.">
 <div class="ph-head"><div class="in">
 <div><div class="crumbs"><a href="#accueil">Accueil</a> › Travailler chez nous</div><h1>Besoin d'un emploi ?</h1><p>Avec 35 postes en insertion, nous recrutons régulièrement.</p></div>
-<img class="phimg" src="../visuels/generes/03-entete-emploi.svg" alt="Dessin d'une machine à coudre et d'un badge de salarié">
+<img class="phimg" src="visuels-noel/03-entete-emploi.svg" alt="Dessin d'une machine à coudre et d'un badge de salarié">
 </div></div>
 <div class="band"><div class="in split">
 <div>
@@ -531,10 +507,10 @@ footer:before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;
 <div class="band"><div class="in">
 <h2>Votre parcours chez nous</h2>
 <ol class="steps" style="margin-top:22px">
-<li><img class="stepimg" src="../visuels/generes/06-emploi-1-candidature.svg" alt=""><br><strong>1. Candidature</strong><br>Sur la plateforme de l'inclusion ou CV remis en main propre.</li>
-<li><img class="stepimg" src="../visuels/generes/06-emploi-2-entretien.svg" alt=""><br><strong>2. Contrat de 6 à 24 mois</strong><br>Un CDDI, un salaire, une équipe.</li>
-<li><img class="stepimg" src="../visuels/generes/06-emploi-3-accompagnement.svg" alt=""><br><strong>3. Formation et accompagnement</strong><br>Un suivi individuel pour construire votre projet professionnel.</li>
-<li><img class="stepimg" src="../visuels/generes/06-emploi-4-reussite.svg" alt=""><br><strong>4. Après Coud'Pouce</strong><br>Emploi durable ou formation, comme Pierre chez Triselec ou Bertrand en CDI chez ISA.</li>
+<li><img class="stepimg" src="visuels-noel/06-emploi-1-candidature.svg" alt=""><br><strong>1. Candidature</strong><br>Sur la plateforme de l'inclusion ou CV remis en main propre.</li>
+<li><img class="stepimg" src="visuels-noel/06-emploi-2-entretien.svg" alt=""><br><strong>2. Contrat de 6 à 24 mois</strong><br>Un CDDI, un salaire, une équipe.</li>
+<li><img class="stepimg" src="visuels-noel/06-emploi-3-accompagnement.svg" alt=""><br><strong>3. Formation et accompagnement</strong><br>Un suivi individuel pour construire votre projet professionnel.</li>
+<li><img class="stepimg" src="visuels-noel/06-emploi-4-reussite.svg" alt=""><br><strong>4. Après Coud'Pouce</strong><br>Emploi durable ou formation, comme Pierre chez Triselec ou Bertrand en CDI chez ISA.</li>
 </ol>
 </div></div>
 <div class="band stats"><div class="in split">
@@ -559,7 +535,7 @@ footer:before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;
 <section data-page="association" hidden data-title="L'association : mission, équipe, chiffres | Coud'Pouce" data-desc="Coud'Pouce pour l'Emploi, chantier d'insertion par le recyclage textile depuis 2008 à Coudekerque-Branche : mission, équipe, conseil d'administration, bilans et partenaires.">
 <div class="ph-head"><div class="in">
 <div><div class="crumbs"><a href="#accueil">Accueil</a> › L'association</div><h1>Association et insertion</h1><p>Coud'Pouce pour l'Emploi est une association loi 1901 de Coudekerque-Branche, chantier d'insertion depuis 2008.</p></div>
-<img class="phimg" src="../visuels/generes/03-entete-association.svg" alt="Dessin d'un t-shirt avec un cœur cousu">
+<img class="phimg" src="visuels-noel/03-entete-association.svg" alt="Dessin d'un t-shirt avec un cœur cousu">
 </div></div>
 <div class="band"><div class="in split">
 <div>
@@ -572,9 +548,9 @@ footer:before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;
 <div class="band" style="background:var(--panel)"><div class="in">
 <h2>Un projet global</h2>
 <div class="three" style="margin-top:20px">
-<div><img class="enjimg" src="../visuels/generes/07-enjeu-social.svg" alt=""><h3>Social</h3>Lutter contre le chômage par l'emploi et l'accompagnement.</div>
-<div><img class="enjimg" src="../visuels/generes/07-enjeu-economique.svg" alt=""><h3>Économique</h3>Lutter contre la pauvreté avec des vêtements à prix solidaire.</div>
-<div><img class="enjimg" src="../visuels/generes/07-enjeu-environnement.svg" alt=""><h3>Environnemental</h3>Donner une seconde vie au textile et limiter les déchets.</div>
+<div><img class="enjimg" src="visuels-noel/07-enjeu-social.svg" alt=""><h3>Social</h3>Lutter contre le chômage par l'emploi et l'accompagnement.</div>
+<div><img class="enjimg" src="visuels-noel/07-enjeu-economique.svg" alt=""><h3>Économique</h3>Lutter contre la pauvreté avec des vêtements à prix solidaire.</div>
+<div><img class="enjimg" src="visuels-noel/07-enjeu-environnement.svg" alt=""><h3>Environnemental</h3>Donner une seconde vie au textile et limiter les déchets.</div>
 </div>
 </div></div>
 <div class="band"><div class="in">
@@ -618,7 +594,7 @@ footer:before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;
 <section data-page="actus" hidden data-title="Actus et médias : photos, vidéos, presse | Coud'Pouce" data-desc="Actualités de l'association Coud'Pouce, albums photo des défilés et shootings, vidéos et articles de presse depuis 2012.">
 <div class="ph-head"><div class="in">
 <div><div class="crumbs"><a href="#accueil">Accueil</a> › Actus et médias</div><h1>Actus et médias</h1><p>La vie de l'association en articles, photos, vidéos et presse.</p></div>
-<img class="phimg" src="../visuels/generes/03-entete-actus.svg" alt="Dessin d'un journal et d'un appareil photo">
+<img class="phimg" src="visuels-noel/03-entete-actus.svg" alt="Dessin d'un journal et d'un appareil photo">
 </div></div>
 <div class="band"><div class="in">
 <h2>Actualités</h2>
@@ -647,7 +623,7 @@ footer:before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;
 <section data-page="contact" hidden data-title="Contact et questions fréquentes | Coud'Pouce" data-desc="Contacter l'association Coud'Pouce, 28 rue Blanqui à Coudekerque-Branche : téléphone, courriel, horaires des bureaux et réponses aux questions fréquentes.">
 <div class="ph-head"><div class="in">
 <div><div class="crumbs"><a href="#accueil">Accueil</a> › Contact</div><h1>Nous contacter</h1><p>Besoin d'une information ? Nous vous répondons du lundi au vendredi.</p></div>
-<img class="phimg" src="../visuels/generes/03-entete-contact.svg" alt="Dessin d'une enveloppe et d'une bulle de dialogue">
+<img class="phimg" src="visuels-noel/03-entete-contact.svg" alt="Dessin d'une enveloppe et d'une bulle de dialogue">
 </div></div>
 <div class="band"><div class="in split" style="align-items:start">
 <div>
@@ -925,12 +901,17 @@ document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return
 addEventListener('hashchange',show);show();
 }
 
-(()=>{const n=new Date(),y=n.getMonth()===0&&n.getDate()<10?n.getFullYear()-1:n.getFullYear();const e=document.getElementById('xyear');if(e)e.textContent=y;
-const c=document.getElementById('xcount');if(!c)return;const d=new Date(n.getFullYear(),n.getMonth(),n.getDate());
-const noel=new Date(d.getFullYear(),11,25),an=new Date(d.getFullYear()+1,0,1),j=t=>Math.round((t-d)/864e5);
-if(d<noel){const k=j(noel);c.textContent=k===1?'🎄 Noël, c\'est demain !':'🎄 Plus que '+k+' jours avant Noël';}
-else if(d.getMonth()===11){const k=j(an);c.textContent=k===1?'✨ Dernier jour de '+d.getFullYear()+' : merci pour vos dons !':'✨ J-'+k+' avant '+(d.getFullYear()+1)+' : merci pour vos dons cette année';}
-else if(d.getMonth()===0&&d.getDate()<10)c.textContent='✨ Toute l\'équipe vous souhaite une belle année '+d.getFullYear()+' !';})();
+(()=>{const c=document.getElementById('snowfall');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const x=c.getContext('2d');let W,H,F=[];
+const mk=a=>({x:Math.random()*W,y:a?Math.random()*H:-20,r:4+Math.random()*7,v:.3+Math.random()*.8,p:Math.random()*6.28,a:Math.random()*6.28,s:(Math.random()-.5)*.012,o:.55+Math.random()*.4});
+const size=()=>{const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);const n=Math.round(Math.min(60,W*H/22000));while(F.length<n)F.push(mk(true));F.length=n};
+const flake=k=>{x.save();x.translate(k.x,k.y);x.rotate(k.a);x.globalAlpha=k.o;const r=k.r;
+ for(const [col,w] of [['rgba(255,255,255,.95)',Math.max(2.4,r*.32)],['#8fb2d3',Math.max(1.1,r*.14)]]){x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.beginPath();
+  for(let b=0;b<6;b++){const t=b*Math.PI/3,cx=Math.cos(t),sy=Math.sin(t);x.moveTo(0,0);x.lineTo(cx*r,sy*r);
+   const m=r*.55,q=r*.3;for(const d of [-1,1]){const u=t+d*Math.PI/4;x.moveTo(cx*m,sy*m);x.lineTo(cx*m+Math.cos(u)*q,sy*m+Math.sin(u)*q)}}
+  x.stroke()}
+ x.restore()};
+addEventListener('resize',size);size();
+(function f(){x.clearRect(0,0,W,H);for(const k of F){k.y+=k.v;k.p+=.012;k.a+=k.s;k.x+=Math.sin(k.p)*.4;if(k.y>H+20)Object.assign(k,mk(false));flake(k)}requestAnimationFrame(f)})();})();
 </script>
 </body>
 </html>
