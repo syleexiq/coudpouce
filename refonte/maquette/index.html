@@ -286,12 +286,8 @@ dialog.vp{max-width:min(1200px,96vw)}
 .mapframe{background:#fff;border-radius:18px;padding:8px;margin-top:14px}
 .mapframe iframe{display:block;width:100%;height:620px;border:0;border-radius:12px}
 @media(max-width:700px){.mapframe iframe{height:520px}}
-.fbwrap{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:32px;align-items:start;margin-top:20px}
-@media(max-width:900px){.fbwrap{grid-template-columns:1fr}}
-.fbfeed{background:#fff;border-radius:16px;min-height:300px;outline:2px dashed var(--line);outline-offset:-9px;display:grid;place-items:center;overflow:hidden}
-.fbfeed iframe{display:block}
-.fbgate{padding:32px;text-align:center;max-width:380px}
-.fbgate p{margin:8px auto 16px;color:var(--soft);font-size:15px}
+.new .fbtag{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#1877F2;color:#fff;font:700 12px/1 Arial,sans-serif;margin-right:6px;vertical-align:-3px}
+.new .newlink{display:inline-block;margin-top:12px;font-weight:600;font-size:14px}
 </style>
 </head>
 <body>
@@ -566,19 +562,8 @@ dialog.vp{max-width:min(1200px,96vw)}
 </div></div>
 <div class="band"><div class="in">
 <h2>Actualités</h2>
-<div class="fbwrap">
-<div class="fbfeed" id="fbfeed">
-<div class="fbgate">
-<b>Nos dernières publications Facebook</b>
-<p>Elles s'affichent automatiquement si vous acceptez les cookies. Vous avez refusé ? Vous pouvez les afficher pour cette visite.</p>
-<button class="btn" type="button" id="fbload">Afficher les publications</button>
-</div>
-</div>
-<div class="fbside">
-<p>Toute notre vie au quotidien : arrivages en boutique, ateliers, défilés, offres d'emploi. Les publications sont reprises en direct de notre page Facebook.</p>
-<p style="margin-top:12px"><a class="btn o" href="https://www.facebook.com/coudpouce.cdk/" target="_blank" rel="noopener">Suivre Coud'Pouce sur Facebook ↗</a></p>
-</div>
-</div>
+<div class="news" id="allNews"></div>
+<p style="margin-top:18px"><a class="btn o" href="https://www.facebook.com/coudpouce.cdk/" target="_blank" rel="noopener">Toutes nos publications sur Facebook ↗</a></p>
 </div></div>
 <div class="band" style="background:var(--panel)"><div class="in">
 <h2>Albums photo</h2>
@@ -694,7 +679,7 @@ dialog.vp{max-width:min(1200px,96vw)}
 
 <div class="cookie" id="cookie" role="dialog" aria-labelledby="ck-t" hidden>
 <b id="ck-t">Vos choix sur ce site</b>
-<p>Nous mesurons l'audience du site, sans publicité, et affichons nos publications Facebook dans les actualités. Facebook dépose alors ses propres cookies. Si vous refusez, tout le reste du site fonctionne normalement.</p>
+<p>Nous mesurons l'audience du site, sans publicité, pour l'améliorer. Vous pouvez accepter ou refuser, cela ne change rien à votre visite.</p>
 <div class="row"><button class="btn o" type="button" data-ck="refus">Tout refuser</button><button class="btn o" type="button" data-ck="ok">Tout accepter</button><a class="btn o" href="#donnees" data-ck="plus" style="border-color:transparent">En savoir plus</a></div>
 </div>
 
@@ -768,11 +753,24 @@ const tab=b=>{tabs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on)
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)tab(b)});
 document.querySelector('.tabs').addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;if(e.key==='ArrowRight')tab(tabs[(i+1)%tabs.length]);if(e.key==='ArrowLeft')tab(tabs[(i+tabs.length-1)%tabs.length])});
 
-const news=[['Décembre 2026','Un chantier d\'insertion cofinancé par l\'Europe','Notre action d\'accompagnement socio-professionnel, portée avec le PLIE du Dunkerquois, est cofinancée à hauteur de 22 500 € par le FSE au titre du Fonds pour une transition juste.'],['2025','46 personnes accompagnées','En 2025, 46 salariés en insertion ont été accompagnés et 393 tonnes de vêtements valorisées grâce à vos dons.'],['2022','Un nouvel espace pour vous accueillir','Vos dons ont financé un extérieur plus agréable, l\'agrandissement de l\'espace client (Beauaime et bibliothèque) et la naissance de Chez Auguste.']];
-const nw=a=>a.map(([d,t,x])=>`<article class="new"><time>${d}</time><h3 style="margin-top:6px">${t}</h3><p style="margin:0">${x}</p></article>`).join('');
-$('homeNews').innerHTML=nw(news);
-const fbShow=()=>{const w=Math.min(500,Math.max(280,$('fbfeed').clientWidth|0));$('fbfeed').innerHTML=`<iframe title="Publications Facebook de Coud'Pouce" src="https://www.facebook.com/plugins/page.php?href=${encodeURIComponent('https://www.facebook.com/coudpouce.cdk/')}&tabs=timeline&width=${w}&height=720&small_header=true&adapt_container_width=true&hide_cover=true&show_facepile=false&locale=fr_FR" width="${w}" height="720" style="border:0;overflow:hidden;max-width:100%" scrolling="no" allow="encrypted-media; clipboard-write; picture-in-picture; web-share" loading="lazy"></iframe>`};
-$('fbload').addEventListener('click',fbShow);
+const FB='https://www.facebook.com/coudpouce.cdk/';
+const news=[['25 décembre 2026','Joyeux Noël à tous !','Toute l\'équipe de Coud\'Pouce pour l\'emploi vous souhaite un merveilleux Noël, rempli de bonheur, de partage, de joie et de beaux moments auprès de ceux qui vous sont chers.'],['24 décembre 2026','Fermeture à 17 h ce jeudi 24 décembre','Parce que Noël est aussi un moment à partager, FripesChic, Chez Auguste et O\'Kilo & Co ferment exceptionnellement plus tôt. Toute l\'équipe vous souhaite de très belles fêtes de fin d\'année !'],['19 novembre 2026','Notre défilé dans Le Phare dunkerquois','Une belle mise en lumière de notre défilé, de nos équipes et de nos salariés en parcours d\'insertion. Cocktail dînatoire à 19 h 30 sur réservation, défilé de mode à 20 h 30 en entrée libre.']];
+const nw=a=>a.map(([d,t,x])=>`<article class="new"><time><span class="fbtag" aria-hidden="true">f</span>${d}</time><h3 style="margin-top:6px">${t}</h3><p style="margin:0">${x}</p><a class="newlink" href="${FB}" target="_blank" rel="noopener">Lire sur Facebook ↗</a></article>`).join('');
+$('homeNews').innerHTML=nw(news);$('allNews').innerHTML=nw(news);
+// actualités : 3 dernières publications Facebook, via le script Google du panneau (action=fb)
+const FB_API='https://script.google.com/macros/s/AKfycbz72Vm1enhZaPk6MkDDegcho7bVd5tCBbUf1W9TBpPgZaPsJuJdWt7Bk9i6_80IPM6JGw/exec?action=fb';
+const escH=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fbDate=d=>{try{return new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}catch(_){return ''}};
+const fbCut=(t,n)=>t.length>n?t.slice(0,t.lastIndexOf(' ',n)>n*.6?t.lastIndexOf(' ',n):n).replace(/[\s,;:.–-]+$/,'')+'…':t;
+const fbEmo=/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{FE0F}\u{200D}]/gu;
+const fbCard=p=>{
+ const t=String(p.texte||'').replace(/\s+/g,' ').trim();
+ const m=t.match(/^(.{8,80}?[.!?…])(\s|$)/);
+ const titre=m?m[1].replace(fbEmo,'').replace(/\s+/g,' ').trim():'';
+ const corps=(m?t.slice(m[0].length):t).replace(/^[\s\p{Extended_Pictographic}\u{FE0F}\u{200D}]+/u,'');
+ return `<article class="new"><time><span class="fbtag" aria-hidden="true">f</span>${escH(fbDate(p.date))}</time>${titre?`<h3 style="margin-top:6px">${escH(titre)}</h3>`:''}${corps?`<p style="margin:${titre?0:'8px 0 0'}">${escH(fbCut(corps,titre?190:230))}</p>`:''}<a class="newlink" href="${escH(p.lien)}" target="_blank" rel="noopener">Lire sur Facebook ↗</a></article>`;
+};
+fetch(FB_API).then(r=>r.json()).then(j=>{if(j&&j.ok&&Array.isArray(j.posts)&&j.posts.length){const h=j.posts.filter(p=>String(p.texte||'').trim()).slice(0,3).map(fbCard).join('');$('homeNews').innerHTML=h;$('allNews').innerHTML=h}}).catch(()=>{});
 
 
 // visionneuse
@@ -844,8 +842,7 @@ const ck=$('cookie');
 const ckGet=()=>{try{return localStorage.getItem('cp-cookies')}catch(_){return null}};
 const ckSet=v=>{try{localStorage.setItem('cp-cookies',v)}catch(_){}};
 if(!ckGet())ck.hidden=false;
-ck.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;if(b.dataset.ck!=='plus')ckSet(b.dataset.ck);ck.hidden=true;if(b.dataset.ck==='ok')fbShow()});
-if(ckGet()==='ok')fbShow();
+ck.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;if(b.dataset.ck!=='plus')ckSet(b.dataset.ck);ck.hidden=true});
 $('reopenCookies').onclick=()=>{ck.hidden=false;ck.querySelector('button').focus()};
 
 // routage
