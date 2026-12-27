@@ -178,8 +178,7 @@ dialog::backdrop{background:rgba(31,39,51,.45)}
 <h1>Publier sur Vinted</h1>
 <p class="muted">Vinted n'autorise pas la publication automatique. Ouvrez « Vendre » sur vinted.fr (compte Vinted Pro), puis copiez chaque champ dans l'ordre ci-dessous.</p>
 <div class="row"><label style="min-width:280px">Article à publier<select id="pubSel"></select></label>
-<a class="btn o" id="openVinted" href="https://www.vinted.fr/items/new" target="_blank" rel="noopener">Ouvrir « Vendre » sur Vinted, côte à côte ↗</a></div>
-<p class="small muted" id="sideHint" hidden style="margin:10px 0 0"></p>
+<a class="btn o" href="https://www.vinted.fr/items/new" target="_blank" rel="noopener">Ouvrir « Vendre » sur Vinted ↗</a></div>
 </div>
 <div class="card" id="pubCard"></div>
 </section>
@@ -551,25 +550,7 @@ $('s-local').addEventListener('click',()=>{API.token='';sessionStorage.removeIte
 
 /* ---------- démarrage ---------- */
 renderSettings();
-loadStock().then(()=>{modeView();loadDraft();refresh();if(location.hash==='#publier')go('publier')});
-
-/* ---------- côte à côte : Vinted à droite, l'atelier à gauche ---------- */
-(()=>{
- const half=()=>{const L=screen.availLeft||0,T=screen.availTop||0,W=screen.availWidth,H=screen.availHeight;return {L,T,W:Math.floor(W/2),H}};
- let vw=null;
- $('openVinted').addEventListener('click',e=>{
-  e.preventDefault();const h=half();
-  // fenêtre Vinted : moitié droite de l'écran (ouverte par un clic, donc non bloquée)
-  if(vw&&!vw.closed){try{vw.moveTo(h.L+h.W,h.T);vw.resizeTo(h.W,h.H)}catch(_){}vw.focus()}
-  else vw=window.open('https://www.vinted.fr/items/new','vinted',`popup=yes,left=${h.L+h.W},top=${h.T},width=${h.W},height=${h.H}`);
-  if(!vw){location.href='https://www.vinted.fr/items/new';return}
-  // l'atelier : moitié gauche. Le navigateur ne l'autorise que si l'atelier a lui-même été ouvert en fenêtre « côte à côte »
-  const w0=outerWidth;try{moveTo(h.L,h.T);resizeTo(h.W,h.H)}catch(_){}
-  setTimeout(()=>{if(Math.abs(outerWidth-h.W)>40){const p=$('sideHint');p.hidden=false;
-   p.innerHTML='Vinted s\'est ouvert à droite. Le navigateur ne laisse pas une page déplacer sa propre fenêtre : <button class="btn s o" type="button" id="sideMe">Ouvrir l\'atelier à gauche</button> (une seule fois : ensuite tout se place seul), ou appuyez sur <b>Windows + ←</b>.';
-   $('sideMe').onclick=()=>{const w=window.open(location.href.split('#')[0]+'#publier','atelier',`popup=yes,left=${h.L},top=${h.T},width=${h.W},height=${h.H}`);if(w){p.innerHTML='L\'atelier est ouvert à gauche : vous pouvez fermer cet onglet-ci.'}}}},250);
- });
-})();
+loadStock().then(()=>{modeView();loadDraft();refresh()});
 </script>
 </body>
 </html>
