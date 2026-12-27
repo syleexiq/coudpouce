@@ -753,12 +753,12 @@ const lieu=b=>{const n=String(b.nom||'');const i=n.lastIndexOf(' - ');return i>-
 let B=[],sel='',cur=-1,lmap=null,mk=[];
 const q=$('q'),chips=$('chips');
 document.querySelector('.mleg .bpin').innerHTML=BIN;
-const ic=(b,st)=>b.type==='boutique'?L.divIcon({className:'',html:'<div class="bshop"><img src="'+U+'2023/04/Logo-noir-Coudpouce-svg.svg" alt=""></div>',iconSize:[58,46],iconAnchor:[29,23]}):L.divIcon({className:'',html:'<div class="bpin '+st+'">'+BIN+'</div>',iconSize:st==='on'?[44,44]:[30,30],iconAnchor:st==='on'?[22,22]:[15,15]});
+const ic=(b,st)=>b.type==='boutique'?L.divIcon({className:'',html:'<div class="bshop"><img src="'+U+'2023/04/Logo-noir-Coudpouce-svg.svg" alt=""></div>',iconSize:[58,46],iconAnchor:[7,44]}):L.divIcon({className:'',html:'<div class="bpin '+st+'">'+BIN+'</div>',iconSize:st==='on'?[44,44]:[30,30],iconAnchor:st==='on'?[22,22]:[15,15]});
 const match=b=>{const t=norm(q.value.trim());return(!sel||b.commune===sel)&&(!t||norm(b.nom+' '+b.adr+' '+b.com+' '+b.commune).includes(t))};
 const drawPts=()=>{const r=B.map((b,i)=>[b,i]).filter(([b])=>match(b));const n=r.filter(([b])=>b.type!=='boutique').length;
  $('count').textContent=r.length?`${n} borne${n>1?'s':''} de collecte`+(r.length>n?' et le dépôt au local':''):'Aucune borne trouvée : essayez une commune voisine ou déposez au local.';
  $('pts').innerHTML=r.map(([b,i])=>`<div class="pt${i===cur?' on':''}" id="pt-${i}"><b>${esc(b.type==='boutique'?'Boutique et dépôt':b.commune)}</b>${esc(b.type==='boutique'?b.nom:lieu(b))}${b.adr?`<span class="small">${esc(b.adr)}</span>`:''}${b.com?`<span class="small muted">${esc(b.com)}</span>`:''}${b.photo&&/^https:/.test(b.photo)?`<img src="${esc(b.photo)}" alt="Photo de la borne ${esc(lieu(b))}" loading="lazy">`:''}<button type="button" data-i="${i}">Voir sur la carte</button><a href="https://www.google.com/maps/dir/?api=1&amp;destination=${Number(b.lat)},${Number(b.lng)}">Itinéraire →</a></div>`).join('');
- mk.forEach((m,i)=>{const ok=match(B[i]);m.setIcon(ic(B[i],i===cur?'on':ok?'':'off'));m.setZIndexOffset(B[i].type==='boutique'?500:ok?100:0)})};
+ mk.forEach((m,i)=>{const ok=match(B[i]);m.setIcon(ic(B[i],i===cur?'on':ok?'':'off'));m.setZIndexOffset(B[i].type==='boutique'?1000:ok?100:0)})};
 const pickB=(i,fly)=>{cur=i;drawPts();if(lmap&&fly)lmap.flyTo([B[i].lat,B[i].lng],16,{duration:.6});const el=$('pt-'+i);if(el)el.scrollIntoView({block:'nearest'})};
 const pick=c=>{sel=c;cur=-1;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c));drawPts();
  if(lmap){const r=B.filter(match);if(r.length)lmap.flyToBounds(r.map(b=>[b.lat,b.lng]),{padding:[40,40],maxZoom:15,duration:.6})}};
