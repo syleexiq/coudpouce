@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Atelier Vinted · Coud'Pouce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffd02a;--y2:#fff3c4;--ink:#1f2733;--soft:#5b6470;--bg:#fbfaf6;--panel:#fff;--line:#e5e1d6;--ok:#1f8a4c;--ko:#c8323c;--blue:#09b1ba}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--ink);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 22px;position:sticky;top:0;z-index:10}
+header b{font-weight:800;font-size:18px}header b span{color:var(--y)}
+nav{display:flex;gap:4px;margin-left:12px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#cfd5de;padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:600}
+nav button[aria-current=true]{background:var(--y);color:var(--ink)}
+#mode{margin-left:auto;font-size:13px;color:#cfd5de}
+main{max-width:1280px;margin:0 auto;padding:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:0 0 12px}
+.muted{color:var(--soft)}.small{font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--y);border:2px solid var(--y);border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn.o{background:#fff;border-color:var(--ink)}.btn.k{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.s{padding:4px 12px;font-size:13px}.btn:disabled{opacity:.45;cursor:default}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px}
+input,select,textarea{border:1.5px solid #cfcbc0;border-radius:10px;padding:9px 11px;background:#fff;font-weight:400;font-size:15px}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(255,208,42,.6);border-color:var(--ink)}
+textarea{resize:vertical}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.drop{border:2.5px dashed #c9c3b3;border-radius:16px;padding:28px;text-align:center;background:#fffdf3;cursor:pointer}
+.drop.on{border-color:var(--ink);background:var(--y2)}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.shot{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;position:relative}
+.shot img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;background:#eee}
+.shot .n{position:absolute;left:10px;top:10px;background:var(--ink);color:#fff;border-radius:999px;font-size:12px;padding:1px 8px}
+.shot .cutb{position:absolute;right:10px;top:10px;background:var(--ok);color:#fff;border-radius:999px;font-size:11px;padding:1px 8px}
+.shot .tools{display:flex;justify-content:space-between;margin-top:4px}
+.shot .tools button{border:0;background:#f1efe8;border-radius:8px;padding:2px 8px;cursor:pointer}
+.status{font-size:13px;color:var(--soft);min-height:20px}
+.out{background:#f7f5ee;border-radius:12px;padding:12px 14px;white-space:pre-wrap;font-size:14px;position:relative}
+.copy{position:absolute;right:8px;top:8px}
+.field{display:grid;grid-template-columns:140px 1fr auto;gap:10px;align-items:start;padding:8px 0;border-bottom:1px dashed var(--line)}
+.field b{font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+td img{width:42px;height:56px;object-fit:cover;border-radius:6px;display:block}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+.st-prepa{background:#eee}.st-pret{background:var(--y2)}.st-ligne{background:#d9f4f5;color:#066}.st-vendu{background:#ddf3e4;color:#14532d}.st-envoye{background:#e7e3ff;color:#3b2a8a}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.kpi b{display:block;font-size:26px;font-weight:800}
+.hint{background:#eef9fa;border-left:4px solid var(--blue);padding:10px 14px;border-radius:8px;font-size:14px}
+.warn{background:#fff4e5;border-left:4px solid #e8a33a;padding:10px 14px;border-radius:8px;font-size:14px}
+.toast{position:fixed;right:18px;bottom:18px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+section[hidden]{display:none}
+.banner{background:#fde7e9;color:#7a1a22;border-bottom:2px solid var(--ko);padding:10px 22px;font-weight:600;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.banner[hidden]{display:none}
+.banner button{background:#fff;border:1.5px solid #7a1a22;border-radius:999px;padding:3px 12px;cursor:pointer;font-weight:600}
+.cnt{display:block;font-weight:400;font-size:11px;color:var(--soft)}.cnt.over{color:var(--ko);font-weight:600}
+dialog{border:0;border-radius:16px;padding:22px;max-width:380px;width:92vw;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(31,39,51,.45)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.steps li{counter-increment:s;padding-left:34px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--y);font-weight:800;display:grid;place-items:center;font-size:13px}
+.swatch{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px #bbb;cursor:pointer}
+.swatch[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.field{grid-template-columns:1fr}}
+@media print{header,nav,.noprint{display:none!important}main{padding:0}.card{border:0}}
+/* étiquettes */
+#labels{display:none}
+@media print{body.printing-labels main>*:not(#labels){display:none!important}body.printing-labels #labels{display:grid;grid-template-columns:repeat(3,63.5mm);gap:0;}
+.lab{width:63.5mm;height:38.1mm;padding:4mm;border:1px dashed #bbb;font:10pt Poppins,sans-serif;overflow:hidden}.lab b{font-size:16pt;display:block}}
+</style>
+</head>
+<body>
+<header>
+<b>Atelier <span>Vinted</span></b>
+<nav id="nav">
+<button data-tab="nouveau" aria-current="true">1. Nouvel article</button>
+<button data-tab="stock">2. Stock</button>
+<button data-tab="publier">3. Publier</button>
+<button data-tab="reglages">Réglages</button>
+</nav>
+<span id="mode"></span>
+</header>
+<div id="banner" class="banner" hidden></div>
+<main>
+
+<!-- ================= NOUVEL ARTICLE ================= -->
+<section data-page="nouveau">
+<div class="card">
+<div class="row" style="justify-content:space-between"><div><h1>Nouvel article <span id="skuView" class="muted"></span></h1><p class="muted" style="margin:0">Photos, fiche, puis enregistrement dans le stock. Rien n'est envoyé sur Vinted à cette étape.</p></div>
+<button class="btn o noprint" id="resetBtn" type="button">Vider le formulaire</button></div>
+</div>
+
+<div class="card">
+<h2>Photos</h2>
+<ol class="steps small muted" style="margin-bottom:12px">
+<li>Photo 1 : l'article entier, de face, sur le cintre ou à plat. Photo 2 : le dos.</li>
+<li>Ensuite : l'étiquette de marque, l'étiquette de taille et de composition, puis un gros plan de la matière.</li>
+<li>Photographiez chaque défaut. Un acheteur prévenu ne renvoie pas l'article.</li>
+</ol>
+<div class="drop" id="drop" tabindex="0" role="button">Glissez les photos ici, ou cliquez pour les choisir (JPG, PNG, HEIC converties par le téléphone)<input type="file" id="files" accept="image/*" multiple hidden></div>
+<div class="row" style="margin-top:12px">
+<label style="flex-direction:row;align-items:center;gap:8px;font-weight:400"><input type="checkbox" id="bgRemove"> Détourer (retirer le fond) – plus lent, à utiliser si le fond n'est pas propre</label>
+</div>
+<div class="status" id="photoStatus"></div>
+<div class="shots" id="shots"></div>
+</div>
+
+<div class="card">
+<h2>Fiche article</h2>
+<div class="grid g4">
+<label>Catégorie<select id="f-cat"></select></label>
+<label>Type d'article<input id="f-type" list="types" placeholder="Pull, jean, robe…"></label>
+<label>Marque<input id="f-marque" list="marques" placeholder="Sans marque si inconnue"></label>
+<label>Taille<input id="f-taille" list="tailles" placeholder="M, 38, 10 ans…"></label>
+<label>État<select id="f-etat">
+<option>Neuf avec étiquette</option><option>Neuf sans étiquette</option><option selected>Très bon état</option><option>Bon état</option><option>Satisfaisant</option></select></label>
+<label>Couleur<input id="f-couleur" list="couleurs"></label>
+<label>Matière<input id="f-matiere" list="matieres" placeholder="Coton, laine…"></label>
+<label>Style / détail<input id="f-detail" placeholder="col roulé, coupe droite…"></label>
+</div>
+<div class="grid g4" style="margin-top:14px">
+<label>Longueur (cm)<input id="f-long" type="number" min="0"></label>
+<label>Largeur aisselles (cm)<input id="f-aiss" type="number" min="0"></label>
+<label>Entrejambe / manche (cm)<input id="f-autre" type="number" min="0"></label>
+<label>Poids colis<select id="f-colis"><option>Petit (moins de 1 kg)</option><option>Moyen (1 à 2 kg)</option><option>Grand (2 à 5 kg)</option></select></label>
+</div>
+<label style="margin-top:14px">Défauts (laisser vide s'il n'y en a pas)<input id="f-defauts" placeholder="petite bouloche sur la manche droite"></label>
+<div class="grid g3" style="margin-top:14px;align-items:end">
+<label>Prix conseillé (€)<input id="f-prixConseil" readonly></label>
+<label>Prix de vente (€)<input id="f-prix" type="number" min="1" step="0.5"></label>
+<label>Emplacement en réserve<input id="f-place" placeholder="Bac A3"></label>
+</div>
+<p class="small muted" id="prixExplain" style="margin:6px 0 0"></p>
+</div>
+
+<div class="card">
+<h2>Annonce générée</h2>
+<div class="field"><b>Titre <span class="cnt" id="c-titre"></span></b><div class="out" id="o-titre"></div><button class="btn s o" data-copy="o-titre" type="button">Copier</button></div>
+<div class="field"><b>Description <span class="cnt" id="c-desc"></span></b><div class="out" id="o-desc"></div><button class="btn s o" data-copy="o-desc" type="button">Copier</button></div>
+<p class="small muted" style="margin:8px 0 0">Le texte se met à jour à chaque modification de la fiche. Vous pouvez le retoucher dans l'onglet Publier après enregistrement.</p>
+<div class="row" style="margin-top:14px">
+<button class="btn k" id="saveBtn" type="button" title="Raccourci : Ctrl+S">Enregistrer dans le stock</button>
+<button class="btn o" id="zipBtn" type="button" disabled>Télécharger les photos (.zip)</button>
+<span class="status" id="saveStatus"></span>
+</div>
+</div>
+</section>
+
+<!-- ================= STOCK ================= -->
+<section data-page="stock" hidden>
+<div class="grid g4" id="kpis" style="margin-bottom:18px"></div>
+<div class="card">
+<div class="row" style="justify-content:space-between">
+<h2 style="margin:0">Stock</h2>
+<div class="row">
+<input id="q" placeholder="Rechercher (réf., marque, type)" style="min-width:240px">
+<select id="fs"><option value="">Tous les statuts</option></select>
+<button class="btn o s" id="labelBtn" type="button">Imprimer les étiquettes</button>
+<button class="btn o s" id="csvBtn" type="button">Exporter (CSV)</button>
+<button class="btn o s" id="bakBtn" type="button" title="Sauvegarde complète du stock, réimportable">Sauvegarder</button>
+<label class="btn o s" style="flex-direction:row;font-size:13px">Restaurer<input type="file" id="bakIn" accept="application/json" hidden></label>
+</div></div>
+<div style="overflow:auto;margin-top:12px"><table><thead><tr><th></th><th>Réf.</th><th>Article</th><th>Taille</th><th>Prix</th><th>Statut</th><th>Depuis</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="small muted" id="stockNote"></p>
+</div>
+</section>
+
+<!-- ================= PUBLIER ================= -->
+<section data-page="publier" hidden>
+<div class="card">
+<h1>Publier sur Vinted</h1>
+<p class="muted">Vinted n'autorise pas la publication automatique. Ouvrez « Vendre » sur vinted.fr (compte Vinted Pro), puis copiez chaque champ dans l'ordre ci-dessous.</p>
+<div class="row"><label style="min-width:280px">Article à publier<select id="pubSel"></select></label>
+<a class="btn o" href="https://www.vinted.fr/items/new" target="_blank" rel="noopener">Ouvrir « Vendre » sur Vinted ↗</a></div>
+</div>
+<div class="card" id="pubCard"></div>
+</section>
+
+<!-- ================= REGLAGES ================= -->
+<section data-page="reglages" hidden>
+<div class="card">
+<h2>Connexion au stock partagé</h2>
+<p class="muted small">Sans connexion, l'outil fonctionne en <b>mode local</b> : le stock reste dans ce navigateur, sur ce poste. Pour un stock partagé et sauvegardé, installez le script Google (voir le guide) et collez son adresse ici.</p>
+<div class="grid g2"><label>Adresse du script Google<input id="s-api" placeholder="https://script.google.com/macros/s/…/exec"></label>
+<label>Mot de passe de l'atelier<input id="s-pass" type="password" autocomplete="current-password"></label></div>
+<div class="row" style="margin-top:12px"><button class="btn k" id="s-save" type="button">Se connecter</button><button class="btn o" id="s-local" type="button">Rester en mode local</button><span class="status" id="s-status"></span></div>
+</div>
+<div class="card">
+<h2>Studio photo</h2>
+<div class="grid g3">
+<label>Format<select id="s-format"><option value="1200x1600">1200 × 1600 (3:4, recommandé)</option><option value="1200x1500">1200 × 1500 (4:5)</option><option value="1200x1200">1200 × 1200 (carré)</option></select></label>
+<label>Marge autour de l'article (%)<input id="s-marge" type="number" min="0" max="25" value="7"></label>
+<label>Ombre portée<select id="s-ombre"><option value="1">Oui, légère</option><option value="0">Non</option></select></label>
+</div>
+<p style="margin:14px 0 6px;font-weight:600;font-size:13px">Couleur de fond (photos détourées et marges)</p>
+<div class="row" id="s-fonds"></div>
+</div>
+<div class="card">
+<h2>Grille de prix de départ (€, état « Très bon état »)</h2>
+<p class="small muted">Prix conseillé = base de la catégorie × coefficient d'état × coefficient de marque, arrondi à 0,50 €. À ajuster avec l'expérience des ventes.</p>
+<div class="grid g4" id="s-grille"></div>
+<label style="margin-top:14px">Marques « premium » (coefficient × 2), séparées par des virgules<textarea id="s-premium" rows="2"></textarea></label>
+<label style="margin-top:10px">Marques « recherchées » (coefficient × 1,4)<textarea id="s-plus" rows="2"></textarea></label>
+</div>
+<div class="card">
+<h2>Texte de l'annonce</h2>
+<label>Paragraphe de fin, ajouté à toutes les annonces<textarea id="s-sign" rows="4"></textarea></label>
+<label style="margin-top:10px">Préfixe des références<input id="s-prefix" value="CP"></label>
+<div class="row" style="margin-top:12px"><button class="btn k" id="s-apply" type="button">Enregistrer les réglages</button></div>
+</div>
+</section>
+
+<div id="labels"></div>
+</main>
+<div class="toast" id="toast"></div>
+<dialog id="soldDlg"><form method="dialog"><h2 style="margin-top:0">Article vendu</h2><p class="muted small" id="soldWhat"></p>
+<label>Prix de vente réel (€)<input id="soldPrice" type="number" min="0" step="0.5" required></label>
+<div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn o" value="cancel" formnovalidate>Annuler</button><button class="btn k" value="ok">Valider</button></div></form></dialog>
+
+<datalist id="types"><option>Pull</option><option>Gilet</option><option>Sweat</option><option>T-shirt</option><option>Chemise</option><option>Blouse</option><option>Robe</option><option>Jupe</option><option>Jean</option><option>Pantalon</option><option>Short</option><option>Manteau</option><option>Veste</option><option>Blazer</option><option>Doudoune</option><option>Combinaison</option><option>Sac à main</option><option>Écharpe</option><option>Bonnet</option><option>Baskets</option><option>Bottines</option><option>Escarpins</option><option>Body bébé</option><option>Pyjama</option><option>Ensemble</option></datalist>
+<datalist id="tailles"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>34</option><option>36</option><option>38</option><option>40</option><option>42</option><option>44</option><option>46</option><option>W28</option><option>W30</option><option>W32</option><option>3 mois</option><option>6 mois</option><option>12 mois</option><option>2 ans</option><option>4 ans</option><option>6 ans</option><option>8 ans</option><option>10 ans</option><option>12 ans</option><option>Taille unique</option></datalist>
+<datalist id="couleurs"><option>noir</option><option>blanc</option><option>écru</option><option>gris</option><option>beige</option><option>camel</option><option>marron</option><option>bleu marine</option><option>bleu</option><option>bleu ciel</option><option>vert</option><option>kaki</option><option>rouge</option><option>bordeaux</option><option>rose</option><option>violet</option><option>jaune</option><option>moutarde</option><option>orange</option><option>multicolore</option></datalist>
+<datalist id="matieres"><option>coton</option><option>coton bio</option><option>laine</option><option>laine mérinos</option><option>cachemire</option><option>lin</option><option>soie</option><option>viscose</option><option>polyester</option><option>denim</option><option>cuir</option><option>daim</option><option>velours</option><option>maille</option></datalist>
+<datalist id="marques"></datalist>
+
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- réglages ---------- */
+const DEF={api:'',format:'1200x1600',marge:7,ombre:1,fond:'#f3f0ea',prefix:'CP',
+ grille:{'Haut':8,'Pull / gilet':12,'Robe':14,'Jupe':10,'Pantalon / jean':12,'Manteau / veste':22,'Chaussures':15,'Sac / accessoire':10,'Enfant':5,'Bébé':4,'Sport':10,'Autre':8},
+ premium:'Sézane, Ba&sh, Maje, Sandro, The Kooples, Claudie Pierlot, Isabel Marant, A.P.C., Ralph Lauren, Levi\'s Vintage, Patagonia, Barbour, Burberry, Max Mara, Comptoir des Cotonniers',
+ plus:'Levi\'s, Zara, Mango, COS, Petit Bateau, Bonpoint, Jacadi, Nike, Adidas, Carhartt, Tommy Hilfiger, Lacoste, Des Petits Hauts, Armor Lux, Saint James, Kiabi Premium',
+ sign:"🌱 Article de seconde main collecté, trié et préparé par les salariés en insertion de Coud'Pouce, association de Dunkerque.\nChaque achat soutient l'emploi local et le réemploi textile.\n📦 Envoi soigné sous 48 h ouvrées."};
+let S=Object.assign({},DEF,JSON.parse(localStorage.getItem('cpv-settings')||'{}'));
+const saveS=()=>localStorage.setItem('cpv-settings',JSON.stringify(S));
+const FONDS=['#ffffff','#f3f0ea','#ece6dc','#e9eef2','#f6efe3'];
+const ETAT={'Neuf avec étiquette':1.6,'Neuf sans étiquette':1.35,'Très bon état':1,'Bon état':.75,'Satisfaisant':.5};
+const STATUTS=[['prepa','En préparation'],['pret','Prêt à publier'],['ligne','En ligne'],['vendu','Vendu'],['envoye','Envoyé']];
+const stLabel=k=>(STATUTS.find(s=>s[0]===k)||[,k])[1];
+
+/* ---------- navigation ---------- */
+const go=t=>{document.querySelectorAll('section[data-page]').forEach(s=>s.hidden=s.dataset.page!==t);document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===t));if(t==='stock')renderStock();if(t==='publier')renderPub();scrollTo(0,0)};
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.tab)});
+
+/* ---------- stockage : script Google ou local ---------- */
+const API={
+ token:sessionStorage.getItem('cpv-token')||'',
+ on(){return !!(S.api&&this.token)},
+ async call(action,data={}){
+  let r;try{r=await fetch(S.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:this.token,...data})})}
+  catch(e){banner('Stock partagé injoignable (connexion internet ?). Rien n\'a été enregistré : réessayez dans un instant.');throw new Error('connexion impossible')}
+  const j=await r.json();
+  if(!j.ok){if(j.code==='session'){this.token='';sessionStorage.removeItem('cpv-token');modeView();banner('Session expirée : reconnectez-vous pour continuer à enregistrer dans le stock partagé.','Se reconnecter',()=>go('reglages'))}throw new Error(j.error||'Erreur du script')}
+  hideBanner();return j;
+ }};
+function banner(msg,label,fn){const b=$('banner');b.innerHTML=esc(msg)+(label?` <button type="button" data-act>${esc(label)}</button>`:'')+'<button type="button" data-x aria-label="Fermer" style="margin-left:auto">✕</button>';b.hidden=false;if(label)b.querySelector('[data-act]').onclick=()=>{hideBanner();fn()};b.querySelector('[data-x]').onclick=hideBanner}
+function hideBanner(){$('banner').hidden=true}
+const LOCAL={get(){return JSON.parse(localStorage.getItem('cpv-stock')||'[]')},set(a){localStorage.setItem('cpv-stock',JSON.stringify(a))}};
+let STOCK=[];
+async function loadStock(){
+ if(S.api&&sessionStorage.getItem('cpv-was-shared')&&!API.on()){banner('Vous étiez connecté au stock partagé : reconnectez-vous pour éviter de saisir dans le mode local par erreur.','Se reconnecter',()=>go('reglages'))}
+ if(API.on()){try{STOCK=(await API.call('list')).items}catch(e){STOCK=[]}return} // jamais de repli silencieux sur le stock local
+ STOCK=LOCAL.get();
+}
+async function saveItem(it){
+ if(API.on()){const j=await API.call('save',{item:it});Object.assign(it,j.item);delete it.nouveau;delete it.base}
+ else{const a=LOCAL.get();const i=a.findIndex(x=>x.sku===it.sku);i<0?a.push(it):a[i]=it;LOCAL.set(a)}
+ const i=STOCK.findIndex(x=>x.sku===it.sku);i<0?STOCK.push(it):STOCK[i]=it;
+}
+async function delItem(sku){
+ if(API.on())await API.call('delete',{sku});else LOCAL.set(LOCAL.get().filter(x=>x.sku!==sku));
+ STOCK=STOCK.filter(x=>x.sku!==sku);PDB.del(sku).catch(()=>{});
+}
+const nextSku=()=>{const y=new Date().getFullYear(),p=`${S.prefix}-${y}-`;const n=STOCK.filter(x=>String(x.sku).startsWith(p)).map(x=>+String(x.sku).slice(p.length)||0);return p+String((n.length?Math.max(...n):0)+1).padStart(4,'0')};
+const modeView=()=>{$('mode').textContent=API.on()?'● Stock partagé (Google)':'○ Mode local (ce poste)';if(API.on())sessionStorage.setItem('cpv-was-shared','1')};
+/* les photos du poste ne doivent pas être effacées par le navigateur quand le disque se remplit */
+navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});
+
+/* ---------- studio photo ---------- */
+let SHOTS=[]; // {orig, blob, url, cut}
+/* photos gardées sur ce poste (IndexedDB), par référence */
+const PDB={db:null,
+ open(){return this.db||(this.db=new Promise((ok,ko)=>{const r=indexedDB.open('cpv-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)}))},
+ async tx(mode,fn){const db=await this.open();return new Promise((ok,ko)=>{const t=db.transaction('p',mode),st=t.objectStore('p'),q=fn(st);t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>ko(t.error)})},
+ put(sku,v){return this.tx('readwrite',st=>st.put(v,sku))},
+ get(sku){return this.tx('readonly',st=>st.get(sku))},
+ del(sku){return this.tx('readwrite',st=>st.delete(sku))}};
+let bgLib=null;
+async function removeBg(file){
+ if(!bgLib){$('photoStatus').textContent='Chargement du module de détourage (une seule fois, ~40 Mo)…';bgLib=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm')}
+ return await bgLib.removeBackground(file,{output:{format:'image/png'}});
+}
+function lumStats(d){ // percentiles de luminance pour l'auto-niveau
+ const h=new Uint32Array(256);let n=0;
+ for(let i=0;i<d.length;i+=16){if(d[i+3]<128)continue;h[(d[i]*.299+d[i+1]*.587+d[i+2]*.114)|0]++;n++}
+ let lo=0,hi=255,c=0;for(let v=0;v<256;v++){c+=h[v];if(c>n*.01){lo=v;break}}c=0;for(let v=255;v>=0;v--){c+=h[v];if(c>n*.01){hi=v;break}}
+ return {lo,hi};
+}
+let bgError='';
+/* réduit la photo du téléphone (12 Mpx et plus) à 2400 px de long : traitement 4 à 6 fois plus rapide, sans perte visible au format final */
+async function shrink(file){
+ let bmp;try{bmp=await createImageBitmap(file)}catch(e){throw new Error(/heic|heif/i.test(file.type+file.name)?'format HEIC non lu par le navigateur : réglez le téléphone sur « Le plus compatible » (JPEG)':'image illisible')}
+ const k=Math.min(1,2400/Math.max(bmp.width,bmp.height));if(k===1)return file;
+ const c=new OffscreenCanvas(Math.round(bmp.width*k),Math.round(bmp.height*k));const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(bmp,0,0,c.width,c.height);
+ return await c.convertToBlob({type:'image/jpeg',quality:.92});
+}
+async function processPhoto(file,want){
+ file=await shrink(file);
+ let src=file,cut=false;
+ if(want){try{src=await removeBg(file);cut=true}catch(e){bgError=String(e&&e.message||e);console.error(e)}}
+ const bmp=await createImageBitmap(src);
+ const [W,H]=S.format.split('x').map(Number);
+ // 1. lecture et détection de l'article (zone opaque si détouré)
+ const t=new OffscreenCanvas(bmp.width,bmp.height),tx=t.getContext('2d');tx.drawImage(bmp,0,0);
+ const id=tx.getImageData(0,0,bmp.width,bmp.height),d=id.data;
+ let box={x:0,y:0,w:bmp.width,h:bmp.height},transparent=false;
+ if(cut){let x0=1e9,y0=1e9,x1=-1,y1=-1;for(let y=0;y<bmp.height;y+=2)for(let x=0;x<bmp.width;x+=2){if(d[(y*bmp.width+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+  if(x1>0){box={x:x0,y:y0,w:x1-x0+1,h:y1-y0+1};transparent=true}}
+ // 2. auto-niveau doux (contraste) + balance des blancs « gris moyen » limitée
+ const {lo,hi}=lumStats(d);let r=0,g=0,b=0,n=0;
+ for(let i=0;i<d.length;i+=32){if(d[i+3]<128)continue;r+=d[i];g+=d[i+1];b+=d[i+2];n++}
+ const m=(r+g+b)/3/n,kr=Math.min(1.12,Math.max(.9,m/(r/n))),kg=Math.min(1.12,Math.max(.9,m/(g/n))),kb=Math.min(1.12,Math.max(.9,m/(b/n)));
+ const sc=255/Math.max(60,hi-lo),wb=[kr,kg,kb].map(k=>1+(k-1)*.6);
+ for(let i=0;i<d.length;i+=4){for(let c=0;c<3;c++){let v=(d[i+c]*wb[c]-lo)*sc;d[i+c]=v<0?0:v>255?255:v}}
+ tx.putImageData(id,0,0);
+ // 3. mise en page sur le fond
+ const o=new OffscreenCanvas(W,H),ox=o.getContext('2d');
+ ox.fillStyle=S.fond;ox.fillRect(0,0,W,H);
+ const mg=S.marge/100;
+ if(transparent){
+  const s=Math.min(W*(1-2*mg)/box.w,H*(1-2*mg)/box.h),dw=box.w*s,dh=box.h*s,dx=(W-dw)/2,dy=(H-dh)/2;
+  if(+S.ombre){ox.save();ox.filter='blur(18px)';ox.globalAlpha=.22;ox.fillStyle='#000';ox.beginPath();ox.ellipse(W/2,dy+dh+10,dw*.42,22,0,0,Math.PI*2);ox.fill();ox.restore()}
+  ox.drawImage(t,box.x,box.y,box.w,box.h,dx,dy,dw,dh);
+ }else{ // recadrage centré au bon format (remplissage)
+  const s=Math.max(W/box.w,H/box.h),dw=box.w*s,dh=box.h*s;
+  ox.drawImage(t,(W-dw)/2,(H-dh)/2,dw,dh);
+ }
+ const blob=await o.convertToBlob({type:'image/jpeg',quality:.88});
+ return {blob,cut:transparent};
+}
+let busy=false;
+function photoSummary(){
+ const want=$('bgRemove').checked,n=SHOTS.length,c=SHOTS.filter(s=>s.cut).length;
+ let t=n?`${n} photo(s) prêtes au format ${S.format.replace('x',' × ')}`:'';
+ if(n&&want)t+=c===n?', toutes détourées.':`. ⚠ ${n-c} photo(s) n'ont pas pu être détourées${bgError?' ('+bgError+')':''} : elles sont gardées telles quelles.`;
+ else if(n)t+='.';
+ if(n>20)t+=' ⚠ Vinted accepte 20 photos au maximum : retirez-en '+(n-20)+'.';
+ $('photoStatus').textContent=t;
+}
+async function addFiles(list){
+ const files=[...list].filter(f=>f.type.startsWith('image/'));
+ if(!files.length)return;busy=true;bgError='';
+ const want=$('bgRemove').checked;
+ for(let i=0;i<files.length;i++){
+  $('photoStatus').textContent=`Traitement de la photo ${i+1} sur ${files.length}${want?' (détourage)':''}…`;
+  try{const orig=await shrink(files[i]);const r=await processPhoto(orig,want);SHOTS.push({orig,blob:r.blob,cut:r.cut,url:URL.createObjectURL(r.blob)});dirty=true}
+  catch(e){console.error(e);banner(`${files[i].name} : ${e.message}.`)}
+  renderShots();
+ }
+ busy=false;photoSummary();
+}
+/* cocher ou décocher « Détourer » refait toutes les photos déjà ajoutées */
+async function reprocessAll(){
+ if(busy||!SHOTS.length){photoSummary();return}
+ busy=true;bgError='';const want=$('bgRemove').checked;
+ for(let i=0;i<SHOTS.length;i++){
+  $('photoStatus').textContent=`${want?'Détourage':'Retour au fond d\'origine'} : photo ${i+1} sur ${SHOTS.length}…`;
+  const s=SHOTS[i];if(!s.orig)continue;
+  try{const r=await processPhoto(s.orig,want);URL.revokeObjectURL(s.url);Object.assign(s,{blob:r.blob,cut:r.cut,url:URL.createObjectURL(r.blob)})}catch(e){console.error(e)}
+  renderShots();
+ }
+ busy=false;photoSummary();
+}
+$('bgRemove').addEventListener('change',reprocessAll);
+function renderShots(){
+ $('shots').innerHTML=SHOTS.map((s,i)=>`<div class="shot"><span class="n">${i+1}</span>${s.cut?'<span class="cutb">détourée</span>':''}<img src="${s.url}" alt="Photo ${i+1}"><div class="tools"><button data-mv="${i}" data-d="-1" title="Avancer">◀</button><button data-del="${i}" title="Retirer">✕</button><button data-mv="${i}" data-d="1" title="Reculer">▶</button></div></div>`).join('');
+ $('zipBtn').disabled=!SHOTS.length;
+}
+$('shots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.del){URL.revokeObjectURL(SHOTS[b.dataset.del].url);SHOTS.splice(+b.dataset.del,1)}
+ else{const i=+b.dataset.mv,j=i+(+b.dataset.d);if(j<0||j>=SHOTS.length)return;[SHOTS[i],SHOTS[j]]=[SHOTS[j],SHOTS[i]]}
+ renderShots()});
+const drop=$('drop');
+drop.addEventListener('click',()=>$('files').click());
+drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')$('files').click()});
+$('files').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('on')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('on')}));
+drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+async function zipPhotos(sku,shots){
+ const z=new JSZip();shots.forEach((s,i)=>z.file(`${sku}-${String(i+1).padStart(2,'0')}.jpg`,s.blob));
+ const b=await z.generateAsync({type:'blob'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=sku+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+$('zipBtn').addEventListener('click',()=>zipPhotos(curSku(),SHOTS));
+/* miniature légère conservée dans le stock */
+async function thumb(blob){const b=await createImageBitmap(blob),c=new OffscreenCanvas(150,200);c.getContext('2d').drawImage(b,0,0,150,200);const t=await c.convertToBlob({type:'image/jpeg',quality:.7});return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(t)})}
+
+/* ---------- fiche et annonce ---------- */
+const F=['cat','type','marque','taille','etat','couleur','matiere','detail','long','aiss','autre','colis','defauts','prix','place'];
+const val=k=>$('f-'+k).value.trim();
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+let editSku='';
+const curSku=()=>editSku||nextSku(); // en stock partagé, la référence définitive est attribuée par le script au moment d'enregistrer
+function brandCoef(m){const l=m.toLowerCase();if(!l)return [1,''];const has=list=>list.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean).some(x=>l===x||l.includes(x));
+ if(has(S.premium))return [2,'marque premium ×2'];if(has(S.plus))return [1.4,'marque recherchée ×1,4'];return [1,''];}
+function prixConseil(){
+ const base=S.grille[val('cat')]||8,ke=ETAT[val('etat')]||1,[kb,lb]=brandCoef(val('marque'));
+ const p=Math.max(2,Math.round(base*ke*kb*2)/2);
+ $('prixExplain').textContent=`${base} € (base « ${val('cat')} ») × ${String(ke).replace('.',',')} (${val('etat')})${lb?' × '+lb.slice(lb.indexOf('×')+1).trim()+' ('+lb.split(' ×')[0]+')':''} = ${p.toFixed(2).replace('.',',')} €`;
+ return p;
+}
+function titre(it){
+ const parts=[cap(it.type)||'Article',it.marque&&it.marque.toLowerCase()!=='sans marque'?it.marque:'',it.couleur,it.detail].filter(Boolean);
+ let t=parts.join(' ');if(it.taille)t+=` – T. ${it.taille}`;return t.slice(0,80);
+}
+function description(it){
+ const L=[];
+ const quoi=[cap(it.type)||'Article',it.marque&&it.marque.toLowerCase()!=='sans marque'?it.marque:'',].filter(Boolean).join(' ');
+ L.push(`${quoi}${it.matiere?` en ${it.matiere}`:''}${it.couleur?`, coloris ${it.couleur}`:''}${it.detail?`, ${it.detail}`:''}.`);
+ L.push(`État : ${it.etat.toLowerCase()}${it.defauts?` – à noter : ${it.defauts} (voir photos)`:', aucun défaut visible'}.`);
+ if(it.taille)L.push(`Taille indiquée : ${it.taille}.`);
+ const mes=[it.long&&`longueur ${it.long} cm`,it.aiss&&`aisselle à aisselle ${it.aiss} cm`,it.autre&&`${/pantalon|jean|short/i.test(it.cat+it.type)?'entrejambe':'manche'} ${it.autre} cm`].filter(Boolean);
+ if(mes.length)L.push(`Mesures à plat : ${mes.join(', ')}.`);
+ L.push('');L.push(S.sign);
+ L.push('');L.push(`Réf. ${it.sku}`);
+ const tags=[it.marque&&it.marque.toLowerCase()!=='sans marque'&&it.marque,it.type,it.matiere,'secondemain','vintage','solidaire','dunkerque'].filter(Boolean).map(x=>'#'+String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,''));
+ L.push([...new Set(tags)].join(' '));
+ return L.join('\n');
+}
+const readForm=()=>{const it={sku:curSku()};F.forEach(k=>it[k]=val(k));return it};
+const setCnt=(id,n,max)=>{const e=$(id);e.textContent=`${n} / ${max} car.`;e.classList.toggle('over',n>max)};
+function refresh(){
+ const pc=prixConseil();$('f-prixConseil').value=pc.toFixed(2);
+ if(!$('f-prix').dataset.touched)$('f-prix').value=pc;
+ const it=readForm();$('o-titre').textContent=titre(it);$('o-desc').textContent=description(it);setCnt('c-titre',$('o-titre').textContent.length,80);setCnt('c-desc',$('o-desc').textContent.length,2000);$('skuView').textContent='· '+it.sku;
+}
+let dirty=false;
+F.forEach(k=>$('f-'+k).addEventListener('input',()=>{dirty=true;refresh();saveDraft()}));
+function saveDraft(){if(editSku)return;const d={};F.forEach(k=>d[k]=$('f-'+k).value);localStorage.setItem('cpv-draft',JSON.stringify(d))}
+function loadDraft(){const d=JSON.parse(localStorage.getItem('cpv-draft')||'null');if(!d||!d.type)return;F.forEach(k=>{if(d[k]!=null)$('f-'+k).value=d[k]});if(d.prix)$('f-prix').dataset.touched=1;toast('Fiche en cours retrouvée (les photos sont à rajouter)')}
+addEventListener('beforeunload',e=>{if(dirty&&(SHOTS.length||val('type'))){e.preventDefault();e.returnValue=''}});
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){const sec=document.querySelector('section[data-page=nouveau]');if(!sec.hidden){e.preventDefault();$('saveBtn').click()}}});
+$('f-prix').addEventListener('input',()=>$('f-prix').dataset.touched=1);
+function resetForm(){editSku='';dirty=false;localStorage.removeItem('cpv-draft');F.forEach(k=>{const e=$('f-'+k);if(e.tagName==='SELECT')e.selectedIndex=k==='etat'?2:0;else e.value=''});delete $('f-prix').dataset.touched;SHOTS.forEach(s=>URL.revokeObjectURL(s.url));SHOTS=[];renderShots();$('photoStatus').textContent='';$('saveStatus').textContent='';refresh()}
+$('resetBtn').addEventListener('click',resetForm);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=$(b.dataset.copy);navigator.clipboard.writeText(t.value??t.textContent).then(()=>toast('Copié'))});
+$('saveBtn').addEventListener('click',async()=>{
+ if(busy){toast('Attendez la fin du traitement des photos');return}
+ const it=readForm();
+ if(!it.type){toast("Indiquez au moins le type d'article");$('f-type').focus();return}
+ const old=STOCK.find(x=>x.sku===it.sku)||{};
+ if(!editSku)it.nouveau=1;else it.base=old.maj||'';
+ Object.assign(it,{titre:titre(it),description:description(it),statut:old.statut||(SHOTS.length?'pret':'prepa'),cree:old.cree||new Date().toISOString(),maj:new Date().toISOString(),photos:SHOTS.length||old.photos||0,thumb:SHOTS[0]?await thumb(SHOTS[0].blob):old.thumb||''});
+ $('saveStatus').textContent='Enregistrement…';
+ try{await saveItem(it);$('saveStatus').textContent='';toast(`${it.sku} enregistré`);
+  if(SHOTS.length){await PDB.put(it.sku,{cut:$('bgRemove').checked,shots:SHOTS.map(s=>({orig:s.orig||s.blob,blob:s.blob,cut:s.cut}))});await zipPhotos(it.sku,SHOTS)}
+  else if(editSku)await PDB.del(it.sku).catch(()=>{});
+  resetForm();$('bgRemove').checked=false;
+ }catch(e){$('saveStatus').textContent='Erreur : '+e.message}
+});
+
+/* ---------- stock ---------- */
+const ago=d=>{if(!d)return'';const j=Math.floor((Date.now()-new Date(d))/864e5);return j<1?"aujourd'hui":j===1?'hier':`${j} j`};
+function renderKpis(){
+ const c=k=>STOCK.filter(x=>x.statut===k).length,v=STOCK.filter(x=>x.statut==='vendu'||x.statut==='envoye');
+ const ca=v.reduce((s,x)=>s+(+x.prixVendu||+x.prix||0),0);
+ const dl=v.filter(x=>x.enLigne&&x.vendule).map(x=>(new Date(x.vendule)-new Date(x.enLigne))/864e5);
+ $('kpis').innerHTML=[['Prêts à publier',c('pret')],['En ligne',c('ligne')],['Vendus',v.length],["Chiffre d'affaires",ca.toFixed(0)+' €'],].map(([l,n])=>`<div class="kpi"><span class="small muted">${l}</span><b>${n}</b></div>`).join('')+
+ `<p class="small muted" style="grid-column:1/-1;margin:0">${dl.length?`Délai moyen de vente : ${(dl.reduce((a,b)=>a+b,0)/dl.length).toFixed(0)} jours. `:''}${c('ligne')?`${STOCK.filter(x=>x.statut==='ligne'&&x.enLigne&&(Date.now()-new Date(x.enLigne))/864e5>30).length} article(s) en ligne depuis plus de 30 jours : pensez à baisser le prix ou à republier.`:''}</p>`;
+}
+function renderStock(){
+ renderKpis();
+ const q=$('q').value.toLowerCase(),fs=$('fs').value;
+ const list=STOCK.filter(x=>(!fs||x.statut===fs)&&(!q||[x.sku,x.marque,x.type,x.couleur].join(' ').toLowerCase().includes(q))).sort((a,b)=>String(b.sku).localeCompare(a.sku));
+ $('rows').innerHTML=list.map(x=>`<tr><td>${x.thumb?`<img src="${esc(x.thumb)}" alt="">`:''}</td><td><b>${esc(x.sku)}</b><br><span class="small muted">${esc(x.place||'')}</span></td><td>${esc(x.titre||x.type)}</td><td>${esc(x.taille)}</td><td>${(+x.prix||0).toFixed(2).replace('.',',')} €</td>
+ <td><select data-st="${esc(x.sku)}" class="pill st-${esc(x.statut)}" style="border:0">${STATUTS.map(([k,l])=>`<option value="${k}"${k===x.statut?' selected':''}>${l}</option>`).join('')}</select></td><td class="small muted">${ago(x.maj)}</td>
+ <td class="row" style="flex-wrap:nowrap"><button class="btn s o" data-pub="${esc(x.sku)}">Publier</button><button class="btn s o" data-edit="${esc(x.sku)}">Modifier</button><button class="btn s o" data-dup="${esc(x.sku)}" title="Nouvel article à partir de celui-ci (même modèle, autre taille)">Dupliquer</button><button class="btn s o" data-rm="${esc(x.sku)}" title="Supprimer">✕</button></td></tr>`).join('')||'<tr><td colspan="8" class="muted">Aucun article pour l\'instant.</td></tr>';
+ $('stockNote').textContent=API.on()?'Stock partagé : enregistré dans la feuille Google.':'Mode local : ce stock est enregistré dans ce navigateur uniquement. Exportez-le régulièrement (CSV) ou connectez le stock partagé dans Réglages.';
+}
+$('q').addEventListener('input',renderStock);$('fs').addEventListener('change',renderStock);
+function askSold(it){return new Promise(ok=>{const d=$('soldDlg');$('soldWhat').textContent=`${it.sku} · ${it.titre||it.type}`;$('soldPrice').value=it.prix;d.onclose=()=>ok(d.returnValue==='ok'?+$('soldPrice').value:null);d.returnValue='';d.showModal();$('soldPrice').select()})}
+$('rows').addEventListener('change',async e=>{const s=e.target.closest('[data-st]');if(!s)return;const it=STOCK.find(x=>x.sku===s.dataset.st);const now=new Date().toISOString();
+ const prev=it.statut,prevMaj=it.maj;it.statut=s.value;it.maj=now;if(s.value==='ligne'&&!it.enLigne)it.enLigne=now;if(s.value==='vendu'&&!it.vendule){const p=await askSold(it);if(p==null){it.statut=prev;it.maj=prevMaj;renderStock();return}it.vendule=now;it.prixVendu=p}
+ try{await saveItem(it);toast(`${it.sku} : ${stLabel(it.statut)}`)}catch(err){toast('Erreur : '+err.message)}renderStock()});
+$('rows').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.pub){go('publier');$('pubSel').value=b.dataset.pub;renderPubCard()}
+ if(b.dataset.edit){const it=STOCK.find(x=>x.sku===b.dataset.edit);resetForm();editSku=it.sku;F.forEach(k=>{if(it[k]!=null)$('f-'+k).value=it[k]});$('f-prix').dataset.touched=1;go('nouveau');refresh();
+  const ph=await PDB.get(it.sku).catch(()=>null);
+  if(ph&&ph.shots){$('bgRemove').checked=!!ph.cut;SHOTS=ph.shots.map(x=>({orig:x.orig,blob:x.blob,cut:x.cut,url:URL.createObjectURL(x.blob)}));renderShots();photoSummary()}
+  else $('photoStatus').textContent=it.photos?`Les ${it.photos} photo(s) de cet article ne sont pas sur ce poste (enregistrées ailleurs ou avant cette version) : ajoutez-les de nouveau si besoin.`:''}
+ if(b.dataset.dup){const it=STOCK.find(x=>x.sku===b.dataset.dup);resetForm();F.forEach(k=>{if(it[k]!=null&&k!=='taille'&&k!=='place'&&k!=='defauts')$('f-'+k).value=it[k]});$('f-prix').dataset.touched=1;go('nouveau');refresh();$('f-taille').focus();toast('Copie créée : indiquez la taille et ajoutez les photos')}
+ if(b.dataset.rm&&confirm(`Supprimer ${b.dataset.rm} du stock ?`)){try{await delItem(b.dataset.rm);renderStock()}catch(err){toast('Erreur : '+err.message)}}});
+$('fs').innerHTML+=STATUTS.map(([k,l])=>`<option value="${k}">${l}</option>`).join('');
+$('csvBtn').addEventListener('click',()=>{const cols=['sku','statut','type','marque','taille','etat','couleur','matiere','prix','prixVendu','place','cree','enLigne','vendule','titre'];
+ const csv=[cols.join(';')].concat(STOCK.map(x=>cols.map(c=>{let v=String(x[c]??'');if(/^[=+\-@\t]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(';'))).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='stock-vinted.csv';a.click()});
+$('bakBtn').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,date:new Date().toISOString(),stock:STOCK},null,1)],{type:'application/json'}));a.download=`sauvegarde-stock-vinted-${new Date().toISOString().slice(0,10)}.json`;a.click()});
+$('bakIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const j=JSON.parse(await f.text());if(!Array.isArray(j.stock))throw new Error('fichier non reconnu');
+  const nv=j.stock.filter(x=>x&&x.sku&&!STOCK.some(y=>y.sku===x.sku));
+  if(!confirm(`Restaurer ${nv.length} article(s) absent(s) du stock ? (les articles déjà présents ne sont pas modifiés)`))return;
+  for(const it of nv)await saveItem(it);renderStock();toast(`${nv.length} article(s) restauré(s)`)}catch(err){toast('Restauration impossible : '+err.message)}});
+$('labelBtn').addEventListener('click',()=>{const list=STOCK.filter(x=>x.statut==='pret'||x.statut==='prepa'||x.statut==='ligne');
+ $('labels').innerHTML=list.map(x=>`<div class="lab"><b>${esc(x.sku)}</b>${esc(x.type)} ${esc(x.marque)}<br>T. ${esc(x.taille)} · ${(+x.prix).toFixed(2).replace('.',',')} €<br><span style="font-size:8pt">${esc(x.place||'')}</span></div>`).join('');
+ document.body.classList.add('printing-labels');window.print();setTimeout(()=>document.body.classList.remove('printing-labels'),500)});
+
+/* ---------- publier ---------- */
+function renderPub(){const l=STOCK.filter(x=>x.statut==='pret'||x.statut==='prepa'||x.statut==='ligne');$('pubSel').innerHTML=l.map(x=>`<option value="${esc(x.sku)}">${esc(x.sku)} – ${esc(x.titre||x.type)}</option>`).join('')||'<option value="">Aucun article prêt</option>';renderPubCard()}
+function renderPubCard(){
+ const it=STOCK.find(x=>x.sku===$('pubSel').value);
+ if(!it){$('pubCard').innerHTML='<p class="muted">Enregistrez d\'abord un article dans l\'onglet « Nouvel article ».</p>';return}
+ const F2=[['Photos',`Ajoutez les ${it.photos||0} photo(s) du dossier ${it.sku}.zip, dans l'ordre (01 en premier). <button class="btn s o" type="button" id="pubZip">Retélécharger les photos</button>`,0],['Titre',it.titre,1],['Description',it.description,1],['Catégorie',`${it.cat} › ${cap(it.type)}`,0],['Marque',it.marque||'Sans marque',1],['Taille',it.taille,1],['État',it.etat,0],['Couleur',it.couleur,0],['Matière',it.matiere,0],['Prix',String(it.prix).replace('.',','),1],['Taille du colis',it.colis,0]];
+ $('pubCard').innerHTML=`<div class="hint" style="margin-bottom:12px">Suivez l'ordre du formulaire Vinted. Les champs à choisir dans une liste sur Vinted (catégorie, état, couleur…) sont indiqués sans bouton Copier.</div>`+
+ F2.map(([l,v,c],i)=>`<div class="field"><b>${l}</b><div class="out" id="p${i}" ${l==='Titre'||l==='Description'?'contenteditable="true"':''}>${l==='Photos'?v:esc(v)}</div>${c?`<button class="btn s o" data-copy="p${i}" type="button">Copier</button>`:'<span></span>'}</div>`).join('')+
+ `<div class="row" style="margin-top:14px"><button class="btn k" id="markLine" type="button">C'est publié : passer en « En ligne »</button><span class="small muted">Les retouches faites ci-dessus dans le titre ou la description sont enregistrées avec ce bouton.</span></div>`;
+ $('pubZip').onclick=async()=>{const ph=await PDB.get(it.sku).catch(()=>null);if(ph&&ph.shots)zipPhotos(it.sku,ph.shots);else toast('Photos absentes de ce poste')};
+ $('markLine').onclick=async()=>{it.titre=$('p1').textContent;it.description=$('p2').innerText;it.statut='ligne';it.enLigne=it.enLigne||new Date().toISOString();it.maj=new Date().toISOString();try{await saveItem(it);toast(`${it.sku} est en ligne`);renderPub()}catch(e){toast('Erreur : '+e.message)}};
+}
+$('pubSel').addEventListener('change',renderPubCard);
+
+/* ---------- réglages ---------- */
+function renderSettings(){
+ $('s-api').value=S.api;$('s-format').value=S.format;$('s-marge').value=S.marge;$('s-ombre').value=S.ombre;$('s-premium').value=S.premium;$('s-plus').value=S.plus;$('s-sign').value=S.sign;$('s-prefix').value=S.prefix;
+ $('s-fonds').innerHTML=FONDS.map(c=>`<button class="swatch" type="button" style="background:${c}" data-c="${c}" aria-pressed="${c===S.fond}" title="${c}"></button>`).join('');
+ $('s-grille').innerHTML=Object.entries(S.grille).map(([k,v])=>`<label>${esc(k)}<input type="number" min="1" step="0.5" data-g="${esc(k)}" value="${v}"></label>`).join('');
+ $('f-cat').innerHTML=Object.keys(S.grille).map(k=>`<option>${esc(k)}</option>`).join('');
+ $('marques').innerHTML=(S.premium+','+S.plus).split(',').map(x=>`<option>${esc(x.trim())}</option>`).join('')+'<option>Sans marque</option>';
+}
+$('s-fonds').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;S.fond=b.dataset.c;document.querySelectorAll('#s-fonds .swatch').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('s-apply').addEventListener('click',()=>{Object.assign(S,{format:$('s-format').value,marge:+$('s-marge').value,ombre:+$('s-ombre').value,premium:$('s-premium').value,plus:$('s-plus').value,sign:$('s-sign').value,prefix:$('s-prefix').value.trim()||'CP'});document.querySelectorAll('[data-g]').forEach(i=>S.grille[i.dataset.g]=+i.value);saveS();renderSettings();refresh();toast('Réglages enregistrés')});
+$('s-save').addEventListener('click',async()=>{S.api=$('s-api').value.trim();saveS();$('s-status').textContent='Connexion…';
+ try{const r=await fetch(S.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'login',password:$('s-pass').value})});const j=await r.json();if(!j.ok)throw new Error(j.error||'refusé');
+  API.token=j.token;sessionStorage.setItem('cpv-token',j.token);$('s-pass').value='';$('s-status').textContent='Connecté.';
+  const loc=LOCAL.get();if(loc.length&&confirm(`Envoyer les ${loc.length} article(s) du mode local vers le stock partagé ?`)){for(const it of loc)await API.call('save',{item:it});LOCAL.set([])}
+  await loadStock();modeView();refresh();
+ }catch(e){$('s-status').textContent='Échec : '+e.message}});
+$('s-local').addEventListener('click',()=>{API.token='';sessionStorage.removeItem('cpv-token');modeView();loadStock().then(refresh);$('s-status').textContent='Mode local.'});
+
+/* ---------- démarrage ---------- */
+renderSettings();
+loadStock().then(()=>{modeView();loadDraft();refresh()});
+</script>
+</body>
+</html>
