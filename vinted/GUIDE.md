@@ -25,10 +25,47 @@ Le logiciel égalise et recadre, mais il ne rattrape pas une photo prise n'impor
 - **Fond** : un mur ou un grand carton blanc cassé, toujours le même. Avec un fond propre, inutile de détourer (plus rapide).
 - **Lumière** : près d'une fenêtre sans soleil direct, ou deux lampes LED « lumière du jour » (5 000 K) de chaque côté. Jamais le flash.
 - **Support** : toujours le même cintre en bois (ou un mannequin) pour le porté ; à plat sur le fond pour le reste.
-- **Cadrage** : téléphone ou appareil sur trépied, à la même distance. L'article remplit le cadre.
+- **Cadrage** : appareil branché au PC, sur trépied, à la même distance. L'article remplit le cadre.
 - **Ordre des photos** : face, dos, étiquette de marque, étiquette de taille et composition, gros plan matière, chaque défaut.
 
 Option **Détourer** : à cocher quand le fond n'est pas propre. Le détourage se fait dans le navigateur, sur le poste (aucune photo n'est envoyée ailleurs). Le module (~40 Mo) se télécharge à la première utilisation, puis il est gardé en mémoire.
+
+## Photos en direct avec l'appareil branché au PC
+
+Dans « Nouvel article », le bouton **📷 Photographier avec l'appareil branché** affiche l'image de la caméra en direct. Chaque photo prise passe automatiquement au format de l'annonce (recadrage, lumière, fond).
+
+- **Quel appareil ?** Toute caméra que Windows voit comme une webcam :
+  - une webcam ou une caméra document en USB ;
+  - un appareil photo reflex ou hybride, avec le logiciel « webcam » gratuit de sa marque (Canon EOS Webcam Utility, Nikon Webcam Utility, Sony Imaging Edge Webcam, Fujifilm X Webcam) ou une carte de capture HDMI.
+- **Déclencher** : le gros bouton jaune, la barre **Espace**, ou une télécommande de présentation (touche « page suivante »). Le retardateur évite le flou quand on appuie sur l'appareil.
+- **Rotation** : si l'appareil est tourné à la verticale sur le trépied (conseillé pour les vêtements), choisissez la rotation : l'image garde toute sa définition.
+- **Cadre jaune** : la zone gardée dans l'annonce. L'article doit tenir dedans.
+- **Guidage** : l'encadré jaune indique la photo suivante (face, dos, étiquette de marque…).
+- La première fois, le navigateur demande l'autorisation d'utiliser la caméra : cliquez sur « Autoriser ».
+- Si la caméra ne s'affiche pas, fermez les logiciels qui l'utilisent déjà (Teams, Zoom, logiciel de l'appareil).
+
+## Étiquettes et code-barres
+
+Chaque article a une étiquette avec sa référence, son prix et un **code-barres** (Code 128).
+
+- **Imprimer** : cochez « Imprimer l'étiquette après l'enregistrement » dans « Nouvel article », ou utilisez « Étiquettes » dans Stock (articles cochés) ou dans Scanner.
+- **Formats** (Réglages) : planche A4 de 21 étiquettes 63,5 × 38,1 mm, planche A4 de 24 étiquettes 70 × 37 mm, ou rouleau pour imprimante d'étiquettes (57 × 32 mm ou 50 × 25 mm).
+- **Planche entamée** : indiquez la première case libre au moment d'imprimer.
+- Dans la fenêtre d'impression : marges « Aucune » et échelle 100 %. Testez d'abord sur une feuille ordinaire posée sur une planche.
+
+## Scanner (douchette)
+
+N'importe quelle douchette USB, 2,4 GHz ou Bluetooth qui fonctionne « comme un clavier » convient (par exemple Inateck BCST-21 en version 1D, environ 30 €). Aucun logiciel à installer : branchez le dongle, c'est tout.
+
+- **Page Scanner**, mode « Liste et changement de statut » : scannez les étiquettes, les articles s'ajoutent à la liste (un bip par article, un double bip grave si la référence est inconnue). Puis un clic :
+  - « Prêt à publier », « En ligne », « Vendu » (le prix réel de chaque article est demandé) ou « Expédié » ;
+  - ou « Changer l'emplacement » pour ranger tout le lot dans un bac.
+  - Un bouton **Annuler** permet de revenir en arrière après une erreur.
+- **Exemple, l'expédition** : scannez chaque colis prêt à partir, puis cliquez « Passer en Expédié ». La date d'expédition est enregistrée.
+- **Mode « Consulter un article »** : un scan affiche la fiche de l'article (statut, prix, emplacement) avec les boutons Publier, Modifier et Réimprimer l'étiquette.
+- **Scan depuis n'importe quel onglet** : un scan hors d'un champ de saisie ouvre directement la page Scanner.
+- **Étiquette abîmée** : tapez la référence complète ou seulement son numéro (par exemple 12) puis Entrée.
+- **Clavier** : l'atelier corrige tout seul une douchette réglée en clavier anglais (QWERTY) sur un PC français. Si des caractères restent faux, réglez la douchette en « French / AZERTY » avec le code de son manuel.
 
 ## Vinted Pro
 
@@ -52,6 +89,8 @@ Ouvrir la page de l'outil sur le poste dédié : tout fonctionne, le stock est g
 
 La session dure 6 heures, puis l'outil redemande le mot de passe. La feuille reste lisible et modifiable directement dans Google Sheets.
 
+**Mise à jour du script** : à chaque nouvelle version de `vinted.gs`, recollez le code puis **Déployer → Gérer les déploiements → Modifier (crayon) → Version : Nouvelle version → Déployer**. L'adresse ne change pas. La colonne « envoyele » (date d'expédition) s'ajoute toute seule à la feuille.
+
 ## Réglages utiles
 
 - **Format et fond** des photos, marge autour de l'article, ombre.
@@ -60,6 +99,6 @@ La session dure 6 heures, puis l'outil redemande le mot de passe. La feuille res
 
 ## Pistes pour la suite
 
-- Imprimante d'étiquettes thermique et code-barres sur l'étiquette, pour retrouver un article en un scan.
+- Imprimante d'étiquettes thermique, pour imprimer chaque étiquette dès l'enregistrement sans planche.
 - Statistiques par catégorie et par marque, pour affiner la grille de prix.
 - Rédaction assistée par IA à partir des photos, si vous changez d'avis (quelques centimes par article).

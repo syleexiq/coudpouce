@@ -11,7 +11,7 @@
 var FEUILLE = 'Stock';
 var COLS = ['sku', 'statut', 'cat', 'type', 'marque', 'taille', 'etat', 'couleur', 'matiere', 'detail',
             'long', 'aiss', 'autre', 'colis', 'defauts', 'prix', 'prixVendu', 'place', 'photos',
-            'titre', 'description', 'cree', 'maj', 'enLigne', 'vendule', 'thumb'];
+            'titre', 'description', 'cree', 'maj', 'enLigne', 'vendule', 'thumb', 'envoyele'];
 var SESSION_HEURES = 12;
 
 function doPost(e) {
@@ -23,6 +23,13 @@ function doPost(e) {
       verifier_(req.token);
       if (req.action === 'list') out = { ok: true, items: lire_() };
       else if (req.action === 'save') out = { ok: true, item: enregistrer_(req.item) };
+      else if (req.action === 'saveMany') {
+        // changement de statut groupé (page Scanner) : chaque article est traité à part, une erreur n'arrête pas les autres
+        if ((req.items || []).length > 300) throw new Error('300 articles au maximum par envoi');
+        out = { ok: true, results: (req.items || []).map(function (it) {
+          try { return { ok: true, item: enregistrer_(it) }; } catch (er) { return { ok: false, error: String(er && er.message || er) }; }
+        }) };
+      }
       else if (req.action === 'delete') { supprimer_(req.sku); out = { ok: true }; }
       else throw new Error('Action inconnue');
     }
@@ -63,6 +70,10 @@ function feuille_() {
     sh.getRange(1, 1, 1, COLS.length).setValues([COLS]).setFontWeight('bold');
     sh.setFrozenRows(1);
   }
+  // colonnes ajoutées par une nouvelle version (ex. « envoyele ») : on complète la feuille existante
+  if (sh.getMaxColumns() < COLS.length) sh.insertColumnsAfter(sh.getMaxColumns(), COLS.length - sh.getMaxColumns());
+  var tete = sh.getRange(1, 1, 1, COLS.length).getValues()[0];
+  if (tete.some(function (v, i) { return v !== COLS[i]; })) sh.getRange(1, 1, 1, COLS.length).setValues([COLS]).setFontWeight('bold');
   return sh;
 }
 function lire_() {
