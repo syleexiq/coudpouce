@@ -257,7 +257,8 @@ footer h3{color:var(--y);font-size:18px}
 footer .open{background:#2f3a49;color:#c7cfda}footer .open.on{background:#1f4d35;color:#8ce0ae}
 .fse{background:#fff;color:var(--ink);border-radius:14px;padding:18px 20px;margin-top:36px;font-size:14px}
 .fse p{max-width:none}
-.fse .logos{display:block;width:100%;max-width:620px;height:auto;margin:14px 0 0}
+.plogos{display:flex;flex-wrap:wrap;align-items:center;gap:18px 34px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.plogo{display:block;height:50px;background:url("https://coud-pouce.org/wp-content/uploads/2023/12/LOGOS_MAJ2023_low-1.jpg") no-repeat;flex:none}
 .funders{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .funders span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-weight:600;font-size:13px}
 .eu{display:inline-flex;align-items:center;gap:8px;font-weight:700}
@@ -666,10 +667,9 @@ dialog.vp{max-width:min(1200px,96vw)}
 <div><h3>Raccourcis</h3><p style="display:grid;gap:4px;margin:0"><a href="#donner" data-find>Trouver une borne</a><a href="#boutiques">Horaires des boutiques</a><a href="#emploi">Postuler</a><a href="#contact">Questions fréquentes</a></p></div>
 </div>
 <div class="fse">
-<span class="eu"><svg width="42" height="28" viewBox="0 0 42 28" aria-hidden="true"><rect width="42" height="28" fill="#003399"/><g fill="#ffcc00">%STARS%</g></svg>Cofinancé par l'Union européenne</span>
-<p style="margin:10px 0 0">L'action 2026003357 « Coud'Pouce pour l'emploi – L'accompagnement socio-professionnel au sein des ACI – PLIE du Dunkerquois » vise à favoriser le retour à l'emploi des personnes éloignées du marché du travail. Notre chantier d'insertion dédié au recyclage textile est cofinancé à hauteur de 22 500 € par le Fonds social européen dans le cadre du Fonds pour une transition juste (FTJ).</p>
+<p style="margin:0">L'action 2026003357 « Coud'Pouce pour l'emploi – L'accompagnement socio-professionnel au sein des ACI – PLIE du Dunkerquois » vise à favoriser le retour à l'emploi des personnes éloignées du marché du travail. Notre chantier d'insertion dédié au recyclage textile est cofinancé à hauteur de 22 500 € par le Fonds social européen dans le cadre du Fonds pour une transition juste (FTJ).</p>
 
-<img class="logos" src="https://coud-pouce.org/wp-content/uploads/2023/12/LOGOS_MAJ2023_low-1.jpg" srcset="https://coud-pouce.org/wp-content/uploads/2023/12/LOGOS_MAJ2023_low-1-768x82.jpg 768w, https://coud-pouce.org/wp-content/uploads/2023/12/LOGOS_MAJ2023_low-1-1024x109.jpg 1024w, https://coud-pouce.org/wp-content/uploads/2023/12/LOGOS_MAJ2023_low-1.jpg 1600w" sizes="(max-width:700px) 100vw, 620px" alt="Nos partenaires et financeurs : L'Europe s'engage en Hauts-de-France, Union européenne, Préfet de la région Nord-Pas-de-Calais, Communauté urbaine de Dunkerque Grand Littoral, Ville de Coudekerque-Branche, Coud'Pouce, Département du Nord" loading="lazy">
+<div class="plogos" aria-label="Nos partenaires et financeurs"><span class="plogo" role="img" aria-label="L'Europe s'engage en Hauts-de-France" style="width:72px;background-size:816px 87px;background-position:-16px -17px"></span><span class="plogo" role="img" aria-label="Cofinancé par l'Union européenne" style="width:192px;background-size:782px 83px;background-position:-99px -16px"></span><span class="plogo" role="img" aria-label="Préfet de la région Nord-Pas-de-Calais" style="width:71px;background-size:704px 75px;background-position:-268px -12px"></span><span class="plogo" role="img" aria-label="Communauté urbaine de Dunkerque Grand Littoral" style="width:138px;background-size:894px 95px;background-position:-437px -21px"></span><span class="plogo" role="img" aria-label="Ville de Coudekerque-Branche" style="width:85px;background-size:782px 83px;background-position:-512px -16px"></span><span class="plogo" role="img" aria-label="Département du Nord" style="width:118px;background-size:954px 102px;background-position:-815px -25px"></span></div>
 </div>
 <div class="legal"><span>© 2026 Coud'Pouce pour l'Emploi</span><a href="#mentions">Mentions légales</a><a href="#donnees">Données personnelles et cookies</a><a href="#accessibilite">Accessibilité : partiellement conforme</a></div>
 </div>
@@ -717,7 +717,7 @@ const maps=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURICompon
 
 // étoiles du drapeau européen
 {let st='';for(let i=0;i<12;i++){const a=i*Math.PI/6,x=21+8.5*Math.sin(a),y=14-8.5*Math.cos(a);st+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.3"/>`}
- const fse=document.querySelector('.fse');fse.innerHTML=fse.innerHTML.replace('%STARS%',st);}
+ }
 
 const shops=[
  {id:'fripeschic',n:'FripesChic',c:'var(--fc)',k:'blanqui',sub:'Prêt-à-porter et accessoires de seconde main · femme, homme, enfant, bébé',img:'2023/04/IMG_8727.jpeg',alt:'Les rayons de vêtements de la boutique FripesChic',logo:'2023/04/Logo-FripesChic.svg',adr:'28 rue Blanqui, 59210 Coudekerque-Branche',tel:'03 28 29 40 44',telv:true,fb:'https://www.facebook.com/FripesChic',t:'Une boutique de 550 m² où tous les vêtements sont cintrés par genre, type et taille, après avoir été collectés et triés par nos équipes. Nos prix sont justes et accessibles à tous. Nouveaux articles en rayon chaque jour.'},
