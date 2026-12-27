@@ -25,7 +25,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:hand-of-sean;font-style:normal;font-weight:400;font-display:swap;src:url('polices/hand-of-sean.woff2') format('woff2')}
 :root{--y:#ffd02a;--y2:#ffe680;--ink:#1f2733;--soft:#55606e;--bg:#fffdf7;--panel:#f4f1e8;--line:#e6e1d4;--ok:#1f8a4c;
 --de:#3b5b8c;--de2:#a9bedd;--co:#ef6f4c;--sb:#f3e3c3;
 --fc:#ef6f4c;--ok2:#a9bedd;--ba:#ffe680;--ca:#3b5b8c;color-scheme:light}
@@ -81,14 +80,8 @@ nav.main a[aria-current=page]{background:var(--y)}
 .hero{background:#fff}
 .hero .in{width:100%;padding:clamp(32px,6vw,80px) max(5vw,16px) 0}
 .hero h1{max-width:20ch}
-.scene{position:relative}
-.stitle{position:absolute;left:47%;top:21%;width:40%;margin:0;max-width:none;text-align:center;font-family:hand-of-sean,Caveat,cursive;font-weight:400;color:var(--ink);line-height:1}
-.stitle:after{display:none!important}
-.stitle .sb{display:block;font-size:clamp(22px,2.37vw,48px)}
-.stitle .ss{display:block;font-size:clamp(17px,1.9vw,38px);margin-top:.45em}
-@media(max-width:700px){.stitle{position:static;width:auto;padding:28px 16px 0}.stitle .sb{font-size:28px}.stitle .ss{font-size:22px}.scene{display:flex;flex-direction:column}}
 .hero p{font-size:19px;max-width:52ch}
-.scene{height:clamp(240px,33.2vw,620px);margin-top:-30px!important;background:url("https://coud-pouce.org/wp-content/uploads/2023/04/Illustration_accueil_finale.png") center bottom/cover no-repeat;margin-top:0}
+.scene{height:clamp(220px,33.2vw,620px);background:url("https://coud-pouce.org/wp-content/uploads/2023/04/Illustration_accueil_finale.png") center bottom/cover no-repeat;margin-top:-10px}
 .acts{max-width:1240px;margin:-70px auto 0;padding:0 max(5vw,16px);position:relative;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 .act{background:#fff;border-radius:18px;padding:22px 22px 18px;box-shadow:0 14px 40px rgba(31,39,51,.14);text-decoration:none;display:grid;grid-template-columns:80px 1fr;gap:16px;align-items:center;border-top:6px solid var(--y);outline:2px dashed var(--line);outline-offset:-10px}
 .act img{width:80px;height:80px;object-fit:contain}
@@ -282,7 +275,7 @@ h2{position:relative;padding-bottom:.3em}
 h2:after{content:"";position:absolute;left:0;bottom:0;width:72px;border-bottom:3px dashed var(--co)}
 .ph-head h1:after,.hero h2:after,.cookie h2:after{display:none}
 .scene{background-color:transparent}
-@media(max-width:700px){.scene{background-size:190% auto!important;background-position:38% 100%!important;height:auto!important;padding-bottom:58vw}}
+@media(max-width:700px){.scene{background-size:190% auto!important;background-position:38% 70%!important;height:74vw!important}}
 dialog.vp{max-width:min(1200px,96vw)}
 .vpbox{aspect-ratio:16/9;width:100%;max-height:78vh;background:#000;border-radius:14px;overflow:hidden;margin:12px 0 10px}
 .vpbox iframe,.vpbox video{width:100%;height:100%;border:0;display:block}
@@ -331,9 +324,7 @@ dialog.vp{max-width:min(1200px,96vw)}
 <h1>Vos vêtements donnent du travail à Dunkerque</h1>
 <p>Depuis 2008, la collecte, le tri et la vente de vos textiles financent l'emploi et l'accompagnement de personnes éloignées du travail.</p>
 </div>
-<div class="scene" role="img" aria-label="Illustration du Dunkerquois : le phare, un camion Coud'Pouce et des box de collecte">
-<p class="stitle"><span class="sb">Coud’Pouce</span> <span class="ss">valorise l’humain et le textile</span></p>
-</div>
+<div class="scene" role="img" aria-label="Illustration du Dunkerquois : le phare, un camion Coud'Pouce et des box de collecte"></div>
 </div>
 <div class="acts">
 <a class="act" href="#donner" data-find><img src="../visuels/generes/04-parcours-1-don.svg" alt=""><div><b>Je donne des vêtements</b><span>Des bornes près de chez vous et un dépôt au local</span></div></a>
