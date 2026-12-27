@@ -156,8 +156,8 @@ nav.main a[aria-current=page]{background:var(--y)}
 .bpin svg{width:60%;height:60%}.bpin .b{fill:#fff}.bpin .s{fill:#111}
 .bpin.on{background:var(--y);border-color:var(--ink)}.bpin.on .s{fill:var(--y)}.bpin.on .b{fill:var(--ink)}
 .bpin.off{background:#b9bec6}.bpin.off .s{fill:#b9bec6}
-.bshop{background:#fff;border:3px solid var(--ink);border-radius:50%;width:100%;height:100%;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.35)}
-.bshop img{width:70%}
+.bshop{width:100%;height:100%;display:grid;place-items:center}
+.bshop img{width:100%;height:100%;object-fit:contain}
 .mleg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:8px 8px 0}
 .mleg i{display:inline-block;width:18px;height:18px;vertical-align:-4px;margin-right:6px}
 .pt.on{outline:3px solid var(--y)}
@@ -281,10 +281,10 @@ h2:after{content:"";position:absolute;left:0;bottom:0;width:72px;border-bottom:3
 .ph-head h1:after,.hero h2:after,.cookie h2:after{display:none}
 .scene{background-color:transparent}
 @media(max-width:700px){.scene{background-image:url("../visuels/generes/01-accueil-telephone.svg")!important;height:min(118vw,520px)!important}}
-.vid.playing .th:after{display:none}
-.vid.playing .th{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
-.vid.playing iframe,.vid.playing video{width:100%;height:100%;border:0;display:block}
-.vid.playing .small{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+dialog.vp{max-width:min(1200px,96vw)}
+.vpbox{aspect-ratio:16/9;width:100%;max-height:78vh;background:#000;border-radius:14px;overflow:hidden;margin:12px 0 10px}
+.vpbox iframe,.vpbox video{width:100%;height:100%;border:0;display:block}
+.vplink{color:#fff;font-size:14px}
 </style>
 </head>
 <body>
@@ -687,6 +687,13 @@ h2:after{content:"";position:absolute;left:0;bottom:0;width:72px;border-bottom:3
 <div class="row"><button class="btn o" type="button" data-ck="refus">Tout refuser</button><button class="btn o" type="button" data-ck="ok">Tout accepter</button><a class="btn o" href="#donnees" data-ck="plus" style="border-color:transparent">En savoir plus</a></div>
 </div>
 
+<dialog class="lb vp" id="vp" aria-labelledby="vpt">
+<div class="lbin">
+<div class="lbtop"><b id="vpt"></b><button class="lbbtn" type="button" id="vpx" aria-label="Fermer la vidéo">Fermer</button></div>
+<div class="vpbox" id="vpb"></div>
+<a class="vplink" id="vpl" href="#" target="_blank" rel="noopener">Ouvrir sur le site d'origine ↗</a>
+</div>
+</dialog>
 <dialog class="lb" id="lb" aria-labelledby="lbt">
 <div class="lbin">
 <div class="lbtop"><b id="lbt"></b><button class="lbbtn" type="button" id="lbx" aria-label="Fermer">Fermer</button></div>
@@ -746,7 +753,7 @@ const lieu=b=>{const n=String(b.nom||'');const i=n.lastIndexOf(' - ');return i>-
 let B=[],sel='',cur=-1,lmap=null,mk=[];
 const q=$('q'),chips=$('chips');
 document.querySelector('.mleg .bpin').innerHTML=BIN;
-const ic=(b,st)=>b.type==='boutique'?L.divIcon({className:'',html:'<div class="bshop"><img src="'+U+'2023/04/Logo-noir-Coudpouce-svg.svg" alt=""></div>',iconSize:[46,46],iconAnchor:[23,23]}):L.divIcon({className:'',html:'<div class="bpin '+st+'">'+BIN+'</div>',iconSize:st==='on'?[44,44]:[30,30],iconAnchor:st==='on'?[22,22]:[15,15]});
+const ic=(b,st)=>b.type==='boutique'?L.divIcon({className:'',html:'<div class="bshop"><img src="'+U+'2023/04/Logo-noir-Coudpouce-svg.svg" alt=""></div>',iconSize:[58,46],iconAnchor:[29,23]}):L.divIcon({className:'',html:'<div class="bpin '+st+'">'+BIN+'</div>',iconSize:st==='on'?[44,44]:[30,30],iconAnchor:st==='on'?[22,22]:[15,15]});
 const match=b=>{const t=norm(q.value.trim());return(!sel||b.commune===sel)&&(!t||norm(b.nom+' '+b.adr+' '+b.com+' '+b.commune).includes(t))};
 const drawPts=()=>{const r=B.map((b,i)=>[b,i]).filter(([b])=>match(b));const n=r.filter(([b])=>b.type!=='boutique').length;
  $('count').textContent=r.length?`${n} borne${n>1?'s':''} de collecte`+(r.length>n?' et le dépôt au local':''):'Aucune borne trouvée : essayez une commune voisine ou déposez au local.';
@@ -827,15 +834,19 @@ const player=l=>{
  if(/\.mp4($|\?)/.test(l))return `<video src="${l}" controls autoplay playsinline></video>`;
  return '';
 };
+const vp=$('vp');
 document.addEventListener('click',e=>{
  const v=e.target.closest('a.vid');if(!v)return;
  const h=player(v.href);if(!h)return;
  e.preventDefault();
- document.querySelectorAll('.vid.playing').forEach(p=>{p.outerHTML=p.dataset.orig});
- const d=document.createElement('div');d.className='vid playing';d.dataset.orig=v.outerHTML;
- d.innerHTML=`<div class="th">${h}</div>`+[...v.children].slice(1).map(c=>c.outerHTML).join('')+`<a class="small" href="${v.href}" target="_blank" rel="noopener">Ouvrir sur le site d'origine ↗</a>`;
- v.replaceWith(d);d.querySelector('iframe,video')?.focus();
+ $('vpt').textContent=v.querySelector('b')?.textContent||'Vidéo';
+ $('vpb').innerHTML=h;$('vpl').href=v.href;
+ vp.showModal();
 });
+const vpClose=()=>{$('vpb').innerHTML='';if(vp.open)vp.close()};
+$('vpx').addEventListener('click',vpClose);
+vp.addEventListener('close',()=>{$('vpb').innerHTML=''});
+vp.addEventListener('click',e=>{if(e.target===vp)vpClose()});
 
 // presse : [année, titre, fichier]
 const press=[[2022,'Article de presse, mars 2022','20220330110716798-scaled.jpg'],[2022,'Article de presse','IMG_3481-1.jpg'],[2021,'Publication, 2021','163765821_3303761923059497_8256431187009427937_n.jpg'],[2021,'Publication, 2021','176672703_3390388731063482_8346991040011698775_n.jpg'],[2021,'Publication, 2021','176729219_3390388617730160_5136635110882835628_n.jpg'],[2021,'Publication, 2021','176875659_3390388761063479_6665775632988284460_n.jpg'],[2020,'Article de presse','FullSizeRender-1-scaled.jpeg'],[2020,'Publication, 2020','81944581_2208401735928860_8411319529363210240_n.jpg'],[2020,'Article de presse','IMG_8377.jpeg'],[2020,'Article de presse 2020','Article-2020-PRESSE.png'],[2019,'Roselyne, décembre 2019','20200108155707179_roselyne_dec2019-copie.jpg'],[2018,'La Gazette, 16 février 2018 – Pascal Rohart','Gazette-2018-02-16-Pascal-Rohart-2.png'],[2018,'Magazine, janvier 2018 – Vêt O\'Kilo','MAG-JANVIER-2018-VETOKILO-2.png'],[2017,'La Voix du Nord – défilé du 16 décembre','Voix-du-Nord-Defile-du-16-decemb.png'],[2016,'Anniversaire : Coud\'Pouce a 1 an','ANNIVERSAIRE-COUD-POUCE-1-AN-LA-1.png'],[2016,'Journal communautaire, novembre 2016','Journal-communautaire-Nov-16_bou-1.png'],[2016,'Le Journal communautaire, novembre 2016','Le-journal-communautaire-Nov-16-1.png'],[2015,'Le Phare dunkerquois – défilé du 18 décembre 2015','Defile-du-18-decembre-2015-Le-Ph.png'],[2015,'DK News, avril 2015','Dk-News-Avril-2015-e144329924552.png'],[2015,'Le Phare dunkerquois, 8 juillet 2015','LePhare-08-07-15-e1443299232394.png'],[2015,'Mag DK, juillet 2015','MagDK-juillet-e1443299218862.png'],[2015,'Le Phare dunkerquois, 18 mars 2015','Phare-18-03-15-e1427152291695.png'],[2015,'La Voix du Nord, 15 octobre 2015','VDN-15-10-15-e1445292878517.png'],[2015,'La Voix du Nord, 23 janvier 2015','VDN-23-01-15-e1422982341596.png'],[2015,'La Voix du Nord, 27 mars 2015','VDN-27-03-15-e1443300424532.png'],[2015,'La Voix du Nord, 29 juin 2015','VDN-29-06-15-e1436217898549.png'],[2015,'La Voix du Nord – portables','VDN-portables-e1443299201800.png'],[2014,'Le Phare dunkerquois, septembre 2014','Phare-sept2014-e1412280793927.png'],[2014,'La Voix du Nord, mars 2014','VDN-mars2014-e1412281844855.png'],[2014,'La Voix du Nord, octobre 2014','VDN-Octobre2014-e1414959805305.png'],[2014,'Cappelle, avril 2014','Cappelle-avril14-e1412281715919.png'],[2014,'Coud\'Cœur, juin 2014','Coudcoeur-juin14-e1412281463833.png'],[2014,'Le Phare dunkerquois, 3 octobre','phare-03-10-e1412281367412.png'],[2014,'Le Phare dunkerquois, 18 février 2014','Phare-18-02-14_pte-e141228106676.png'],[2014,'Le Phare dunkerquois, 28 octobre 2014','PhareDk-28-10-14-e1414959774908.png'],[2013,'Le Phare dunkerquois, 4 juillet 2013','Phare-4Juillet2013-e139716492694.png'],[2013,'Le Phare dunkerquois, 18 septembre 2013','Phare-18-09-13-2-e1397163408443.png'],[2013,'Le Phare dunkerquois, 18 septembre 2013 (suite)','Phare-18-09-13-e1397161035155.png'],[2013,'Tendances, juin 2013','Tendances-Juin-2013-e13971639671.png'],[2013,'La Voix du Nord, 26 septembre 2013','VDN-26-09-13-e1397161549527.png'],[2013,'La Voix du Nord, juillet 2013','VDN-Juillet2013-e1397163644808.png'],[2013,'Article de presse','accueil_14.png'],[2013,'Article de presse','accueil_15.png'],[2013,'Annonce du défilé, mai 2013','Annonce-defile-Mai-2013-e1397165.png'],[2013,'Le Phare : douze jeunes en…','Article-Le-Phare-Douze-jeunes-en.png'],[2013,'Femina, octobre 2013','femina-oct-2013-e1397161518690.png'],[2013,'Les trophées Jean Bart, 14 janvier','les_trophees_Jean_Bart_le_14_jan.png'],[2012,'Magazine CUD, mai 2012','Mag-CUD-Mai-12-e1397163554320.png'],[2012,'Coud\'Cœur, décembre 2012','articlecoudcoeur_decembre2012-e1.png'],[2012,'Le Phare dunkerquois, 16 février','article-du-phare-le-16-fevrier-o.png'],[2012,'Le Phare : CDK rejoint le…','Article-Le-phare-CDK-rejoint-le.png'],[2012,'Le Phare : mais qu\'est-ce que…','Article-Le-phare-Mais-ques-ce-qu.png'],[2012,'La Voix du Nord : Manuel Lagos Cid','Article-VDN-Manuel-Lagos-Cid-met.png'],[2012,'La Voix du Nord : ouverture des deux boutiques','Article-VDN-Ouverture-des-deux-b.png'],[2012,'Inauguration de Coud\'Pouce','Inauguration-CoudPouce-couleur-2.png'],[2012,'La Voix du Nord, décembre 2012','VDN-dec2012-e1397164049235.png'],[2012,'Vernissage au studio, 29 juin','Vernissage-au-studio-le-29-juin.png']];
