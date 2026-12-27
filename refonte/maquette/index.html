@@ -22,7 +22,6 @@
 {"@type":"ClothingStore","name":"O'Kilo","parentOrganization":{"@id":"https://coud-pouce.org/#org"},"telephone":"+33 9 50 84 40 48","address":{"@type":"PostalAddress","streetAddress":"108 bis rue de la République","postalCode":"59430","addressLocality":"Dunkerque","addressCountry":"FR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Thursday","Friday"],"opens":"14:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Saturday"],"opens":"10:00","closes":"12:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Saturday"],"opens":"14:00","closes":"18:00"}]}
 ]}
 </script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -149,9 +148,6 @@ nav.main a[aria-current=page]{background:var(--y)}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:18px;align-items:start}
 @media(max-width:900px){.fgrid{grid-template-columns:1fr}}
 .map{background:#fff;border-radius:18px;padding:8px;position:relative}
-#lmap{height:480px;border-radius:12px;z-index:0}
-@media(max-width:900px){#lmap{height:380px}}
-#lmap .leaflet-tile-pane{filter:grayscale(.85) contrast(.92) brightness(1.06)}
 .leaflet-control-attribution{font-size:10px}
 .bpin{display:flex;align-items:center;justify-content:center;background:#111;border:2px solid #fff;border-radius:50%;width:100%;height:100%;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .bpin svg{width:60%;height:60%}.bpin .b{fill:#fff}.bpin .s{fill:#111}
@@ -287,6 +283,9 @@ dialog.vp{max-width:min(1200px,96vw)}
 .vpbox iframe,.vpbox video{width:100%;height:100%;border:0;display:block}
 .vplink{color:#fff;font-size:14px}
 .bshop{position:relative}
+.mapframe{background:#fff;border-radius:18px;padding:8px;margin-top:14px}
+.mapframe iframe{display:block;width:100%;height:620px;border:0;border-radius:12px}
+@media(max-width:700px){.mapframe iframe{height:520px}}
 </style>
 </head>
 <body>
@@ -404,15 +403,9 @@ dialog.vp{max-width:min(1200px,96vw)}
 
 <div class="band" style="padding-top:0" id="trouver"><div class="in finder">
 <h2>Trouver une borne près de chez vous</h2>
-<label for="q">Votre commune ou un lieu</label>
-<input id="q" type="search" placeholder="Ex. Gravelines, Carrefour, gare…" autocomplete="off">
-<div class="chips" id="chips" role="group" aria-label="Filtrer par commune"></div>
-<div class="fgrid">
-<div class="map"><div id="lmap" role="region" aria-label="Carte des bornes de collecte"></div>
-<div class="mleg"><span><i class="bpin"></i>Borne de collecte</span><span><i class="bshop"><img src="https://coud-pouce.org/wp-content/uploads/2023/04/Logo-noir-Coudpouce-svg.svg" alt=""></i>Boutique et dépôt de dons</span></div>
-<p class="small muted" style="margin:6px 8px" id="msrc">Données du panneau d'administration des box.</p></div>
-<div><p class="count" id="count" aria-live="polite"></p><div class="pts" id="pts"></div></div>
-</div>
+<p>Touchez une borne sur la carte pour voir son adresse, sa photo et l'itinéraire.</p>
+<div class="mapframe"><iframe src="https://syleexiq.github.io/coudpouce/" title="Carte des bornes de collecte Coud'Pouce" loading="lazy" allow="geolocation"></iframe></div>
+<p class="small muted" style="margin:10px 4px 0">Carte en direct du panneau d'administration des box. <a href="https://syleexiq.github.io/coudpouce/" target="_blank" rel="noopener">Ouvrir la carte en plein écran ↗</a></p>
 </div></div>
 
 <div class="band" style="background:var(--panel)"><div class="in split">
@@ -704,7 +697,6 @@ dialog.vp{max-width:min(1200px,96vw)}
 </div>
 </dialog>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script>
 {
 const U='https://coud-pouce.org/wp-content/uploads/';
@@ -743,46 +735,7 @@ $('shops').innerHTML=shops.map(s=>`<article class="shop" id="s-${s.id}">
 <div class="card"><b>${s.adr}</b><br>Téléphone : ${s.tel}${s.telv?' <span class="small muted">(à vérifier : 03.82 sur l\'ancien site)</span>':''}
 <p style="margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap"><a class="btn d" href="${maps(s.adr.replace('Mezzanine de FripesChic, ','')+(s.id==='beauaime'?' 59210 Coudekerque-Branche':''))}">Itinéraire</a><a class="btn o" href="${s.fb}">Facebook</a></p></div></div></article>`).join('');
 
-// bornes : données du panneau d'administration (github.com/syleexiq/coudpouce), lues en direct, copie de secours ci-dessous
-const API='https://script.google.com/macros/s/AKfycbz72Vm1enhZaPk6MkDDegcho7bVd5tCBbUf1W9TBpPgZaPsJuJdWt7Bk9i6_80IPM6JGw/exec';
-const SNAP=[{"id": "carrefour-coudekerque", "nom": "Carrefour - Coudekerque Branche", "adr": "", "com": "A l'entrée de la zone commerciale", "lat": 51.015066, "lng": 2.379486, "photo": "", "type": "borne", "actif": true}, {"id": "rue-blanqui", "nom": "Rue Blanqui - Coudekerque Branche", "adr": "28 rue Blanqui", "com": "A l'entrée du parking du magasin", "lat": 51.019251, "lng": 2.37874, "photo": "https://drive.google.com/thumbnail?id=17M6F5fFI3GtMIKC9f1gpedHfityH57TC&sz=w1200", "type": "borne", "actif": true}, {"id": "decathlon-grande-synthe", "nom": "Décathlon - Grande Synthe", "adr": "140 Av. de Petite-Synthe, 59760 Grande-Synthe", "com": "Sur le parking", "lat": 51.01588, "lng": 2.316998, "photo": "", "type": "borne", "actif": true}, {"id": "norauto-coudekerque-branche", "nom": "Norauto - Coudekerque Branche", "adr": "Centre Commercial Carrefour, 61 Rue du Boernhol, 59210 Coudekerque-Branche", "com": "A l'entrée du parking", "lat": 51.016907, "lng": 2.38242, "photo": "", "type": "borne", "actif": true}, {"id": "pont-loby", "nom": "Pont Loby - Petite Synthe", "adr": "rue du Banc Vert, 59640 Petite-Synthe", "com": "Devant le centre social", "lat": 51.019246, "lng": 2.344142, "photo": "", "type": "borne", "actif": true}, {"id": "afpa", "nom": "AFPA - Petite Synthe", "adr": "407 Av. de la Gironde, 59640 Dunkerque", "com": "Devant l'AFPA", "lat": 51.005439, "lng": 2.339098, "photo": "", "type": "borne", "actif": true}, {"id": "intermarche", "nom": "Intermarché - Coudekerque Branche", "adr": "109 Rte de Furnes, 59210 Coudekerque-Branche", "com": "Sur le parking du magasin", "lat": 51.033584, "lng": 2.401386, "photo": "", "type": "borne", "actif": true}, {"id": "residence-leclaire", "nom": "Résidence Leclaire - Bergues", "adr": "59380 Bergues", "com": "Sur le parking de la résidence Leclaire", "lat": 50.969237, "lng": 2.427363, "photo": "", "type": "borne", "actif": true}, {"id": "complexe-laurent-thirionet-hoymille", "nom": "Complexe Laurent Thirionet - Hoymille", "adr": "Rue du Zyckelin, 59492 Hoymille", "com": "En face du dépôt de végétaux", "lat": 50.968628, "lng": 2.453446, "photo": "", "type": "borne", "actif": true}, {"id": "salle-du-reuze-hoymille", "nom": "Salle du Reuze - Hoymille", "adr": "Rue de Poitou, 59492 Hoymille", "com": "Sur le parking latéral de la salle du Reuze", "lat": 50.970953, "lng": 2.447201, "photo": "", "type": "borne", "actif": true}, {"id": "fort-vallieres", "nom": "Fort Vallières - Coudekerque Village", "adr": "Coudekerque-Village 59380", "com": "", "lat": 50.996356, "lng": 2.411597, "photo": "", "type": "borne", "actif": true}, {"id": "pont-de-steendam", "nom": "Pont de Steendam - Coudekerque Branche", "adr": "Rte de Steendam, 59210 Coudekerque-Branche", "com": "", "lat": 51.014847, "lng": 2.401759, "photo": "", "type": "borne", "actif": true}, {"id": "centre-commercial-du-meridien", "nom": "Centre commercial du Méridien - Malo les Bains", "adr": "Dunkerque 59240", "com": "A l'entrée du parking", "lat": 51.050134, "lng": 2.410806, "photo": "", "type": "borne", "actif": true}, {"id": "les-moeres", "nom": "Les Moëres", "adr": "38 Rue des Freres Herwyn Ghyvelde, Hauts-de-France", "com": "", "lat": 51.012749, "lng": 2.549532, "photo": "", "type": "borne", "actif": true}];
-const BIN='<svg viewBox="0 0 24 24" aria-hidden="true"><rect class="b" x="5" y="3" width="14" height="18" rx="2.5"/><rect class="s" x="8" y="7" width="8" height="2.4" rx="1.2"/><rect class="s" x="8" y="12" width="8" height="1.6" rx=".8"/></svg>';
-const SHOP={id:'fripes-chic',type:'boutique',nom:'FripesChic – dépôt de dons',adr:'28 rue Blanqui, 59210 Coudekerque-Branche',com:'Porte « Dépôts – Dons » du lundi au vendredi, 9h–12h et 13h–15h (16h le mercredi), ou en boutique aux heures d\'ouverture',lat:51.01898,lng:2.37924,photo:'',commune:'Coudekerque-Branche'};
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=v=>String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const commune=b=>{const n=String(b.nom||'');const i=n.lastIndexOf(' - ');return (i>-1?n.slice(i+3):n).replace(/\s+/g,' ').replace(/(Coudekerque|Petite|Grande) (Branche|Synthe|Village)/,'$1-$2').replace('Malo les Bains','Malo-les-Bains').trim()};
-const lieu=b=>{const n=String(b.nom||'');const i=n.lastIndexOf(' - ');return i>-1?n.slice(0,i):n};
-let B=[],sel='',cur=-1,lmap=null,mk=[];
-const shopW=()=>{const z=lmap?lmap.getZoom():14;return z>=17?58:z>=16?50:z>=15?44:z>=14?38:34};
-const q=$('q'),chips=$('chips');
-document.querySelector('.mleg .bpin').innerHTML=BIN;
-const ic=(b,st)=>b.type==='boutique'?L.divIcon({className:'',html:'<div class="bshop"><img src="'+U+'2023/04/Logo-noir-Coudpouce-svg.svg" alt=""></div>',iconSize:[shopW(),Math.round(shopW()*.81)],iconAnchor:[shopW()/2,Math.round(shopW()*.81)/2]}):L.divIcon({className:'',html:'<div class="bpin '+st+'">'+BIN+'</div>',iconSize:st==='on'?[44,44]:[30,30],iconAnchor:st==='on'?[22,22]:[15,15]});
-const match=b=>{const t=norm(q.value.trim());return(!sel||b.commune===sel)&&(!t||norm(b.nom+' '+b.adr+' '+b.com+' '+b.commune).includes(t))};
-const drawPts=()=>{const r=B.map((b,i)=>[b,i]).filter(([b])=>match(b));const n=r.filter(([b])=>b.type!=='boutique').length;
- $('count').textContent=r.length?`${n} borne${n>1?'s':''} de collecte`+(r.length>n?' et le dépôt au local':''):'Aucune borne trouvée : essayez une commune voisine ou déposez au local.';
- $('pts').innerHTML=r.map(([b,i])=>`<div class="pt${i===cur?' on':''}" id="pt-${i}"><b>${esc(b.type==='boutique'?'Boutique et dépôt':b.commune)}</b>${esc(b.type==='boutique'?b.nom:lieu(b))}${b.adr?`<span class="small">${esc(b.adr)}</span>`:''}${b.com?`<span class="small muted">${esc(b.com)}</span>`:''}${b.photo&&/^https:/.test(b.photo)?`<img src="${esc(b.photo)}" alt="Photo de la borne ${esc(lieu(b))}" loading="lazy">`:''}<button type="button" data-i="${i}">Voir sur la carte</button><a href="https://www.google.com/maps/dir/?api=1&amp;destination=${Number(b.lat)},${Number(b.lng)}">Itinéraire →</a></div>`).join('');
- mk.forEach((m,i)=>{const ok=match(B[i]);m.setIcon(ic(B[i],i===cur?'on':ok?'':'off'));m.setZIndexOffset(B[i].type==='boutique'?1000:ok?100:0)})};
-const pickB=(i,fly)=>{cur=i;drawPts();if(lmap&&fly)lmap.flyTo([B[i].lat,B[i].lng],16,{duration:.6});const el=$('pt-'+i);if(el)el.scrollIntoView({block:'nearest'})};
-const pick=c=>{sel=c;cur=-1;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c));drawPts();
- if(lmap){const r=B.filter(match);if(r.length)lmap.flyToBounds(r.map(b=>[b.lat,b.lng]),{padding:[40,40],maxZoom:15,duration:.6})}};
-const initBornes=(list,live)=>{
- B=list.filter(b=>String(b.actif)!=='False'&&b.type!=='boutique'&&isFinite(+b.lat)&&isFinite(+b.lng)).map(b=>({...b,lat:+b.lat,lng:+b.lng,commune:commune(b)})).sort((a,b)=>a.commune.localeCompare(b.commune,'fr')||a.nom.localeCompare(b.nom,'fr'));
- B.push(SHOP);
- $('msrc').textContent=(live?'Données en direct du panneau d\'administration des box : ':'Copie des données du panneau d\'administration (27/12/2026) : ')+(B.length-1)+' bornes saisies. Les autres bornes de l\'ancienne liste restent à y ajouter.';
- const cs=[...new Set(B.map(b=>b.commune))].sort((a,b)=>a.localeCompare(b,'fr'));
- chips.innerHTML=`<button type="button" aria-pressed="true" data-c="">Toutes</button>`+cs.map(c=>`<button type="button" aria-pressed="false" data-c="${esc(c)}">${esc(c)}</button>`).join('');
- if(typeof L!=='undefined'){
-  if(!lmap){lmap=L.map('lmap',{scrollWheelZoom:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(lmap);lmap.on('click',()=>{cur=-1;drawPts()});lmap.on('zoomend',()=>drawPts())}
-  mk.forEach(m=>m.remove());
-  mk=B.map((b,i)=>L.marker([b.lat,b.lng],{icon:ic(b,''),keyboard:true,title:b.nom,alt:b.nom}).addTo(lmap).on('click',()=>pickB(i,false)));
-  lmap.fitBounds(B.map(b=>[b.lat,b.lng]),{padding:[30,30],maxZoom:14});
- }else{$('lmap').innerHTML='<p style="padding:20px">La carte ne peut pas se charger. La liste des bornes reste disponible.</p>'}
- drawPts()};
-q.addEventListener('input',()=>{cur=-1;drawPts()});
-chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.c)});
-$('pts').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){pickB(+b.dataset.i,true);$('lmap').scrollIntoView({block:'nearest'})}});
-initBornes(SNAP,false);
-fetch(API+'?action=data').then(r=>r.json()).then(j=>{if(j&&j.ok&&Array.isArray(j.bornes)&&j.bornes.length)initBornes(j.bornes,true)}).catch(()=>{});
+// carte des bornes : page du panneau d'administration (github.com/syleexiq/coudpouce), intégrée telle quelle
 
 $('hDepot').innerHTML=table('depot');$('sDepot').outerHTML=badge('depot');
 $('hBureau').innerHTML=table('bureau');$('sBureau').outerHTML=badge('bureau');
@@ -884,7 +837,7 @@ const show=()=>{const h=location.hash.slice(1);const p=pages.includes(h)?h:'accu
  document.querySelectorAll('[data-page]').forEach(s=>{s.hidden=s.dataset.page!==p;if(!s.hidden){document.title=s.dataset.title;$('mdesc').content=s.dataset.desc}});
  menu.querySelectorAll('a').forEach(a=>{if(a.getAttribute('href')==='#'+p&&!a.classList.contains('mfind'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  menu.classList.remove('is-open');burger.setAttribute('aria-expanded','false');
- if(p==='donner'&&lmap)setTimeout(()=>{lmap.invalidateSize();if(cur<0){const r=B.filter(match);if(r.length)lmap.fitBounds(r.map(b=>[b.lat,b.lng]),{padding:[30,30],maxZoom:14})}},50);
+
  const t=go;go=null;
  if(t){const el=$(t);if(el){el.scrollIntoView();if(t==='trouver')q.focus({preventScroll:true});return}}
  window.scrollTo(0,0)};
