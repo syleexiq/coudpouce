@@ -166,6 +166,8 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--soft)}
 .pdrop{border:2px dashed #cfd7d7;background:#fff!important}.pdrop.drag{border-color:var(--y);background:var(--y2)!important}
 .dragall{display:inline-flex;gap:8px;align-items:center;background:var(--y);color:#fff;border-radius:10px;padding:7px 12px;font-size:13px;cursor:grab;margin-bottom:8px;user-select:none}.dragall:active{cursor:grabbing}
 .pt{position:relative;display:inline-block}.ptx{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:var(--ko);color:#fff;font-size:11px;line-height:1;padding:0;opacity:.85}.ptx:hover{opacity:1}
+.pt.off img{opacity:.35;filter:grayscale(1)}.pt.off .ptx{background:var(--y)}
+.ptn{position:absolute;left:4px;bottom:4px;background:rgba(31,39,51,.8);color:#fff;font:600 10px/16px Poppins;font-style:normal;border-radius:999px;padding:0 6px}
 .pthumbs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.pthumbs img{width:54px;height:72px;object-fit:cover;border-radius:6px;cursor:grab}
 .vh{font-size:16px;margin:20px 0 8px}
 .vbox{background:#fff;border:1px solid var(--line);border-radius:14px}
@@ -903,11 +905,11 @@ async function save(){
  if(!it.type){toast("Indiquez au moins le type d'article");step(2);$('f-type').focus();return}
  const old=STOCK.find(x=>x.sku===it.sku)||{};
  if(!editSku)it.nouveau=1;else it.base=old.maj||'';
- Object.assign(it,{titre:titre(it),description:description(it),statut:old.statut||(SHOTS.length?'pret':'prepa'),cree:old.cree||new Date().toISOString(),maj:new Date().toISOString(),photos:SHOTS.length||old.photos||0,thumb:SHOTS[0]?await thumb(SHOTS[0].blob):old.thumb||''});
+ Object.assign(it,{titre:titre(it),description:description(it),statut:old.statut||(SHOTS.length?'pret':'prepa'),cree:old.cree||new Date().toISOString(),maj:new Date().toISOString(),photos:SHOTS.filter(x=>!x.off).length||old.photos||0,thumb:SHOTS[0]?await thumb(SHOTS[0].blob):old.thumb||''});
  if(old.statut==='prepa'&&SHOTS.length)it.statut='pret';
  saving=true;$('nextBtn').disabled=true;$('saveStatus').textContent='Enregistrement…';
  try{await saveItem(it);$('saveStatus').textContent='';
-  if(SHOTS.length){await PDB.put(it.sku,{cut:$('bgRemove').checked,shots:SHOTS.map(s=>({orig:s.orig||s.blob,blob:s.blob,cut:s.cut}))});if(+S.zip)await zipPhotos(it.sku,SHOTS)}
+  if(SHOTS.length){await PDB.put(it.sku,{cut:$('bgRemove').checked,shots:SHOTS.map(s=>({orig:s.orig||s.blob,blob:s.blob,cut:s.cut,off:!!s.off}))});if(+S.zip)await zipPhotos(it.sku,SHOTS)}
   else if(editSku)await PDB.del(it.sku).catch(()=>{});
   lastSaved=it;const wasEdit=!!editSku;
   if($('autoLabel').checked)openLabels([it],true);
@@ -933,7 +935,7 @@ async function editItem(sku,dup){
  $('f-prix').dataset.touched=1;
  if(!dup){editSku=it.sku;editThumb=it.thumb||'';
   const ph=await PDB.get(it.sku).catch(()=>null);
-  if(ph&&ph.shots){$('bgRemove').checked=!!ph.cut;SHOTS=ph.shots.map(x=>({orig:x.orig,blob:x.blob,cut:x.cut,url:URL.createObjectURL(x.blob)}))}
+  if(ph&&ph.shots){$('bgRemove').checked=!!ph.cut;SHOTS=ph.shots.map(x=>({orig:x.orig,blob:x.blob,cut:x.cut,off:!!x.off,url:URL.createObjectURL(x.blob)}))}
   else if(it.photos)$('photoStatus').textContent=`Les ${it.photos} photo(s) de cet article ne sont pas sur ce poste : ajoutez-les de nouveau si besoin.`}
  refresh();renderShots();STEP=dup?1:2;go('nouveau');
  if(dup){$('f-taille').focus();toast('Copie créée : photographiez l\'article puis indiquez la taille')}
@@ -1039,11 +1041,15 @@ function renderPubCard(){
  const pd=$('pubPh');
  ['dragenter','dragover'].forEach(ev=>pd.addEventListener(ev,e=>{e.preventDefault();pd.classList.add('drag')}));
  ['dragleave','drop'].forEach(ev=>pd.addEventListener(ev,e=>{e.preventDefault();pd.classList.remove('drag')}));
- pd.addEventListener('drop',e=>pubImport(it,e.dataTransfer.files));
- $('pubFiles').onclick=async()=>{const ph=await PDB.get(it.sku).catch(()=>null);if(!(ph&&ph.shots)){toast('Glissez d\'abord l\'archive des photos dans le cadre');return}
+ pd.addEventListener('drop',async e=>{
+  if(dragOwn!=null){const from=dragOwn,tg=e.target.closest('.pt');dragOwn=null;
+   if(typeof from==='number'&&tg){const to=[...pd.querySelectorAll('.pt')].indexOf(tg);if(to>=0&&to!==from){const cur=await PDB.get(it.sku).catch(()=>null);if(cur&&cur.shots){const [m]=cur.shots.splice(from,1);cur.shots.splice(to,0,m);await PDB.put(it.sku,cur);{const on=onShots(cur);if(on.length)it.thumb=await thumb(on[0].blob);try{await saveItem(it)}catch(er){}}toast(`Photo ${from+1} déplacée en position ${to+1}`);renderPubCard()}}}
+   return}
+  pubImport(it,e.dataTransfer.files)});
+ $('pubFiles').onclick=async()=>{const p0=await PDB.get(it.sku).catch(()=>null),ph=p0&&p0.shots?{shots:onShots(p0)}:null;if(!(ph&&ph.shots.length)){toast('Glissez d\'abord l\'archive des photos dans le cadre');return}
   for(let i=0;i<ph.shots.length;i++){const a=document.createElement('a');a.href=URL.createObjectURL(ph.shots[i].blob);a.download=`${it.sku}-${String(i+1).padStart(2,'0')}.jpg`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);await new Promise(r=>setTimeout(r,250))}
   const b=$('pubFiles');b.classList.add('okd');b.textContent='✓ Téléchargées'};
- $('pubZip').onclick=async()=>{const ph=await PDB.get(it.sku).catch(()=>null);if(ph&&ph.shots){zipPhotos(it.sku,ph.shots);const b=$('pubZip');b.classList.add('okd');b.textContent='✓ Téléchargé'}else toast('Les photos de cet article ne sont pas sur ce poste')};
+ $('pubZip').onclick=async()=>{const ph=await PDB.get(it.sku).catch(()=>null);if(ph&&ph.shots){zipPhotos(it.sku,onShots(ph));const b=$('pubZip');b.classList.add('okd');b.textContent='✓ Téléchargé'}else toast('Les photos de cet article ne sont pas sur ce poste')};
  $('markLine').onclick=async()=>{it.titre=$('p-titre').innerText.trim();it.description=$('p-desc').innerText.trim();const was=it.statut;it.statut='ligne';it.enLigne=it.enLigne||new Date().toISOString();it.maj=new Date().toISOString();
   try{await saveItem(it);toast(was==='ligne'?'Retouches enregistrées':`${it.sku} est en ligne`);if(was!=='ligne'){beep(880,.08);pubCur=''}renderPub()}catch(e){toast('Erreur : '+e.message)}};
 }
@@ -1254,22 +1260,30 @@ $$('input[list]').forEach(i=>{
 });
 
 /* ---------- photos dans Publier ---------- */
+let dragOwn=null;
+const onShots=ph=>ph&&ph.shots?ph.shots.filter(x=>!x.off):[];
 async function showPubPhotos(it){
  const ph=await PDB.get(it.sku).catch(()=>null),box=$('pubPh');if(!box)return;
  if(ph&&ph.shots&&ph.shots.length){
-  box.innerHTML=`<div class="pthumbs">${ph.shots.map((s,i)=>{const u=URL.createObjectURL(s.blob);return `<span class="pt"><img src="${u}" alt="Photo ${i+1}" draggable="true" data-name="${esc(it.sku)}-${String(i+1).padStart(2,'0')}.jpg" title="Photo ${i+1}"><button type="button" class="ptx" data-pdel="${i}" title="Supprimer la photo ${i+1}" aria-label="Supprimer la photo ${i+1}">✕</button></span>`}).join('')}</div><span class="small">${ph.shots.length} photo(s), dans l'ordre. Glissez-les vers la zone photos de Vinted (toutes d'un coup avec la poignée, ou une par une). Pour les remplacer, déposez une autre archive ici.</span>`;
-  const files=ph.shots.map((s,i)=>new File([s.blob],`${it.sku}-${String(i+1).padStart(2,'0')}.jpg`,{type:'image/jpeg'}));
-  const put=(e,list)=>{e.dataTransfer.effectAllowed='copy';let ok=0;try{list.forEach(f=>{e.dataTransfer.items.add(f);ok++})}catch(er){}
+  const act=onShots(ph),num={};act.forEach((x,k)=>num[ph.shots.indexOf(x)]=k+1);
+  const nm=i=>`${it.sku}-${String(num[i]).padStart(2,'0')}.jpg`;
+  box.innerHTML=`<div class="pthumbs">${ph.shots.map((s,i)=>{const u=URL.createObjectURL(s.blob);return `<span class="pt${s.off?' off':''}"><img src="${u}" alt="Photo ${i+1}" draggable="true" title="${s.off?'Retirée de la sélection':'Photo '+num[i]}">${s.off?'':`<em class="ptn">${num[i]}</em>`}<button type="button" class="ptx" data-ptog="${i}" title="${s.off?'Remettre dans la sélection':'Retirer de la sélection'}" aria-label="${s.off?'Remettre la photo dans la sélection':'Retirer la photo de la sélection'}">${s.off?'↺':'✕'}</button></span>`}).join('')}</div><span class="small">${act.length} photo(s) sélectionnée(s)${ph.shots.length>act.length?` sur ${ph.shots.length} (les photos grisées ne seront ni glissées ni téléchargées)`:''}. Glissez-les vers la zone photos de Vinted (toutes d'un coup avec la poignée, ou une par une). Pour changer l'ordre, glissez une miniature sur une autre. Déposez ici des photos pour les ajouter, ou une archive pour tout remplacer.</span>`;
+  const fileOf=i=>new File([ph.shots[i].blob],ph.shots[i].off?`${it.sku}-photo.jpg`:nm(i),{type:'image/jpeg'});
+  const files=act.map(x=>fileOf(ph.shots.indexOf(x)));
+  const put=(e,list,own)=>{dragOwn=own;e.dataTransfer.effectAllowed='copyMove';let ok=0;try{list.forEach(f=>{e.dataTransfer.items.add(f);ok++})}catch(er){}
    if(list.length===1)e.dataTransfer.setData('DownloadURL',`image/jpeg:${list[0].name}:${URL.createObjectURL(list[0])}`);return ok};
-  box.querySelectorAll('img').forEach((im,i)=>im.addEventListener('dragstart',e=>put(e,[files[i]])));
-  box.querySelectorAll('[data-pdel]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.pdel;if(!confirm(`Supprimer la photo ${i+1} de ${it.sku} ?`))return;
-   const cur=await PDB.get(it.sku).catch(()=>null);if(!cur||!cur.shots)return;cur.shots.splice(i,1);
-   if(cur.shots.length)await PDB.put(it.sku,cur);else await PDB.del(it.sku);
-   it.photos=cur.shots.length;if(i===0)it.thumb=cur.shots.length?await thumb(cur.shots[0].blob):'';it.maj=new Date().toISOString();
+  box.querySelectorAll('img').forEach((im,i)=>{im.addEventListener('dragstart',e=>put(e,ph.shots[i].off?[]:[fileOf(i)],i));im.addEventListener('dragend',()=>setTimeout(()=>dragOwn=null,0))});
+  box.querySelectorAll('[data-ptog]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.ptog;
+   const cur=await PDB.get(it.sku).catch(()=>null);if(!cur||!cur.shots||!cur.shots[i])return;
+   cur.shots[i].off=!cur.shots[i].off;const on=onShots(cur);
+   if(!on.length){cur.shots[i].off=false;toast('Gardez au moins une photo sélectionnée');return}
+   await PDB.put(it.sku,cur);
+   it.photos=on.length;it.thumb=await thumb(on[0].blob);it.maj=new Date().toISOString();
    try{await saveItem(it)}catch(er){toast('Erreur : '+er.message)}
-   toast(`Photo ${i+1} supprimée · ${cur.shots.length} restante(s)`);renderPubCard()});
+   toast(cur.shots[i].off?`Photo retirée de la sélection · ${on.length} sélectionnée(s)`:`Photo remise dans la sélection · ${on.length} sélectionnée(s)`);renderPubCard()});
   const all=document.createElement('div');all.className='dragall';all.draggable=true;all.innerHTML=`⠿ <b>Glisser les ${files.length} photos</b> vers Vinted`;all.title='Maintenez le clic et déposez sur « Mettre en ligne des photos » de Vinted';
-  all.addEventListener('dragstart',e=>{put(e,files);const g=box.querySelector('.pthumbs');if(g)e.dataTransfer.setDragImage(g,20,20)});
+  all.addEventListener('dragend',()=>setTimeout(()=>dragOwn=null,0));
+  all.addEventListener('dragstart',e=>{put(e,files,'all');const g=box.querySelector('.pthumbs');if(g)e.dataTransfer.setDragImage(g,20,20)});
   box.prepend(all);
  }else box.innerHTML=`<span><b>Glissez ici l'archive ${esc(it.sku)}.zip</b> (ou les photos) : elles seront extraites et rangées avec l'article.<br><button class="link" type="button" id="pubPick">ou choisir le fichier</button></span><input type="file" id="pubIn" accept=".zip,application/zip,image/*" multiple hidden>`;
  const pk=$('pubPick');if(pk){pk.onclick=()=>$('pubIn').click();$('pubIn').onchange=e=>pubImport(it,e.target.files)}
@@ -1278,9 +1292,12 @@ async function pubImport(it,list){
  const zips=[...list].filter(isZip);
  if(zips.length&&!zips.some(z=>z.name.toUpperCase().includes(String(it.sku).toUpperCase()))&&!confirm(`Le nom de l'archive ne contient pas ${it.sku}. L'utiliser quand même pour cet article ?`))return;
  const files=(await expandFiles([...list])).filter(f=>f.type.startsWith('image/'));if(!files.length)return;
- await PDB.put(it.sku,{cut:false,shots:files.map(f=>({orig:f,blob:f,cut:false}))});
- if(+it.photos!==files.length){it.photos=files.length;if(!it.thumb)it.thumb=await thumb(files[0]);try{await saveItem(it)}catch(e){}}
- toast(`${files.length} photo(s) rangées avec ${it.sku}`);renderPubCard();
+ const old=await PDB.get(it.sku).catch(()=>null),had=old&&old.shots&&old.shots.length?old.shots:[];
+ let shots=files.map(f=>({orig:f,blob:f,cut:false}));
+ if(had.length){if(zips.length){if(!confirm(`Remplacer les ${had.length} photo(s) actuelles de ${it.sku} par celles de l'archive ?`))return}else shots=had.concat(shots)}
+ await PDB.put(it.sku,{cut:old&&old.cut||false,shots});
+ const on=shots.filter(x=>!x.off);if(+it.photos!==on.length||!had.length){it.photos=on.length;if(!had.length||!it.thumb)it.thumb=await thumb(on[0].blob);try{await saveItem(it)}catch(e){}}
+ toast(had.length&&!zips.length?`${files.length} photo(s) ajoutée(s) · ${shots.length} au total`:`${shots.length} photo(s) rangées avec ${it.sku}`);renderPubCard();
 }
 /* ---------- démarrage ---------- */
 renderSettings();renderShots();
