@@ -163,6 +163,8 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--soft)}
 .copyrow .v[contenteditable]{outline:1.5px dashed transparent}.copyrow .v[contenteditable]:focus{outline-color:var(--y)}
 .copyrow .v.list{background:none;padding:0;color:var(--soft)}
 .cp{border:1.5px solid var(--y);color:var(--yd);background:#fff;border-radius:12px;padding:8px 14px;font-weight:600;font-size:14px;min-width:100px}
+.pdrop{border:2px dashed #cfd7d7;background:#fff!important}.pdrop.drag{border-color:var(--y);background:var(--y2)!important}
+.pthumbs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.pthumbs img{width:54px;height:72px;object-fit:cover;border-radius:6px;cursor:grab}
 .cp.okd{background:var(--ok);border-color:var(--ok);color:#fff}
 /* expédier */
 .modes{display:inline-flex;flex-wrap:wrap;background:#e9eeee;border-radius:14px;padding:4px;margin-top:14px}
@@ -290,7 +292,7 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--soft)}
 <div class="studio">
 <div>
 <div class="viewer" id="viewer">
-<div class="camoff" id="camOff"><b>Photographiez l'article</b><span>Branchez la webcam ou l'appareil photo (en mode webcam), puis allumez la caméra.</span><button class="btn p big" id="camBtn" type="button">📷 Allumer la caméra</button><button class="link" type="button" data-pick style="color:#cfd5de">ou importer des photos (vous pouvez aussi les glisser ici)</button><div id="camErr"></div></div>
+<div class="camoff" id="camOff"><b>Photographiez l'article</b><span>Branchez la webcam ou l'appareil photo (en mode webcam), puis allumez la caméra.</span><button class="btn p big" id="camBtn" type="button">📷 Allumer la caméra</button><button class="link" type="button" data-pick style="color:#cfd5de">ou importer des photos ou une archive .zip (vous pouvez aussi les glisser ici)</button><div id="camErr"></div></div>
 <canvas id="camView" width="640" height="480" hidden aria-label="Aperçu de la caméra"></canvas>
 <div class="hintcam" id="camNext" hidden></div>
 <button class="shutter" id="camShoot" type="button" hidden aria-label="Déclencher (barre Espace)" title="Déclencher (barre Espace)"></button>
@@ -312,7 +314,7 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--soft)}
 <span class="small" id="camInfo"></span>
 <button class="btn s" id="camClose" type="button">Éteindre la caméra</button>
 </details>
-<input type="file" id="files" accept="image/*" multiple hidden>
+<input type="file" id="files" accept="image/*,.zip,application/zip" multiple hidden>
 </div>
 </div>
 </div>
@@ -652,8 +654,22 @@ function photoSummary(){
  if(n>20)t+=' ⚠ Vinted accepte 20 photos au maximum : retirez-en '+(n-20)+'.';
  $('photoStatus').textContent=t;barView();
 }
+const isZip=f=>/\.zip$/i.test(f.name)||/zip/.test(f.type);
+async function unzipImages(zf){
+ if(typeof JSZip==='undefined')throw new Error('module .zip non chargé, réessayez dans un instant');
+ const z=await JSZip.loadAsync(zf),out=[];
+ const names=Object.keys(z.files).filter(n=>!z.files[n].dir&&!/(^|\/)(__MACOSX|\.)/.test(n)&&/\.(jpe?g|png|webp)$/i.test(n)).sort((a,b)=>a.localeCompare(b,'fr',{numeric:true}));
+ for(const n of names){const b=await z.files[n].async('blob'),ext=n.split('.').pop().toLowerCase();out.push(new File([b],n.split('/').pop(),{type:ext==='png'?'image/png':ext==='webp'?'image/webp':'image/jpeg'}))}
+ if(!out.length)throw new Error('aucune photo dans '+zf.name);
+ return out;
+}
+async function expandFiles(list){
+ const out=[];
+ for(const f of list){if(isZip(f)){try{out.push(...await unzipImages(f));toast(`${f.name} : photos extraites`)}catch(e){banner(`${f.name} : ${e.message}.`)}}else out.push(f)}
+ return out;
+}
 async function addFiles(list){
- const files=[...list].filter(f=>f.type.startsWith('image/'));
+ const files=(await expandFiles([...list])).filter(f=>f.type.startsWith('image/'));
  if(!files.length)return;busy=true;bgError='';barView();
  const want=$('bgRemove').checked;
  for(let i=0;i<files.length;i++){
@@ -766,7 +782,7 @@ $('camRot').value=S.cam.rot||0;$('camTimer').value=S.cam.timer||0;$('camGuide').
 
 /* ---------- fiche et annonce ---------- */
 const F=['cat','type','marque','taille','etat','couleur','matiere','detail','long','aiss','autre','colis','defauts','prix','place'];
-const val=k=>$('f-'+k).value.trim();
+const val=k=>{const e=$('f-'+k);return (e.value||e.dataset.prev||'').trim()};
 let editSku='',editThumb='';
 const curSku=()=>editSku||nextSku();
 function brandCoef(m){const l=m.toLowerCase();if(!l)return [1,''];const has=list=>list.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean).some(x=>l===x||l.includes(x));
@@ -967,15 +983,23 @@ $('pubList').addEventListener('click',e=>{const b=e.target.closest('[data-pq]');
 function renderPubCard(){
  const it=STOCK.find(x=>x.sku===pubCur);
  if(!it){$('pubCard').innerHTML='<div class="done" style="padding:30px"><p class="sub">Rien à publier pour l\'instant.</p><button class="btn p big" type="button" data-tab="nouveau" style="margin-top:14px">Créer un article</button></div>';return}
- const choix=[`${it.cat} › ${cap(it.type)}`,it.marque||'Sans marque',it.taille&&'Taille '+it.taille,it.etat,it.couleur,it.matiere,it.colis&&'Colis '+String(it.colis).split(' (')[0].toLowerCase()].filter(Boolean).join(' · ');
+ const choix=[[it.cat,cap(it.type)].filter(Boolean).join(' › '),it.marque||'Sans marque',it.taille&&'Taille '+it.taille,it.etat,it.couleur,it.matiere,it.colis&&'Colis '+String(it.colis).split(' (')[0].toLowerCase()].filter(Boolean).join(' · ');
  $('pubCard').innerHTML=`<div class="topline" style="margin-bottom:6px"><h2 style="margin:0">${esc(it.sku)} · ${esc(cap(it.type))} ${esc(it.marque||'')}</h2><a class="btn" href="https://www.vinted.fr/items/new" target="_blank" rel="noopener">Ouvrir Vinted ↗</a></div>
  ${it.statut==='ligne'?'<p class="small" style="margin:0">Déjà en ligne : vous pouvez recopier les champs si besoin.</p>':''}
- <div class="copyrow"><b>1. Photos</b><div class="v list">${+it.photos||0} photo(s), dans l'ordre (01 en premier)</div><button class="cp" type="button" id="pubZip">Télécharger</button></div>
+ <div class="copyrow" style="align-items:start"><b>1. Photos</b><div class="v pdrop" id="pubPh"><span class="small">Chargement…</span></div><div style="display:grid;gap:6px"><button class="cp" type="button" id="pubFiles">Télécharger</button><button class="link" type="button" id="pubZip" style="font-size:12px">en .zip</button></div></div>
  <div class="copyrow"><b>2. Titre</b><div class="v" id="p-titre" contenteditable="true">${esc(it.titre)}</div><button class="cp" type="button" data-cp="p-titre">Copier</button></div>
  <div class="copyrow"><b>3. Description</b><div class="v" id="p-desc" contenteditable="true">${esc(it.description)}</div><button class="cp" type="button" data-cp="p-desc">Copier</button></div>
  <div class="copyrow"><b>4. À choisir</b><div class="v list">${esc(choix)}</div><span></span></div>
  <div class="copyrow"><b>5. Prix</b><div class="v" id="p-prix">${esc(String(it.prix).replace('.',','))}</div><button class="cp" type="button" data-cp="p-prix">Copier</button></div>
  <div class="row" style="margin-top:18px;justify-content:space-between"><span class="small">Retouches du titre ou de la description enregistrées avec ce bouton.</span><button class="btn p big" type="button" id="markLine">${it.statut==='ligne'?'Enregistrer les retouches':'✓ C\'est publié : article suivant'}</button></div>`;
+ showPubPhotos(it);
+ const pd=$('pubPh');
+ ['dragenter','dragover'].forEach(ev=>pd.addEventListener(ev,e=>{e.preventDefault();pd.classList.add('drag')}));
+ ['dragleave','drop'].forEach(ev=>pd.addEventListener(ev,e=>{e.preventDefault();pd.classList.remove('drag')}));
+ pd.addEventListener('drop',e=>pubImport(it,e.dataTransfer.files));
+ $('pubFiles').onclick=async()=>{const ph=await PDB.get(it.sku).catch(()=>null);if(!(ph&&ph.shots)){toast('Glissez d\'abord l\'archive des photos dans le cadre');return}
+  for(let i=0;i<ph.shots.length;i++){const a=document.createElement('a');a.href=URL.createObjectURL(ph.shots[i].blob);a.download=`${it.sku}-${String(i+1).padStart(2,'0')}.jpg`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);await new Promise(r=>setTimeout(r,250))}
+  const b=$('pubFiles');b.classList.add('okd');b.textContent='✓ Téléchargées'};
  $('pubZip').onclick=async()=>{const ph=await PDB.get(it.sku).catch(()=>null);if(ph&&ph.shots){zipPhotos(it.sku,ph.shots);const b=$('pubZip');b.classList.add('okd');b.textContent='✓ Téléchargé'}else toast('Les photos de cet article ne sont pas sur ce poste')};
  $('markLine').onclick=async()=>{it.titre=$('p-titre').innerText.trim();it.description=$('p-desc').innerText.trim();const was=it.statut;it.statut='ligne';it.enLigne=it.enLigne||new Date().toISOString();it.maj=new Date().toISOString();
   try{await saveItem(it);toast(was==='ligne'?'Retouches enregistrées':`${it.sku} est en ligne`);if(was!=='ligne'){beep(880,.08);pubCur=''}renderPub()}catch(e){toast('Erreur : '+e.message)}};
@@ -1176,6 +1200,33 @@ $('s-save').addEventListener('click',async()=>{S.api=$('s-api').value.trim();sav
  }catch(e){$('s-status').textContent='Échec : '+e.message}});
 $('s-local').addEventListener('click',()=>{API.token='';sessionStorage.removeItem('cpv-token');modeView();loadStock().then(refresh);$('s-status').textContent='Mode local.'});
 
+
+/* ---------- listes de choix : toujours rouvrir la liste complète ---------- */
+function listOpen(i){if(!i.value)return;i.dataset.prev=i.value;if(i.dataset.ph==null)i.dataset.ph=i.placeholder;i.placeholder=i.value;i.value=''}
+$$('input[list]').forEach(i=>{
+ i.addEventListener('focus',()=>listOpen(i));
+ i.addEventListener('mousedown',()=>{if(document.activeElement===i)listOpen(i)});
+ i.addEventListener('input',()=>{delete i.dataset.prev});
+ i.addEventListener('blur',()=>{if(!i.value&&i.dataset.prev)i.value=i.dataset.prev;delete i.dataset.prev;if(i.dataset.ph!=null){i.placeholder=i.dataset.ph;delete i.dataset.ph}});
+});
+
+/* ---------- photos dans Publier ---------- */
+async function showPubPhotos(it){
+ const ph=await PDB.get(it.sku).catch(()=>null),box=$('pubPh');if(!box)return;
+ if(ph&&ph.shots&&ph.shots.length){
+  box.innerHTML=`<div class="pthumbs">${ph.shots.map((s,i)=>{const u=URL.createObjectURL(s.blob);return `<img src="${u}" alt="Photo ${i+1}" draggable="true" data-name="${esc(it.sku)}-${String(i+1).padStart(2,'0')}.jpg" title="Photo ${i+1}">`}).join('')}</div><span class="small">${ph.shots.length} photo(s), dans l'ordre. Pour les remplacer, glissez une autre archive ici.</span>`;
+  box.querySelectorAll('img').forEach(im=>im.addEventListener('dragstart',e=>e.dataTransfer.setData('DownloadURL',`image/jpeg:${im.dataset.name}:${im.src}`)));
+ }else box.innerHTML=`<span><b>Glissez ici l'archive ${esc(it.sku)}.zip</b> (ou les photos) : elles seront extraites et rangées avec l'article.<br><button class="link" type="button" id="pubPick">ou choisir le fichier</button></span><input type="file" id="pubIn" accept=".zip,application/zip,image/*" multiple hidden>`;
+ const pk=$('pubPick');if(pk){pk.onclick=()=>$('pubIn').click();$('pubIn').onchange=e=>pubImport(it,e.target.files)}
+}
+async function pubImport(it,list){
+ const zips=[...list].filter(isZip);
+ if(zips.length&&!zips.some(z=>z.name.toUpperCase().includes(String(it.sku).toUpperCase()))&&!confirm(`Le nom de l'archive ne contient pas ${it.sku}. L'utiliser quand même pour cet article ?`))return;
+ const files=(await expandFiles([...list])).filter(f=>f.type.startsWith('image/'));if(!files.length)return;
+ await PDB.put(it.sku,{cut:false,shots:files.map(f=>({orig:f,blob:f,cut:false}))});
+ if(+it.photos!==files.length){it.photos=files.length;if(!it.thumb)it.thumb=await thumb(files[0]);try{await saveItem(it)}catch(e){}}
+ toast(`${files.length} photo(s) rangées avec ${it.sku}`);renderPubCard();
+}
 /* ---------- démarrage ---------- */
 renderSettings();renderShots();
 loadStock().then(()=>{modeView();loadDraft();refresh();go(location.hash==='#publier'?'publier':'accueil')});
