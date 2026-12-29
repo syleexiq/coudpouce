@@ -199,6 +199,12 @@ span.v1{display:inline-block;padding:2px 10px;font-weight:600}
 .vci:hover{border-color:var(--y)}
 .vci.on{border-color:var(--y);background:var(--y2);color:var(--yd)}
 .vpath{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:4px}.vpath span{background:var(--g1);border-radius:8px;padding:2px 9px;font-weight:600}.vpath i{font-style:normal;color:var(--soft)}
+label.sg{position:relative}
+.sgw{position:relative;display:block}
+.sgl{position:absolute;left:0;right:0;top:100%;z-index:30;margin-top:4px;min-width:200px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.12);padding:4px;display:grid}
+.sgl button{border:0;background:none;text-align:left;padding:8px 12px;border-radius:8px;font-size:15px;font-weight:400}
+.sgl button:hover,.sgl button.on{background:var(--y2);color:var(--yd)}
+.szc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.szc .chip{padding:5px 11px;font-size:14px;min-width:42px;justify-content:center}
 .cp.okd{background:var(--ok);border-color:var(--ok);color:#fff}
 /* expédier */
 .modes{display:inline-flex;flex-wrap:wrap;background:#e9eeee;border-radius:14px;padding:4px;margin-top:14px}
@@ -359,20 +365,20 @@ span.v1{display:inline-block;padding:2px 10px;font-weight:600}
 <div class="q"><span class="lbl">Catégorie Vinted <span class="small" style="font-weight:400">(le même menu que sur Vinted)</span></span>
 <div class="vcat"><div class="vcrumb" id="vcCrumb"></div><input id="vcFind" placeholder="Trouver une catégorie (ex. pull col roulé, jean, baskets…)" autocomplete="off"><div class="vclist" id="vcList"></div></div>
 <input type="hidden" id="f-vcat"><div id="catTiles" hidden></div>
-<label class="small" style="font-weight:400;flex-direction:row;align-items:center;gap:8px;margin-top:4px">Famille de prix (automatique) <select id="f-cat" style="width:auto;padding:4px 8px;font-size:14px"></select></label></div>
+<label hidden>Famille de prix (automatique) <select id="f-cat" style="width:auto;padding:4px 8px;font-size:14px"></select></label></div>
 <div class="g3">
 
-<label>Marque<input id="f-marque" list="marques" placeholder="Sans marque si inconnue"></label>
-<label>Taille<input id="f-taille" list="tailles" placeholder="M, 38, 10 ans…"></label>
+<label class="sg">Marque<input id="f-marque" placeholder="Tapez les premières lettres…" autocomplete="off"><div class="sgl" hidden></div></label>
+<label class="sg">Taille<input id="f-taille" placeholder="ou tapez la taille" autocomplete="off"><div class="sgl" hidden></div><div class="szc" id="sizeChips"></div></label>
 </div>
 <div class="q"><span class="lbl">État</span><div class="chips" id="etatChips"></div>
 <select id="f-etat" hidden><option>Neuf avec étiquette</option><option>Neuf sans étiquette</option><option selected>Très bon état</option><option>Bon état</option><option>Satisfaisant</option></select></div>
-<div class="q"><span class="lbl">Couleur</span><div class="chips" id="colChips"></div><input id="f-couleur" list="couleurs" placeholder="ou écrivez la couleur" style="max-width:260px"></div>
+<div class="q"><span class="lbl">Couleur</span><div class="chips" id="colChips"></div><label class="sg" style="max-width:260px"><input id="f-couleur" placeholder="ou écrivez la couleur" autocomplete="off"><div class="sgl" hidden></div></label></div>
 <label>Défauts <span class="small" style="font-weight:400">(laisser vide s'il n'y en a pas)</span><input id="f-defauts" placeholder="ex. petite bouloche sur la manche droite"></label>
 <details class="more"><summary>Plus de détails (facultatif) : matière, style, dimensions, format du colis</summary>
 <div class="g3" style="margin-top:14px">
-<label>Nom de l'article dans le titre <span class="small" style="font-weight:400">(automatique)</span><input id="f-type" placeholder="choisissez d'abord la catégorie"></label>
-<label>Matière<input id="f-matiere" list="matieres" placeholder="Coton, laine…"></label>
+<span hidden><input id="f-type" placeholder="choisissez d'abord la catégorie"></span>
+<label class="sg">Matière<input id="f-matiere" placeholder="Coton, laine…" autocomplete="off"><div class="sgl" hidden></div></label>
 <label>Style / détail<input id="f-detail" placeholder="col roulé, coupe droite…"></label>
 <label>Format du colis<select id="f-colis"><option>Petit</option><option selected>Moyen</option><option>Grand</option><option>Volumineux et lourd</option></select></label>
 <label>Longueur (cm)<input id="f-long" type="number" min="0"></label>
@@ -852,6 +858,7 @@ function description(it){
 const readForm=()=>{const it={sku:curSku()};F.forEach(k=>it[k]=val(k));return it};
 const setCnt=(id,n,max)=>{const e=$(id);e.textContent=`${n} / ${max} car.`;e.classList.toggle('over',n>max)};
 function renderChoices(){
+ if(typeof renderSizes==='function')renderSizes();
  if(typeof renderVcat==='function'){const f=val('vcat');if(f&&!vcPath.length&&!$('vcFind').value)vcPath=f.split(vSep).slice(0,-1);renderVcat()}
  $('catTiles').innerHTML=Object.keys(S.grille).map(k=>`<button type="button" class="chip cat" data-cat="${esc(k)}" aria-pressed="${k===val('cat')}"><em>${CATIC[k]||'🏷️'}</em>${esc(k)}</button>`).join('');
  $('etatChips').innerHTML=[...$('f-etat').options].map(o=>`<button type="button" class="chip" data-etat="${esc(o.value)}" aria-pressed="${o.value===val('etat')}">${esc(o.value)}</button>`).join('');
@@ -1366,10 +1373,42 @@ $('vcList').addEventListener('click',e=>{const g=e.target.closest('[data-go]');i
  const l=e.target.closest('[data-path]');if(!l)return;const p=l.dataset.path.split(vSep);vcPath=p.slice(0,-1);$('vcFind').value='';
  $('f-vcat').value=l.dataset.path;$('f-cat').value=catFromV(p);delete $('f-cat').dataset.manual;
  if(!$('f-type').dataset.manual)$('f-type').value=typeFromV(p);
- $('f-vcat').dispatchEvent(new Event('input'));});
+ $('f-vcat').dispatchEvent(new Event('input'));renderSizes();});
 $('f-type').addEventListener('input',e=>{if(e.isTrusted)$('f-type').dataset.manual=1});
 $('vcFind').addEventListener('input',renderVcat);
 $('f-cat').addEventListener('change',()=>$('f-cat').dataset.manual=1);
+
+/* ---------- suggestions courtes (remplacent les longues listes) ---------- */
+const optsOf=id=>[...document.querySelectorAll('#'+id+' option')].map(o=>o.value||o.textContent).filter(Boolean);
+function usage(k){const m={};STOCK.forEach(it=>{const v=(it[k]||'').trim();if(v)m[v]=(m[v]||0)+1});return Object.keys(m).sort((a,b)=>m[b]-m[a])}
+const SRC={marque:()=>[...usage('marque'),...optsOf('marques')],taille:()=>[...sizesFor(),...usage('taille')],couleur:()=>[...COULEURS.map(c=>c[0]),...optsOf('couleurs')],matiere:()=>[...usage('matiere'),...optsOf('matieres')]};
+function sizesFor(){const p=(val('vcat')||'').split(' › '),s=p.join(' ');
+ if(/Bébé/.test(s))return ['Naissance','1 mois','3 mois','6 mois','9 mois','12 mois','18 mois','24 mois'];
+ if(p[0]==='Enfants'&&/Chaussures/.test(s))return ['18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36'];
+ if(p[0]==='Enfants')return ['2 ans','3 ans','4 ans','5 ans','6 ans','8 ans','10 ans','12 ans','14 ans','16 ans'];
+ if(/Chaussures/.test(s))return p[0]==='Hommes'?['39','40','41','42','43','44','45','46']:['35','36','37','38','39','40','41','42'];
+ if(p[0]==='Accessoires de mode'||/Sacs|Chapeaux/.test(s))return ['Taille unique'];
+ if(/Jeans/.test(s))return ['W26','W28','W30','W32','W34','W36','34','36','38','40','42','44'];
+ if(p[0]==='Hommes')return ['XS','S','M','L','XL','XXL','3XL'];
+ return ['XS','S','M','L','XL','XXL','34','36','38','40','42','44','46'];}
+function renderSizes(){const cur=val('taille');$('sizeChips').innerHTML=sizesFor().map(x=>`<button type="button" class="chip" data-size="${esc(x)}" aria-pressed="${x===cur}">${esc(x)}</button>`).join('')}
+$('sizeChips').addEventListener('click',e=>{const b=e.target.closest('[data-size]');if(!b)return;$('f-taille').value=b.dataset.size;$('f-taille').dispatchEvent(new Event('input'));renderSizes()});
+const norm2=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+$$('label.sg').forEach(lb=>{const i=lb.querySelector('input'),box=lb.querySelector('.sgl'),k=i.id.slice(2);let act=-1,items=[];
+ const wr=document.createElement('span');wr.className='sgw';i.before(wr);wr.append(i,box);
+ const show=()=>{const q=norm2(i.value.trim()),seen=new Set();
+  items=SRC[k]().filter(x=>{const n=norm2(x);if(seen.has(n))return false;seen.add(n);return !q||n.split(/[\s-]+/).some(w=>w.startsWith(q))||n.startsWith(q)}).slice(0,8);
+  if(q&&items.length===1&&norm2(items[0])===q)items=[];
+  act=-1;box.innerHTML=items.map((x,j)=>`<button type="button" tabindex="-1" data-j="${j}">${esc(x)}</button>`).join('');box.hidden=!items.length};
+ const pick=x=>{i.value=x;box.hidden=true;i.dispatchEvent(new Event('input'));if(k==='taille')renderSizes()};
+ i.addEventListener('focus',show);i.addEventListener('input',e=>{if(e.isTrusted)show()});
+ i.addEventListener('blur',()=>setTimeout(()=>box.hidden=true,150));
+ box.addEventListener('mousedown',e=>{const b=e.target.closest('[data-j]');if(b){e.preventDefault();pick(items[+b.dataset.j])}});
+ i.addEventListener('keydown',e=>{if(box.hidden)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;[...box.children].forEach((b,j)=>b.classList.toggle('on',j===act))}
+  else if(e.key==='Enter'&&act>=0){e.preventDefault();e.stopPropagation();pick(items[act])}
+  else if(e.key==='Escape'){box.hidden=true}});
+});
 /* ---------- démarrage ---------- */
 renderSettings();renderShots();
 loadStock().then(()=>{modeView();loadDraft();refresh();go(location.hash==='#publier'?'publier':'accueil')});
