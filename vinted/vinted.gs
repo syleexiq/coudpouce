@@ -11,7 +11,7 @@
 var FEUILLE = 'Stock';
 var COLS = ['sku', 'statut', 'cat', 'type', 'marque', 'taille', 'etat', 'couleur', 'matiere', 'detail',
             'long', 'aiss', 'autre', 'colis', 'defauts', 'prix', 'prixVendu', 'place', 'photos',
-            'titre', 'description', 'cree', 'maj', 'enLigne', 'vendule', 'thumb', 'envoyele'];
+            'titre', 'description', 'cree', 'maj', 'enLigne', 'vendule', 'thumb', 'envoyele', 'vcat'];
 var SESSION_HEURES = 12;
 
 function doPost(e) {
