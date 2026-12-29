@@ -1383,9 +1383,9 @@ const optsOf=id=>[...document.querySelectorAll('#'+id+' option')].map(o=>o.value
 function usage(k){const m={};STOCK.forEach(it=>{const v=(it[k]||'').trim();if(v)m[v]=(m[v]||0)+1});return Object.keys(m).sort((a,b)=>m[b]-m[a])}
 const SRC={marque:()=>[...usage('marque'),...optsOf('marques')],taille:()=>[...sizesFor(),...usage('taille')],couleur:()=>[...COULEURS.map(c=>c[0]),...optsOf('couleurs')],matiere:()=>[...usage('matiere'),...optsOf('matieres')]};
 function sizesFor(){const p=(val('vcat')||'').split(' › '),s=p.join(' ');
- if(/Bébé/.test(s))return ['Naissance','1 mois','3 mois','6 mois','9 mois','12 mois','18 mois','24 mois'];
+ if(/Bébé/.test(s))return ['Naissance / 50 cm','1 mois / 56 cm','3 mois / 62 cm','6 mois / 68 cm','9 mois / 74 cm','12 mois / 80 cm','18 mois / 86 cm','24 mois / 92 cm'];
  if(p[0]==='Enfants'&&/Chaussures/.test(s))return ['18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36'];
- if(p[0]==='Enfants')return ['2 ans','3 ans','4 ans','5 ans','6 ans','8 ans','10 ans','12 ans','14 ans','16 ans'];
+ if(p[0]==='Enfants')return ['12 mois / 80 cm','18 mois / 86 cm','2 ans / 92 cm','3 ans / 98 cm','4 ans / 104 cm','5 ans / 110 cm','6 ans / 116 cm','7 ans / 122 cm','8 ans / 128 cm','9 ans / 134 cm','10 ans / 140 cm','11 ans / 146 cm','12 ans / 152 cm','13 ans / 158 cm','14 ans / 164 cm','15 ans / 170 cm','16 ans / 176 cm'];
  if(/Chaussures/.test(s))return p[0]==='Hommes'?['39','40','41','42','43','44','45','46']:['35','36','37','38','39','40','41','42'];
  if(p[0]==='Accessoires de mode'||/Sacs|Chapeaux/.test(s))return ['Taille unique'];
  if(/Jeans/.test(s))return ['W26','W28','W30','W32','W34','W36','34','36','38','40','42','44'];
