@@ -165,6 +165,24 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--soft)}
 .cp{border:1.5px solid var(--y);color:var(--yd);background:#fff;border-radius:12px;padding:8px 14px;font-weight:600;font-size:14px;min-width:100px}
 .pdrop{border:2px dashed #cfd7d7;background:#fff!important}.pdrop.drag{border-color:var(--y);background:var(--y2)!important}
 .pthumbs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.pthumbs img{width:54px;height:72px;object-fit:cover;border-radius:6px;cursor:grab}
+.vh{font-size:16px;margin:20px 0 8px}
+.vbox{background:#fff;border:1px solid var(--line);border-radius:14px}
+.vrow{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.vbox>.vrow:last-child{border-bottom:0}
+.vl{font-weight:600;font-size:14px}.vl em{font-style:normal;font-weight:400;color:var(--soft)}
+.vv{font-size:14px;min-width:0}
+.v1{display:block;background:var(--g1);border-radius:10px;padding:8px 12px}
+.v1[contenteditable]{outline:1.5px dashed transparent}.v1[contenteditable]:focus{outline-color:var(--y)}
+span.v1{display:inline-block;padding:2px 10px;font-weight:600}
+.vdesc{white-space:pre-wrap;max-height:240px;overflow:auto}
+.vpick{font-size:12px;color:var(--soft);border:1px dashed #cfd7d7;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.vdim{display:flex;gap:8px;align-items:center;margin:2px 0}
+.cp.s{min-width:0;padding:3px 10px;font-size:12px}
+.vnote{background:var(--y2);color:var(--yd);font-size:13px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.vship{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--soft)}
+.vship:last-child{border-bottom:0}
+.vship i{width:22px;height:22px;border-radius:50%;border:2px solid #b9c2c2;flex:none}
+.vship.on{color:var(--ink);background:var(--y2)}.vship.on i{border:7px solid var(--y)}
 .cp.okd{background:var(--ok);border-color:var(--ok);color:#fff}
 /* expédier */
 .modes{display:inline-flex;flex-wrap:wrap;background:#e9eeee;border-radius:14px;padding:4px;margin-top:14px}
@@ -332,13 +350,13 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--soft)}
 <select id="f-etat" hidden><option>Neuf avec étiquette</option><option>Neuf sans étiquette</option><option selected>Très bon état</option><option>Bon état</option><option>Satisfaisant</option></select></div>
 <div class="q"><span class="lbl">Couleur</span><div class="chips" id="colChips"></div><input id="f-couleur" list="couleurs" placeholder="ou écrivez la couleur" style="max-width:260px"></div>
 <label>Défauts <span class="small" style="font-weight:400">(laisser vide s'il n'y en a pas)</span><input id="f-defauts" placeholder="ex. petite bouloche sur la manche droite"></label>
-<details class="more"><summary>Plus de détails (facultatif) : matière, style, mesures, colis</summary>
+<details class="more"><summary>Plus de détails (facultatif) : matière, style, dimensions, format du colis</summary>
 <div class="g3" style="margin-top:14px">
 <label>Matière<input id="f-matiere" list="matieres" placeholder="Coton, laine…"></label>
 <label>Style / détail<input id="f-detail" placeholder="col roulé, coupe droite…"></label>
-<label>Poids du colis<select id="f-colis"><option>Petit (moins de 1 kg)</option><option>Moyen (1 à 2 kg)</option><option>Grand (2 à 5 kg)</option></select></label>
+<label>Format du colis<select id="f-colis"><option>Petit</option><option selected>Moyen</option><option>Grand</option><option>Volumineux et lourd</option></select></label>
 <label>Longueur (cm)<input id="f-long" type="number" min="0"></label>
-<label>Aisselle à aisselle (cm)<input id="f-aiss" type="number" min="0"></label>
+<label>Largeur des épaules (cm)<input id="f-aiss" type="number" min="0"></label>
 <label>Entrejambe / manche (cm)<input id="f-autre" type="number" min="0"></label>
 </div></details>
 </div>
@@ -803,7 +821,7 @@ function description(it){
  L.push(`${quoi}${it.matiere?` en ${it.matiere}`:''}${it.couleur?`, coloris ${it.couleur}`:''}${it.detail?`, ${it.detail}`:''}.`);
  L.push(`État : ${it.etat.toLowerCase()}${it.defauts?` – à noter : ${it.defauts} (voir photos)`:', aucun défaut visible'}.`);
  if(it.taille)L.push(`Taille indiquée : ${it.taille}.`);
- const mes=[it.long&&`longueur ${it.long} cm`,it.aiss&&`aisselle à aisselle ${it.aiss} cm`,it.autre&&`${/pantalon|jean|short/i.test(it.cat+it.type)?'entrejambe':'manche'} ${it.autre} cm`].filter(Boolean);
+ const mes=[it.long&&`longueur ${it.long} cm`,it.aiss&&`largeur d'épaules ${it.aiss} cm`,it.autre&&`${/pantalon|jean|short/i.test(it.cat+it.type)?'entrejambe':'manche'} ${it.autre} cm`].filter(Boolean);
  if(mes.length)L.push(`Mesures à plat : ${mes.join(', ')}.`);
  L.push('');L.push(S.sign);
  L.push('');L.push(`Réf. ${it.sku}`);
@@ -983,14 +1001,37 @@ $('pubList').addEventListener('click',e=>{const b=e.target.closest('[data-pq]');
 function renderPubCard(){
  const it=STOCK.find(x=>x.sku===pubCur);
  if(!it){$('pubCard').innerHTML='<div class="done" style="padding:30px"><p class="sub">Rien à publier pour l\'instant.</p><button class="btn p big" type="button" data-tab="nouveau" style="margin-top:14px">Créer un article</button></div>';return}
- const choix=[[it.cat,cap(it.type)].filter(Boolean).join(' › '),it.marque||'Sans marque',it.taille&&'Taille '+it.taille,it.etat,it.couleur,it.matiere,it.colis&&'Colis '+String(it.colis).split(' (')[0].toLowerCase()].filter(Boolean).join(' · ');
- $('pubCard').innerHTML=`<div class="topline" style="margin-bottom:6px"><h2 style="margin:0">${esc(it.sku)} · ${esc(cap(it.type))} ${esc(it.marque||'')}</h2><a class="btn" href="https://www.vinted.fr/items/new" target="_blank" rel="noopener">Ouvrir Vinted ↗</a></div>
- ${it.statut==='ligne'?'<p class="small" style="margin:0">Déjà en ligne : vous pouvez recopier les champs si besoin.</p>':''}
- <div class="copyrow" style="align-items:start"><b>1. Photos</b><div class="v pdrop" id="pubPh"><span class="small">Chargement…</span></div><div style="display:grid;gap:6px"><button class="cp" type="button" id="pubFiles">Télécharger</button><button class="link" type="button" id="pubZip" style="font-size:12px">en .zip</button></div></div>
- <div class="copyrow"><b>2. Titre</b><div class="v" id="p-titre" contenteditable="true">${esc(it.titre)}</div><button class="cp" type="button" data-cp="p-titre">Copier</button></div>
- <div class="copyrow"><b>3. Description</b><div class="v" id="p-desc" contenteditable="true">${esc(it.description)}</div><button class="cp" type="button" data-cp="p-desc">Copier</button></div>
- <div class="copyrow"><b>4. À choisir</b><div class="v list">${esc(choix)}</div><span></span></div>
- <div class="copyrow"><b>5. Prix</b><div class="v" id="p-prix">${esc(String(it.prix).replace('.',','))}</div><button class="cp" type="button" data-cp="p-prix">Copier</button></div>
+ const COLIS={'Petit':'Convient pour un article qui tient dans une grande enveloppe.','Moyen':'Convient pour un article qui tient dans une boîte à chaussures.','Grand':'Convient pour un article qui tient dans un carton de déménagement.','Volumineux et lourd':'Convient pour un article de plus de 2 kg qui tient dans un carton de déménagement.'};
+ const colis=it.colis?String(it.colis).split(' (')[0]:'Moyen';
+ const R=(lab,v,cp,opt)=>`<div class="vrow"><span class="vl">${lab}${opt?' <em>(recommandé)</em>':''}</span><div class="vv">${v}</div>${cp?`<button class="cp" type="button" data-cp="${cp}">Copier</button>`:'<span class="vpick">à choisir</span>'}</div>`;
+ const T=(id,v)=>`<span class="v1" id="${id}">${esc(v)}</span>`;
+ const none='<span class="small">non renseigné</span>';
+ $('pubCard').innerHTML=`<div class="topline" style="margin-bottom:4px"><h2 style="margin:0">Vends ton article <span class="small" style="font-weight:500">· ${esc(it.sku)}</span></h2><a class="btn" href="https://www.vinted.fr/items/new" target="_blank" rel="noopener">Ouvrir Vinted ↗</a></div>
+ <p class="small" style="margin:0 0 6px">Même ordre que le formulaire Vinted : remplissez de haut en bas.${it.statut==='ligne'?' Article déjà en ligne : vous pouvez recopier les champs si besoin.':''}</p>
+ <h3 class="vh">Photos</h3>
+ <div class="vbox"><div class="vrow" style="align-items:start"><div class="vv pdrop" id="pubPh" style="grid-column:1/3"><span class="small">Chargement…</span></div><div style="display:grid;gap:6px"><button class="cp" type="button" id="pubFiles">Télécharger</button><button class="link" type="button" id="pubZip" style="font-size:12px">en .zip</button></div></div></div>
+ <h3 class="vh">À propos de ton article</h3>
+ <div class="vbox">
+ <div class="vrow"><span class="vl">Titre</span><div class="vv"><div class="v1" id="p-titre" contenteditable="true">${esc(it.titre)}</div></div><button class="cp" type="button" data-cp="p-titre">Copier</button></div>
+ <div class="vrow" style="align-items:start"><span class="vl">Description</span><div class="vv"><div class="v1 vdesc" id="p-desc" contenteditable="true">${esc(it.description)}</div></div><button class="cp" type="button" data-cp="p-desc">Copier</button></div>
+ </div>
+ <h3 class="vh">Détails de l'article</h3>
+ <div class="vbox">
+ ${R('Catégorie',`<b>${esc([it.cat,cap(it.type)].filter(Boolean).join(' › ')||'–')}</b><br><span class="small">dans le menu Vinted : rayon (Femmes, Hommes, Enfants) puis la catégorie la plus proche</span>`)}
+ ${R('Marque',it.marque?T('p-marque',it.marque):'<b>Sans marque</b>',it.marque?'p-marque':'')}
+ ${it.marque?'<div class="vnote">Vinted demande des photos de l\'étiquette de marque et de composition pour prouver l\'authenticité : vérifiez qu\'elles sont parmi les photos.</div>':''}
+ ${R('Taille',it.taille?`<b>${esc(it.taille)}</b>`:none)}
+ <div class="vrow"><span class="vl">Dimensions <em>(recommandé)</em></span><div class="vv">${it.aiss||it.long?`<div class="vdim">Largeur des épaules ${it.aiss?T('p-ep',it.aiss)+' cm':none}${it.aiss?'<button class="cp s" type="button" data-cp="p-ep">Copier</button>':''}</div><div class="vdim">Longueur ${it.long?T('p-lg',it.long)+' cm':none}${it.long?'<button class="cp s" type="button" data-cp="p-lg">Copier</button>':''}</div>`:none}</div><span></span></div>
+ ${R('État',`<b>${esc(it.etat||'–')}</b>`)}
+ ${R('Couleur',it.couleur?`<b>${esc(it.couleur)}</b> <span class="small">(2 couleurs maximum)</span>`:none)}
+ ${R('Matériau',it.matiere?`<b>${esc(it.matiere)}</b>`:none,'',1)}
+ </div>
+ <h3 class="vh">Tarifs</h3>
+ <div class="vbox">
+ <div class="vrow"><span class="vl">Prix</span><div class="vv">${T('p-prix',String(it.prix).replace('.',','))} €<br><span class="small">Ignorez la « Recommandation de prix » de Vinted : c'est notre prix qui compte.</span></div><button class="cp" type="button" data-cp="p-prix">Copier</button></div>
+ </div>
+ <h3 class="vh">Envoi</h3>
+ <div class="vbox">${Object.entries(COLIS).map(([k,d])=>`<div class="vship${k===colis?' on':''}"><span><b>${k}</b><br><span class="small">${d}</span></span><i></i></div>`).join('')}</div>
  <div class="row" style="margin-top:18px;justify-content:space-between"><span class="small">Retouches du titre ou de la description enregistrées avec ce bouton.</span><button class="btn p big" type="button" id="markLine">${it.statut==='ligne'?'Enregistrer les retouches':'✓ C\'est publié : article suivant'}</button></div>`;
  showPubPhotos(it);
  const pd=$('pubPh');
