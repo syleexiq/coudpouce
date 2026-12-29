@@ -359,9 +359,9 @@ span.v1{display:inline-block;padding:2px 10px;font-weight:600}
 <div class="q"><span class="lbl">Catégorie Vinted <span class="small" style="font-weight:400">(le même menu que sur Vinted)</span></span>
 <div class="vcat"><div class="vcrumb" id="vcCrumb"></div><input id="vcFind" placeholder="Trouver une catégorie (ex. pull col roulé, jean, baskets…)" autocomplete="off"><div class="vclist" id="vcList"></div></div>
 <input type="hidden" id="f-vcat"><div id="catTiles" hidden></div>
-<label class="small" style="font-weight:400;flex-direction:row;align-items:center;gap:8px;margin-top:4px">Famille de prix <select id="f-cat" style="width:auto;padding:4px 8px;font-size:14px"></select></label></div>
+<label class="small" style="font-weight:400;flex-direction:row;align-items:center;gap:8px;margin-top:4px">Famille de prix (automatique) <select id="f-cat" style="width:auto;padding:4px 8px;font-size:14px"></select></label></div>
 <div class="g3">
-<label>Type d'article<input id="f-type" list="types" placeholder="Pull, jean, robe…"></label>
+
 <label>Marque<input id="f-marque" list="marques" placeholder="Sans marque si inconnue"></label>
 <label>Taille<input id="f-taille" list="tailles" placeholder="M, 38, 10 ans…"></label>
 </div>
@@ -371,6 +371,7 @@ span.v1{display:inline-block;padding:2px 10px;font-weight:600}
 <label>Défauts <span class="small" style="font-weight:400">(laisser vide s'il n'y en a pas)</span><input id="f-defauts" placeholder="ex. petite bouloche sur la manche droite"></label>
 <details class="more"><summary>Plus de détails (facultatif) : matière, style, dimensions, format du colis</summary>
 <div class="g3" style="margin-top:14px">
+<label>Nom de l'article dans le titre <span class="small" style="font-weight:400">(automatique)</span><input id="f-type" placeholder="choisissez d'abord la catégorie"></label>
 <label>Matière<input id="f-matiere" list="matieres" placeholder="Coton, laine…"></label>
 <label>Style / détail<input id="f-detail" placeholder="col roulé, coupe droite…"></label>
 <label>Format du colis<select id="f-colis"><option>Petit</option><option selected>Moyen</option><option>Grand</option><option>Volumineux et lourd</option></select></label>
@@ -531,11 +532,11 @@ const thumbOf=x=>x&&x.thumb?`<img src="${esc(x.thumb)}" alt="">`:'<span class="p
 
 /* ---------- réglages ---------- */
 const DEF={api:'',format:'1200x1600',marge:7,ombre:1,fond:'#f3f0ea',prefix:'CP',labfmt:'a4-21',beep:1,autoLabel:1,zip:1,cam:{dev:'',rot:0,timer:0,guide:1,on:0},
- grille:{'Haut':8,'Pull / gilet':12,'Robe':14,'Jupe':10,'Pantalon / jean':12,'Manteau / veste':22,'Chaussures':15,'Sac / accessoire':10,'Enfant':5,'Bébé':4,'Sport':10,'Autre':8},
+ grille:{'Manteaux et vestes':22,'Pulls, sweats et gilets':12,'Blazers, tailleurs et costumes':18,'Robes':14,'Jupes':10,'Hauts, t-shirts et chemises':8,'Jeans':14,'Pantalons et shorts':12,'Combinaisons':12,'Maillots de bain':8,'Lingerie, pyjamas et sous-vêtements':6,'Maternité':10,'Vêtements de sport':10,'Chaussures':15,'Sacs':12,'Chapeaux et casquettes':6,'Accessoires de mode':6,'Enfants : vêtements':5,'Enfants : bébé':4,'Enfants : chaussures':8,'Autres':8},
  premium:'Sézane, Ba&sh, Maje, Sandro, The Kooples, Claudie Pierlot, Isabel Marant, A.P.C., Ralph Lauren, Levi\'s Vintage, Patagonia, Barbour, Burberry, Max Mara, Comptoir des Cotonniers',
  plus:'Levi\'s, Zara, Mango, COS, Petit Bateau, Bonpoint, Jacadi, Nike, Adidas, Carhartt, Tommy Hilfiger, Lacoste, Des Petits Hauts, Armor Lux, Saint James, Kiabi Premium',
  sign:"🌱 Article de seconde main collecté, trié et préparé par les salariés en insertion de Coud'Pouce, association de Dunkerque.\nChaque achat soutient l'emploi local et le réemploi textile.\n📦 Envoi soigné sous 48 h ouvrées."};
-let S=Object.assign({},DEF,JSON.parse(localStorage.getItem('cpv-settings')||'{}'));S.cam=Object.assign({},DEF.cam,S.cam||{});
+let S=Object.assign({},DEF,JSON.parse(localStorage.getItem('cpv-settings')||'{}'));if(!S.grille||S.grille['Pull / gilet']!=null)S.grille=Object.assign({},DEF.grille);S.cam=Object.assign({},DEF.cam,S.cam||{});
 const saveS=()=>localStorage.setItem('cpv-settings',JSON.stringify(S));
 const FONDS=['#ffffff','#f3f0ea','#ece6dc','#e9eef2','#f6efe3'];
 const ETAT={'Neuf avec étiquette':1.6,'Neuf sans étiquette':1.35,'Très bon état':1,'Bon état':.75,'Satisfaisant':.5};
@@ -879,7 +880,7 @@ $('useSugg').addEventListener('click',()=>{$('f-prix').value=$('f-prixConseil').
 function saveDraft(){if(editSku)return;const d={};F.forEach(k=>d[k]=$('f-'+k).value);localStorage.setItem('cpv-draft',JSON.stringify(d))}
 function loadDraft(){const d=JSON.parse(localStorage.getItem('cpv-draft')||'null');if(!d||!d.type)return;F.forEach(k=>{if(d[k]!=null)$('f-'+k).value=d[k]});if(d.prix)$('f-prix').dataset.touched=1;toast('Fiche en cours retrouvée (les photos sont à rajouter)')}
 addEventListener('beforeunload',e=>{if(dirty&&(SHOTS.length||val('type'))){e.preventDefault();e.returnValue=''}});
-function resetForm(){if(typeof vcPath!=='undefined'){vcPath=[];$('vcFind').value='';$('f-type').placeholder='Pull, jean, robe…'}editSku='';editThumb='';dirty=false;localStorage.removeItem('cpv-draft');F.forEach(k=>{const e=$('f-'+k);if(e.tagName==='SELECT')e.selectedIndex=k==='etat'?2:0;else e.value=''});delete $('f-prix').dataset.touched;SHOTS.forEach(s=>URL.revokeObjectURL(s.url));SHOTS=[];$('bgRemove').checked=false;$('photoStatus').textContent='';$('saveStatus').textContent='';renderShots();refresh()}
+function resetForm(){if(typeof vcPath!=='undefined'){vcPath=[];$('vcFind').value='';delete $('f-type').dataset.manual}editSku='';editThumb='';dirty=false;localStorage.removeItem('cpv-draft');F.forEach(k=>{const e=$('f-'+k);if(e.tagName==='SELECT')e.selectedIndex=k==='etat'?2:0;else e.value=''});delete $('f-prix').dataset.touched;SHOTS.forEach(s=>URL.revokeObjectURL(s.url));SHOTS=[];$('bgRemove').checked=false;$('photoStatus').textContent='';$('saveStatus').textContent='';renderShots();refresh()}
 $('resetBtn').addEventListener('click',()=>{if((SHOTS.length||val('type'))&&!confirm('Effacer les photos et la fiche en cours ?'))return;resetForm();step(1)});
 
 /* ---------- étapes ---------- */
@@ -889,7 +890,7 @@ function step(n){
  $$('#stepper button').forEach(b=>{const s=+b.dataset.s;b.className=s===n?'on':s<n||(n===4)?'ok':'';b.querySelector('i').textContent=s<n||n===4?'✓':s});
  $('stepper').hidden=n===4;$('resetBtn').hidden=$('skuView').hidden=n===4;
  if(PAGE==='nouveau'){$('bar').hidden=n===4;if(n===1&&!camStream&&S.cam.on)camStart(S.cam.dev)}
- if(n===2)setTimeout(()=>{if(!val('type'))$('f-type').focus()},50);
+ if(n===2)setTimeout(()=>{if(!val('vcat'))$('vcFind').focus()},50);
  if(n===3)setTimeout(()=>$('f-prix').select(),50);
  barView();scrollTo(0,0);
 }
@@ -903,7 +904,7 @@ function barView(){
 }
 $('stepper').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)step(+b.dataset.s)});
 $('backBtn').addEventListener('click',()=>step(Math.max(1,STEP-1)));
-$('nextBtn').addEventListener('click',()=>{if(STEP<3){if(STEP===2&&!val('type')){toast("Indiquez le type d'article");$('f-type').focus();return}step(STEP+1)}else save()});
+$('nextBtn').addEventListener('click',()=>{if(STEP<3){if(STEP===2&&!val('vcat')&&!val('type')){toast('Choisissez la catégorie Vinted');$('vcFind').focus();return}step(STEP+1)}else save()});
 $('autoLabel').checked=!!+S.autoLabel;$('autoLabel').addEventListener('change',e=>{S.autoLabel=e.target.checked?1:0;saveS();barView()});
 addEventListener('keydown',e=>{
  if(PAGE!=='nouveau')return;
@@ -918,7 +919,7 @@ async function save(){
  if(saving)return;
  if(busy||camPending){toast('Attendez la fin du traitement des photos');return}
  const it=readForm();
- if(!it.type){toast("Indiquez au moins le type d'article");step(2);$('f-type').focus();return}
+ if(!it.type){toast('Choisissez la catégorie Vinted');step(2);$('vcFind').focus();return}
  const old=STOCK.find(x=>x.sku===it.sku)||{};
  if(!editSku)it.nouveau=1;else it.base=old.maj||'';
  Object.assign(it,{titre:titre(it),description:description(it),statut:old.statut||(SHOTS.length?'pret':'prepa'),cree:old.cree||new Date().toISOString(),maj:new Date().toISOString(),photos:SHOTS.filter(x=>!x.off).length||old.photos||0,thumb:SHOTS[0]?await thumb(SHOTS[0].blob):old.thumb||''});
@@ -1319,18 +1320,37 @@ const VLEAF=[];(function walk(list,path){list.forEach(n=>{const p=[...path,vName
 const vSep=' › ';
 let vcPath=[];
 function vLevel(path){let l=VCAT;for(const n of path){const f=l.find(x=>vName(x)===n);if(!f||!vKids(f))return null;l=vKids(f)}return l}
-function catFromV(p){const s=p.join(' ');
- if(/^Enfants/.test(s))return /Bébé/.test(s)?'Bébé':'Enfant';
- if(/Chaussures/.test(s))return 'Chaussures';
- if(/^Accessoires de mode|Sacs|Chapeaux/.test(s))return 'Sac / accessoire';
- if(/sport/i.test(s))return 'Sport';
- if(/Manteaux|Vêtements d'extérieur|Blazers|Costumes et blazers/.test(s))return 'Manteau / veste';
- if(/Robes/.test(s))return 'Robe';
- if(/Jupes/.test(s))return 'Jupe';
- if(/Jeans|Pantalons|Shorts|Combinaisons/.test(s))return 'Pantalon / jean';
- if(/Sweats|Pulls/.test(s))return 'Pull / gilet';
- if(/Hauts|Chemises|T-shirts/.test(s))return 'Haut';
- return 'Autre';}
+function catFromV(p){const s=p.join(' › '),h=x=>x.test(s);
+ if(p[0]==='Enfants')return h(/Bébé/)?'Enfants : bébé':h(/Chaussures/)?'Enfants : chaussures':'Enfants : vêtements';
+ if(p[0]==='Accessoires de mode')return 'Accessoires de mode';
+ if(p[1]==='Chaussures')return 'Chaussures';
+ if(/^Sacs/.test(p[1]||''))return 'Sacs';
+ if(p[1]==='Chapeaux et casquettes')return 'Chapeaux et casquettes';
+ const g=p[2]||'';
+ if(/Manteaux et vestes/.test(g))return 'Manteaux et vestes';
+ if(/Sweats|pulls/i.test(g))return 'Pulls, sweats et gilets';
+ if(/Blazers|Costumes et blazers/.test(g))return 'Blazers, tailleurs et costumes';
+ if(g==='Robes')return 'Robes';
+ if(/^Jupes/.test(g))return 'Jupes';
+ if(/Hauts/.test(g))return 'Hauts, t-shirts et chemises';
+ if(g==='Jeans')return 'Jeans';
+ if(/Pantalons|Shorts/.test(g))return 'Pantalons et shorts';
+ if(/Combinaisons/.test(g))return 'Combinaisons';
+ if(/Maillots/.test(g))return 'Maillots de bain';
+ if(/Lingerie|Sous-vêtements|Pyjamas/.test(g))return 'Lingerie, pyjamas et sous-vêtements';
+ if(g==='Maternité')return 'Maternité';
+ if(/sport/i.test(g))return 'Vêtements de sport';
+ return 'Autres';}
+/* type d'article déduit du dernier niveau de la catégorie Vinted, au singulier */
+const TYPE_FIX={'Mini':'robe mini','Midi':'robe midi','Une pièce':'maillot de bain une pièce','Deux pièces':'maillot de bain deux pièces','Combi Shorts':'combishort','Wristlets':'pochette poignet','Bodies':'body','Jeans':'jean','Fêtes et cocktails':'robe de cocktail','Jumeaux et plus':'lot jumeaux','Ballerines, babies et Mary-Jane':'ballerines','Babies et Mary-Jane':'babies','Sous-vêtements':'sous-vêtement','Sous-vêtements maternité':'sous-vêtement maternité'};
+const KEEP=/^(à|de|du|des|et|en|au|aux|la|le|les|d'|l'|dos|bas|gris|sans|avec|pour|sur|nu|pardessus|corps|tennis|sous|babies|bijoux|jeans|cheveux|pièces|lacets|talons)$/i;
+function singular(w){if(KEEP.test(w)||w.length<4)return w;const lw=w.toLowerCase();
+ if(/eaux$/.test(lw))return w.slice(0,-1);if(/aux$/.test(lw)&&!/(faux)$/.test(lw))return w.slice(0,-3)+'al';if(/oux$/.test(lw))return w.slice(0,-1);
+ if(/[^s]s$/.test(lw))return w.slice(0,-1);return w}
+function typeFromV(p){let leaf=p[p.length-1],par=p[p.length-2]||leaf;
+ if(/^Autres?\b/.test(leaf)){if(/^Bébé/.test(par))return 'vêtement bébé';leaf=par.replace(/^Autres?\s+/,'')}
+ if(TYPE_FIX[leaf])return TYPE_FIX[leaf];
+ return leaf.replace(/&/g,'et').split(/(\s+|-)/).map(x=>/\s+|-/.test(x)?x:singular(x)).join('').replace(/\s+et\s+.*$/,'').toLowerCase().replace(/^t-shirt/,'t-shirt');}
 function renderVcat(){
  const full=val('vcat')?val('vcat').split(vSep):[],q=$('vcFind').value.trim().toLowerCase();
  const done=full.length&&!vLevel(full);
@@ -1344,8 +1364,10 @@ function renderVcat(){
 $('vcCrumb').addEventListener('click',e=>{const b=e.target.closest('[data-vc]');if(!b)return;vcPath=vcPath.slice(0,+b.dataset.vc+1);$('vcFind').value='';renderVcat()});
 $('vcList').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){vcPath.push(g.dataset.go);renderVcat();return}
  const l=e.target.closest('[data-path]');if(!l)return;const p=l.dataset.path.split(vSep);vcPath=p.slice(0,-1);$('vcFind').value='';
- $('f-vcat').value=l.dataset.path;$('f-cat').value=catFromV(p);delete $('f-cat').dataset.manual;$('f-vcat').dispatchEvent(new Event('input'));
- if(!val('type'))$('f-type').placeholder=p[p.length-1];});
+ $('f-vcat').value=l.dataset.path;$('f-cat').value=catFromV(p);delete $('f-cat').dataset.manual;
+ if(!$('f-type').dataset.manual)$('f-type').value=typeFromV(p);
+ $('f-vcat').dispatchEvent(new Event('input'));});
+$('f-type').addEventListener('input',e=>{if(e.isTrusted)$('f-type').dataset.manual=1});
 $('vcFind').addEventListener('input',renderVcat);
 $('f-cat').addEventListener('change',()=>$('f-cat').dataset.manual=1);
 /* ---------- démarrage ---------- */
