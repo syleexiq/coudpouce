@@ -498,7 +498,7 @@ label.sg{position:relative}
 <div id="labels"></div>
 </main>
 
-<div class="bar" id="bar" hidden><span class="msg" id="barMsg"></span><button class="btn ghost" id="backBtn" type="button">← Retour</button><button class="btn p big" id="nextBtn" type="button"></button></div>
+<div class="bar" id="bar" hidden><span class="msg" id="barMsg"></span><button class="btn ghost" id="backBtn" type="button">← Retour</button><button class="btn big" id="saveOnly" type="button" hidden title="Enregistre l'article sans télécharger l'archive des photos ni imprimer l'étiquette">Enregistrer</button><button class="btn p big" id="nextBtn" type="button"></button></div>
 <div class="selbar" id="selBar" hidden><span id="selTxt"></span><button class="btn s" id="selLab" type="button">Étiquettes</button><button class="btn s" id="toLotBtn" type="button">Vers Expédier</button><button class="btn s ghost" id="selNone" type="button">✕</button></div>
 <div class="toast" id="toast"></div>
 
@@ -904,13 +904,14 @@ function step(n){
 function barView(){
  if(STEP>3)return;
  const n=SHOTS.length;
- $('backBtn').style.visibility=STEP===1?'hidden':'visible';
+ $('backBtn').style.visibility=STEP===1?'hidden':'visible';$('saveOnly').hidden=STEP!==3;
  if(STEP===1){$('barMsg').textContent=busy||camPending?'Traitement des photos…':n?`${n} photo(s) prête(s)`:'Aucune photo pour l\'instant';$('nextBtn').textContent='Suivant : description →'}
  if(STEP===2){$('barMsg').textContent='Le titre et le texte de l\'annonce se rédigent tout seuls';$('nextBtn').textContent='Suivant : prix →'}
  if(STEP===3){$('barMsg').textContent=n?`${n} photo(s) · ${val('type')||'type à indiquer'}`:'⚠ Aucune photo : l\'article sera « en préparation »';$('nextBtn').textContent=$('autoLabel').checked?'✓ Enregistrer et imprimer l\'étiquette':'✓ Enregistrer'}
 }
 $('stepper').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)step(+b.dataset.s)});
 $('backBtn').addEventListener('click',()=>step(Math.max(1,STEP-1)));
+$('saveOnly').addEventListener('click',()=>save(true));
 $('nextBtn').addEventListener('click',()=>{if(STEP<3){if(STEP===2&&!val('vcat')&&!val('type')){toast('Choisissez la catégorie Vinted');$('vcFind').focus();return}step(STEP+1)}else save()});
 $('autoLabel').checked=!!+S.autoLabel;$('autoLabel').addEventListener('change',e=>{S.autoLabel=e.target.checked?1:0;saveS();barView()});
 addEventListener('keydown',e=>{
@@ -922,7 +923,7 @@ addEventListener('keydown',e=>{
  if(STEP===4&&e.key==='Enter'){e.preventDefault();step(1)}
 });
 let saving=false;
-async function save(){
+async function save(plain){
  if(saving)return;
  if(busy||camPending){toast('Attendez la fin du traitement des photos');return}
  const it=readForm();
@@ -931,15 +932,15 @@ async function save(){
  if(!editSku)it.nouveau=1;else it.base=old.maj||'';
  Object.assign(it,{titre:titre(it),description:description(it),statut:old.statut||(SHOTS.length?'pret':'prepa'),cree:old.cree||new Date().toISOString(),maj:new Date().toISOString(),photos:SHOTS.filter(x=>!x.off).length||old.photos||0,thumb:SHOTS[0]?await thumb(SHOTS[0].blob):old.thumb||''});
  if(old.statut==='prepa'&&SHOTS.length)it.statut='pret';
- saving=true;$('nextBtn').disabled=true;$('saveStatus').textContent='Enregistrement…';
+ saving=true;$('nextBtn').disabled=$('saveOnly').disabled=true;$('saveStatus').textContent='Enregistrement…';
  try{await saveItem(it);$('saveStatus').textContent='';
-  if(SHOTS.length){await PDB.put(it.sku,{cut:$('bgRemove').checked,shots:SHOTS.map(s=>({orig:s.orig||s.blob,blob:s.blob,cut:s.cut,off:!!s.off}))});if(+S.zip)await zipPhotos(it.sku,SHOTS)}
+  if(SHOTS.length){await PDB.put(it.sku,{cut:$('bgRemove').checked,shots:SHOTS.map(s=>({orig:s.orig||s.blob,blob:s.blob,cut:s.cut,off:!!s.off}))});if(+S.zip&&!plain)await zipPhotos(it.sku,SHOTS)}
   else if(editSku)await PDB.del(it.sku).catch(()=>{});
   lastSaved=it;const wasEdit=!!editSku;
-  if($('autoLabel').checked)openLabels([it],true);
+  if($('autoLabel').checked&&!plain)openLabels([it],true);
   resetForm();showDone(it,wasEdit);
  }catch(e){$('saveStatus').textContent='Erreur : '+e.message;toast('Erreur : '+e.message)}
- finally{saving=false;$('nextBtn').disabled=false}
+ finally{saving=false;$('nextBtn').disabled=$('saveOnly').disabled=false}
 }
 function showDone(it,wasEdit){
  const n=STOCK.filter(x=>isToday(x.cree)).length,F0=LABFMT[S.labfmt]||LABFMT['a4-21'];
