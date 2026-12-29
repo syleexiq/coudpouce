@@ -1267,7 +1267,7 @@ async function showPubPhotos(it){
  if(ph&&ph.shots&&ph.shots.length){
   const act=onShots(ph),num={};act.forEach((x,k)=>num[ph.shots.indexOf(x)]=k+1);
   const nm=i=>`${it.sku}-${String(num[i]).padStart(2,'0')}.jpg`;
-  box.innerHTML=`<div class="pthumbs">${ph.shots.map((s,i)=>{const u=URL.createObjectURL(s.blob);return `<span class="pt${s.off?' off':''}"><img src="${u}" alt="Photo ${i+1}" draggable="true" title="${s.off?'Retirée de la sélection':'Photo '+num[i]}">${s.off?'':`<em class="ptn">${num[i]}</em>`}<button type="button" class="ptx" data-ptog="${i}" title="${s.off?'Remettre dans la sélection':'Retirer de la sélection'}" aria-label="${s.off?'Remettre la photo dans la sélection':'Retirer la photo de la sélection'}">${s.off?'↺':'✕'}</button></span>`}).join('')}</div><span class="small">${act.length} photo(s) sélectionnée(s)${ph.shots.length>act.length?` sur ${ph.shots.length} (les photos grisées ne seront ni glissées ni téléchargées)`:''}. Glissez-les vers la zone photos de Vinted (toutes d'un coup avec la poignée, ou une par une). Pour changer l'ordre, glissez une miniature sur une autre. Déposez ici des photos pour les ajouter, ou une archive pour tout remplacer.</span>`;
+  box.innerHTML=`<div class="pthumbs">${ph.shots.map((s,i)=>{const u=URL.createObjectURL(s.blob);return `<span class="pt${s.off?' off':''}"><img src="${u}" alt="Photo ${i+1}" draggable="true" title="${s.off?'Retirée de la sélection':'Photo '+num[i]+' : glissez-la vers Vinted'}">${s.off?'':`<em class="ptn">${num[i]}</em>`}<button type="button" class="ptx" data-ptog="${i}" title="${s.off?'Remettre dans la sélection':'Retirer de la sélection'}" aria-label="${s.off?'Remettre la photo dans la sélection':'Retirer la photo de la sélection'}">${s.off?'↺':'✕'}</button></span>`}).join('')}</div><span class="small"><b>${act.length} photo(s) sélectionnée(s)</b>${ph.shots.length>act.length?` sur ${ph.shots.length} (les photos grisées ne seront ni glissées ni téléchargées)`:''}. Glissez-les une par une, dans l'ordre des numéros, vers la zone photos de Vinted. Pour changer l'ordre, glissez une miniature sur une autre. Déposez ici des photos pour les ajouter, ou une archive pour tout remplacer.</span>`;
   const fileOf=i=>new File([ph.shots[i].blob],ph.shots[i].off?`${it.sku}-photo.jpg`:nm(i),{type:'image/jpeg'});
   const files=act.map(x=>fileOf(ph.shots.indexOf(x)));
   const put=(e,list,own)=>{dragOwn=own;e.dataTransfer.effectAllowed='copyMove';let ok=0;try{list.forEach(f=>{e.dataTransfer.items.add(f);ok++})}catch(er){}
@@ -1281,10 +1281,6 @@ async function showPubPhotos(it){
    it.photos=on.length;it.thumb=await thumb(on[0].blob);it.maj=new Date().toISOString();
    try{await saveItem(it)}catch(er){toast('Erreur : '+er.message)}
    toast(cur.shots[i].off?`Photo retirée de la sélection · ${on.length} sélectionnée(s)`:`Photo remise dans la sélection · ${on.length} sélectionnée(s)`);renderPubCard()});
-  const all=document.createElement('div');all.className='dragall';all.draggable=true;all.innerHTML=`⠿ <b>Glisser les ${files.length} photos</b> vers Vinted`;all.title='Maintenez le clic et déposez sur « Mettre en ligne des photos » de Vinted';
-  all.addEventListener('dragend',()=>setTimeout(()=>dragOwn=null,0));
-  all.addEventListener('dragstart',e=>{put(e,files,'all');const g=box.querySelector('.pthumbs');if(g)e.dataTransfer.setDragImage(g,20,20)});
-  box.prepend(all);
  }else box.innerHTML=`<span><b>Glissez ici l'archive ${esc(it.sku)}.zip</b> (ou les photos) : elles seront extraites et rangées avec l'article.<br><button class="link" type="button" id="pubPick">ou choisir le fichier</button></span><input type="file" id="pubIn" accept=".zip,application/zip,image/*" multiple hidden>`;
  const pk=$('pubPick');if(pk){pk.onclick=()=>$('pubIn').click();$('pubIn').onchange=e=>pubImport(it,e.target.files)}
 }
