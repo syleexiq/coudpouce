@@ -165,6 +165,7 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--soft)}
 .cp{border:1.5px solid var(--y);color:var(--yd);background:#fff;border-radius:12px;padding:8px 14px;font-weight:600;font-size:14px;min-width:100px}
 .pdrop{border:2px dashed #cfd7d7;background:#fff!important}.pdrop.drag{border-color:var(--y);background:var(--y2)!important}
 .dragall{display:inline-flex;gap:8px;align-items:center;background:var(--y);color:#fff;border-radius:10px;padding:7px 12px;font-size:13px;cursor:grab;margin-bottom:8px;user-select:none}.dragall:active{cursor:grabbing}
+.pt{position:relative;display:inline-block}.ptx{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:var(--ko);color:#fff;font-size:11px;line-height:1;padding:0;opacity:.85}.ptx:hover{opacity:1}
 .pthumbs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.pthumbs img{width:54px;height:72px;object-fit:cover;border-radius:6px;cursor:grab}
 .vh{font-size:16px;margin:20px 0 8px}
 .vbox{background:#fff;border:1px solid var(--line);border-radius:14px}
@@ -1256,11 +1257,17 @@ $$('input[list]').forEach(i=>{
 async function showPubPhotos(it){
  const ph=await PDB.get(it.sku).catch(()=>null),box=$('pubPh');if(!box)return;
  if(ph&&ph.shots&&ph.shots.length){
-  box.innerHTML=`<div class="pthumbs">${ph.shots.map((s,i)=>{const u=URL.createObjectURL(s.blob);return `<img src="${u}" alt="Photo ${i+1}" draggable="true" data-name="${esc(it.sku)}-${String(i+1).padStart(2,'0')}.jpg" title="Photo ${i+1}">`}).join('')}</div><span class="small">${ph.shots.length} photo(s), dans l'ordre. Glissez-les vers la zone photos de Vinted (toutes d'un coup avec la poignée, ou une par une). Pour les remplacer, déposez une autre archive ici.</span>`;
+  box.innerHTML=`<div class="pthumbs">${ph.shots.map((s,i)=>{const u=URL.createObjectURL(s.blob);return `<span class="pt"><img src="${u}" alt="Photo ${i+1}" draggable="true" data-name="${esc(it.sku)}-${String(i+1).padStart(2,'0')}.jpg" title="Photo ${i+1}"><button type="button" class="ptx" data-pdel="${i}" title="Supprimer la photo ${i+1}" aria-label="Supprimer la photo ${i+1}">✕</button></span>`}).join('')}</div><span class="small">${ph.shots.length} photo(s), dans l'ordre. Glissez-les vers la zone photos de Vinted (toutes d'un coup avec la poignée, ou une par une). Pour les remplacer, déposez une autre archive ici.</span>`;
   const files=ph.shots.map((s,i)=>new File([s.blob],`${it.sku}-${String(i+1).padStart(2,'0')}.jpg`,{type:'image/jpeg'}));
   const put=(e,list)=>{e.dataTransfer.effectAllowed='copy';let ok=0;try{list.forEach(f=>{e.dataTransfer.items.add(f);ok++})}catch(er){}
    if(list.length===1)e.dataTransfer.setData('DownloadURL',`image/jpeg:${list[0].name}:${URL.createObjectURL(list[0])}`);return ok};
   box.querySelectorAll('img').forEach((im,i)=>im.addEventListener('dragstart',e=>put(e,[files[i]])));
+  box.querySelectorAll('[data-pdel]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.pdel;if(!confirm(`Supprimer la photo ${i+1} de ${it.sku} ?`))return;
+   const cur=await PDB.get(it.sku).catch(()=>null);if(!cur||!cur.shots)return;cur.shots.splice(i,1);
+   if(cur.shots.length)await PDB.put(it.sku,cur);else await PDB.del(it.sku);
+   it.photos=cur.shots.length;if(i===0)it.thumb=cur.shots.length?await thumb(cur.shots[0].blob):'';it.maj=new Date().toISOString();
+   try{await saveItem(it)}catch(er){toast('Erreur : '+er.message)}
+   toast(`Photo ${i+1} supprimée · ${cur.shots.length} restante(s)`);renderPubCard()});
   const all=document.createElement('div');all.className='dragall';all.draggable=true;all.innerHTML=`⠿ <b>Glisser les ${files.length} photos</b> vers Vinted`;all.title='Maintenez le clic et déposez sur « Mettre en ligne des photos » de Vinted';
   all.addEventListener('dragstart',e=>{put(e,files);const g=box.querySelector('.pthumbs');if(g)e.dataTransfer.setDragImage(g,20,20)});
   box.prepend(all);
